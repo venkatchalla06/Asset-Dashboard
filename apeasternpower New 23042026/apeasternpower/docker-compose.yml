@@ -1,0 +1,66 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: apepdcl-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks:
+      - apepdcl-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  apepdcl-backend:
+    build:
+      context: ./apepdcl-backend
+      dockerfile: Dockerfile
+    container_name: apepdcl-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    # env_file is loaded FIRST, then these `environment:` values override it.
+    # This is critical for ORACLE_LIB_DIR — the .env uses a Windows path for local
+    # dev, but inside the Linux container the Oracle Instant Client lives at the
+    # path baked by the Dockerfile.  Same reason for REDIS_HOST (compose DNS name).
+    env_file:
+      - ./apepdcl-backend/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - ORACLE_LIB_DIR=/opt/oracle/instantclient_23_7
+      - LD_LIBRARY_PATH=/opt/oracle/instantclient_23_7
+      - FRONTEND_URL=http://10.150.250.46:8082
+    volumes:
+      - backend-logs:/usr/src/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - apepdcl-net
+
+  apepdcl-frontend:
+    build:
+      context: ./apepdcl-frontend
+      dockerfile: Dockerfile
+    container_name: apepdcl-frontend
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    depends_on:
+      - apepdcl-backend
+    networks:
+      - apepdcl-net
+
+networks:
+  apepdcl-net:
+    driver: bridge
+
+volumes:
+  backend-logs:
+  redis-data:

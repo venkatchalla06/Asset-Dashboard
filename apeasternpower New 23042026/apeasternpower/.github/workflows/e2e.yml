@@ -1,0 +1,114 @@
+name: E2E Production Gate
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      E2E_DB_MODE: mock
+      E2E_BASE_URL: http://localhost:8080
+      E2E_API_URL:  http://localhost:4000/api
+      NODE_ENV: test
+      MOCK_DB: 'true'
+      REDIS_HOST: localhost
+      REDIS_PORT: '6379'
+      # Placeholder secrets required for server.js startup validation
+      PAYU_KEY: test
+      PAYU_SALT: test
+      SBI_KEY: test
+      SBI_MERCHANT_ID: test
+      FEDERAL_KEY: test
+      FEDERAL_MERCHANT_CODE: test
+      PHI_SEC_KEY: test
+      PHI_MID: test
+      BOB_KEY_ID: test
+      BOB_SECRET_KEY: test
+      AES_PASSPHRASE: test-aes-passphrase
+      AES_PAYMENT_PASSPHRASE: test-aes-payment-passphrase
+      ORACLE_WEBSITE_USER: test
+      ORACLE_WEBSITE_PASS: test
+      ORACLE_WEBSITE_HOST: localhost
+      ORACLE_WEBSITE_SERVICE: TEST
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install backend deps
+        working-directory: apepdcl-backend
+        run: npm ci
+
+      - name: Install frontend deps
+        working-directory: apepdcl-frontend
+        run: npm ci
+
+      - name: Install E2E deps
+        working-directory: apepdcl-e2e
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: apepdcl-e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Build frontend
+        working-directory: apepdcl-frontend
+        run: npm run build
+
+      - name: Start backend
+        working-directory: apepdcl-backend
+        run: |
+          npm start > ../backend.log 2>&1 &
+          echo $! > ../backend.pid
+
+      - name: Start frontend preview
+        working-directory: apepdcl-frontend
+        run: |
+          npx vite preview --host 0.0.0.0 --port 8080 > ../frontend.log 2>&1 &
+          echo $! > ../frontend.pid
+
+      - name: Wait for services
+        run: |
+          npx --yes wait-on http://localhost:4000/health http://localhost:8080 -t 90000
+
+      - name: Run production gate
+        working-directory: apepdcl-e2e
+        run: npm run prod-gate
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-reports
+          path: apepdcl-e2e/reports/
+
+      - name: Upload service logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-logs
+          path: |
+            backend.log
+            frontend.log

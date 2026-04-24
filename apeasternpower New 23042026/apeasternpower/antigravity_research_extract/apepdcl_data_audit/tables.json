@@ -1,0 +1,6393 @@
+[
+  {
+    "database": "clickhouse",
+    "table_name": "COMMON_MASTER.LTBILL_DETAILS_T",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 17900000,
+    "total_bytes": 2486706328
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "common_master.nctcategory_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 146,
+    "total_bytes": 19526
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "sp_day_night_consumption",
+    "engine": "MergeTree",
+    "total_rows": 2578471,
+    "total_bytes": 12490435
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "tap_mssql__mdm_t_blp_sp",
+    "engine": "MergeTree",
+    "total_rows": 1693565044,
+    "total_bytes": 44574768078
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "tap_mssql__mdm_t_blp_tp",
+    "engine": "MergeTree",
+    "total_rows": 640228317,
+    "total_bytes": 28884692562
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "tap_mssql__mdm_t_event_tp",
+    "engine": "MergeTree",
+    "total_rows": 120979331,
+    "total_bytes": 4698997350
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "tap_oracle_cmtconsumer_m",
+    "engine": "MergeTree",
+    "total_rows": 8433515,
+    "total_bytes": 1474455439
+  },
+  {
+    "database": "clickhouse",
+    "table_name": "tap_oracle_office_master",
+    "engine": "MergeTree",
+    "total_rows": 339,
+    "total_bytes": 59909
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.bill_consumption_data",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2687875,
+    "total_bytes": 285718844
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.bill_consumption_data_h",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 106768348,
+    "total_bytes": 9345446623
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.billing_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 52904300,
+    "total_bytes": 3767849032
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.billing_details_bkp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 85262303,
+    "total_bytes": 3585627711
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.billing_details_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1703978,
+    "total_bytes": 67558894
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.compliant_details_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 478494,
+    "total_bytes": 60630589
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.compliant_details_t_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 606813,
+    "total_bytes": 56060774
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.consumer_master_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dim_event_names",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 65,
+    "total_bytes": 1750
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.disconnection_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1520757,
+    "total_bytes": 138108980
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.disconnection_details_error",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 335876,
+    "total_bytes": 15779780
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_asset_data",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3189,
+    "total_bytes": 91663
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_capacity",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 332465,
+    "total_bytes": 15633795
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_demand_feature_seven_days_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_demand_mape",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 54216,
+    "total_bytes": 918315
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_failure_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 149,
+    "total_bytes": 54028
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_load_forecast",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 28568250,
+    "total_bytes": 92845420
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_load_mape",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1980122,
+    "total_bytes": 15128842
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_feature_seven_days_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_forecast",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 788676,
+    "total_bytes": 6574332
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_model_data",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 28132261,
+    "total_bytes": 148803366
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_model_data_bkp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 810629,
+    "total_bytes": 2790264
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_model_data_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 27107972,
+    "total_bytes": 304303610
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.dtr_peakdemand_model_data_old1",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 25238646,
+    "total_bytes": 120093367
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.energy_audit",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.energy_audit_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 11624,
+    "total_bytes": 229589
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fact_event_abst_data",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 33381326,
+    "total_bytes": 308728045
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fact_event_abst_data_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 319566,
+    "total_bytes": 4003838
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fact_rg_consumption_daily",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 147274491,
+    "total_bytes": 2688734109
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fact_rg_consumption_daily_temp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 18727614,
+    "total_bytes": 341830640
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fct_meter_events",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.fdr_dtr_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 335958,
+    "total_bytes": 14265947
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.feeder_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16,
+    "total_bytes": 2342
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.final_dtr_demand_block_model_data_p",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1341639540,
+    "total_bytes": 10259594469
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.holiday_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 167,
+    "total_bytes": 3754
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.mdm_event_details_temp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6050198,
+    "total_bytes": 187174009
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.meter_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 745811,
+    "total_bytes": 42172036
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.meter_master_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 532102,
+    "total_bytes": 45023102
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.nsc_compliant_details_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 274361,
+    "total_bytes": 17402544
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.nsc_compliant_details_t_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 41481,
+    "total_bytes": 2368189
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.nsc_compliant_details_t_old2",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 208767,
+    "total_bytes": 12269120
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.office_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5731,
+    "total_bytes": 427647
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.outages",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1595470772,
+    "total_bytes": 3531640119
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.outages_bkp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 134112,
+    "total_bytes": 4476136
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.parent_info",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7445568,
+    "total_bytes": 655285567
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.parent_info_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1017187,
+    "total_bytes": 91511824
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.parent_info_target",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1017187,
+    "total_bytes": 111017719
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.service_request",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 99429,
+    "total_bytes": 7406182
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.service_request_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 34837,
+    "total_bytes": 999899
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.smart_meter_voltage",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.smart_meter_voltage_2",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.twitter",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 31348,
+    "total_bytes": 7089554
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.weather_data_blockwise",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 23623,
+    "total_bytes": 769979
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "analysis_user.weather_data_daywise",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 491,
+    "total_bytes": 46495
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.bill_consumption_data",
+    "engine": "MergeTree",
+    "total_rows": 22293,
+    "total_bytes": 661466
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.bill_consumption_data_h",
+    "engine": "MergeTree",
+    "total_rows": 1424822,
+    "total_bytes": 31905535
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.billing_details",
+    "engine": "MergeTree",
+    "total_rows": 1703978,
+    "total_bytes": 71065888
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.compliant_details_t",
+    "engine": "MergeTree",
+    "total_rows": 745907,
+    "total_bytes": 55981212
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dim_event_names",
+    "engine": "MergeTree",
+    "total_rows": 67,
+    "total_bytes": 1390
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.disconnection_details",
+    "engine": "MergeTree",
+    "total_rows": 5043,
+    "total_bytes": 191505
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr",
+    "engine": "MergeTree",
+    "total_rows": 335876,
+    "total_bytes": 16280669
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_asset_data",
+    "engine": "MergeTree",
+    "total_rows": 3200,
+    "total_bytes": 100058
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_demand_mape",
+    "engine": "MergeTree",
+    "total_rows": 92087,
+    "total_bytes": 1570741
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_failure_details",
+    "engine": "MergeTree",
+    "total_rows": 150,
+    "total_bytes": 12351
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_load_forecast",
+    "engine": "MergeTree",
+    "total_rows": 17139358,
+    "total_bytes": 36785502
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_load_mape",
+    "engine": "MergeTree",
+    "total_rows": 2883966,
+    "total_bytes": 18565787
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_peakdemand_forecast",
+    "engine": "MergeTree",
+    "total_rows": 1038642,
+    "total_bytes": 4903849
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.dtr_peakdemand_model_data",
+    "engine": "MergeTree",
+    "total_rows": 1242402,
+    "total_bytes": 6751005
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.energy_audit",
+    "engine": "MergeTree",
+    "total_rows": 30831,
+    "total_bytes": 795073
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.fact_event_abst_data",
+    "engine": "MergeTree",
+    "total_rows": 1019417,
+    "total_bytes": 21527272
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.fact_rg_consumption_daily",
+    "engine": "MergeTree",
+    "total_rows": 75209511,
+    "total_bytes": 1950557096
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.fct_meter_events",
+    "engine": "MergeTree",
+    "total_rows": 18634,
+    "total_bytes": 260176
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.fdr_dtr_m",
+    "engine": "MergeTree",
+    "total_rows": 336062,
+    "total_bytes": 19573157
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.feeder_master",
+    "engine": "MergeTree",
+    "total_rows": 16,
+    "total_bytes": 1986
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.final_dtr_demand_block_model_data_p",
+    "engine": "MergeTree",
+    "total_rows": 85786362,
+    "total_bytes": 1860834376
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.meter_master",
+    "engine": "MergeTree",
+    "total_rows": 532112,
+    "total_bytes": 51462404
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.nsc_compliant_details_t",
+    "engine": "MergeTree",
+    "total_rows": 41481,
+    "total_bytes": 1904135
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.office_master",
+    "engine": "MergeTree",
+    "total_rows": 5734,
+    "total_bytes": 364012
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.outages",
+    "engine": "MergeTree",
+    "total_rows": 4669958,
+    "total_bytes": 141007082
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.parent_info",
+    "engine": "MergeTree",
+    "total_rows": 1017187,
+    "total_bytes": 136213942
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.service_request",
+    "engine": "MergeTree",
+    "total_rows": 34855,
+    "total_bytes": 822328
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.twitter",
+    "engine": "MergeTree",
+    "total_rows": 38675,
+    "total_bytes": 8003192
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.weather_data_blockwise",
+    "engine": "MergeTree",
+    "total_rows": 7677,
+    "total_bytes": 239332
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "pgsql.weather_data_daywise",
+    "engine": "MergeTree",
+    "total_rows": 436,
+    "total_bytes": 20757
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "temp.dtr_data",
+    "engine": "MergeTree",
+    "total_rows": 121441,
+    "total_bytes": 852336
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "temp.feeder_data",
+    "engine": "MergeTree",
+    "total_rows": 133651,
+    "total_bytes": 1281614
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "twitter",
+    "engine": "MergeTree",
+    "total_rows": 44,
+    "total_bytes": 14425
+  },
+  {
+    "database": "coe_analytics",
+    "table_name": "view_source_office_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "default",
+    "table_name": "oracle.dtr_remarks_entries_new",
+    "engine": "MergeTree",
+    "total_rows": 38128,
+    "total_bytes": 278161
+  },
+  {
+    "database": "default",
+    "table_name": "oracle.dtr_remarks_entries_old_01",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 38128,
+    "total_bytes": 279244
+  },
+  {
+    "database": "default",
+    "table_name": "test_table",
+    "engine": "MergeTree",
+    "total_rows": 1960700,
+    "total_bytes": 160470
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "SAIDI_SAIFI_SMARTSCS",
+    "engine": "MergeTree",
+    "total_rows": 47064167,
+    "total_bytes": 746988330
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "TOTSMS_VIEW",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "dashboard_navigation_settings",
+    "engine": "MergeTree",
+    "total_rows": 1,
+    "total_bytes": 913
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "feeder_load_survey_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.abstract_for_ltscs_report",
+    "engine": "MergeTree",
+    "total_rows": 4365,
+    "total_bytes": 175715
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.abstract_for_smart_scs",
+    "engine": "MergeTree",
+    "total_rows": 4005,
+    "total_bytes": 145645
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.activity_status_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 178,
+    "total_bytes": 5884
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.adani_sm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1880210,
+    "total_bytes": 165711025
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.agl_free_master",
+    "engine": "MergeTree",
+    "total_rows": 257451,
+    "total_bytes": 42536358
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.amisp_sm_requests",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 88490,
+    "total_bytes": 2708361
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.bmsdlist_operated_data_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 23830899,
+    "total_bytes": 3022534583
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cm_complaint",
+    "engine": "MergeTree",
+    "total_rows": 10000,
+    "total_bytes": 2383758
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtarea_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 35697,
+    "total_bytes": 1013206
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtcategory_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 146,
+    "total_bytes": 19510
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtconsumer_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8514530,
+    "total_bytes": 1506887005
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtdeposite_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8514653,
+    "total_bytes": 397870693
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtfeeder_m",
+    "engine": "MergeTree",
+    "total_rows": 8283,
+    "total_bytes": 469246
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtofficetype_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 9,
+    "total_bytes": 1584
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.cmtuser_office_rel_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 66174,
+    "total_bytes": 1015618
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.complaint_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3504196,
+    "total_bytes": 1249943097
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.complaint_nature",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 181,
+    "total_bytes": 16626
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.complaint_type",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16,
+    "total_bytes": 1949
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.consumer_events",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 231896615,
+    "total_bytes": 6130450112
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.consumer_mapping",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7878077,
+    "total_bytes": 823623541
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.critical_events",
+    "engine": "MergeTree",
+    "total_rows": 37,
+    "total_bytes": 1690
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.current_missing_lt",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 32005108,
+    "total_bytes": 586201916
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.current_missing_lt_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 12246049,
+    "total_bytes": 638038367
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dau_inspection_scs",
+    "engine": "MergeTree",
+    "total_rows": 2740004,
+    "total_bytes": 122823950
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dedicated_dtr_report",
+    "engine": "MergeTree",
+    "total_rows": 4058,
+    "total_bytes": 141007
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dms_migration",
+    "engine": "MergeTree",
+    "total_rows": 20890394,
+    "total_bytes": 1327367931
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_asset_information",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3195,
+    "total_bytes": 118143
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_cat_scs_cl",
+    "engine": "MergeTree",
+    "total_rows": 323014,
+    "total_bytes": 23584540
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_loads_t_inpcmview",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 17139534,
+    "total_bytes": 2149852782
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_mapping_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 343331,
+    "total_bytes": 31921038
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_remarks_entries",
+    "engine": "MergeTree",
+    "total_rows": 144712,
+    "total_bytes": 955813
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_remarks_entries_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 35876,
+    "total_bytes": 440807
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_saidisaifi_allscs",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 197414,
+    "total_bytes": 1731346
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.dtr_saidissaifi_daywise",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 112760,
+    "total_bytes": 1936783
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.eht_feeder_data",
+    "engine": "MergeTree",
+    "total_rows": 683,
+    "total_bytes": 56765
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.emrt_ptr_complaints",
+    "engine": "MergeTree",
+    "total_rows": 456,
+    "total_bytes": 29911
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.emrt_ptr_history",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 11982,
+    "total_bytes": 1099591
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.epccb_oh",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 340,
+    "total_bytes": 18598
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.events_daywise_h",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 10905583,
+    "total_bytes": 480314159
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.events_daywise_hdtr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2935292,
+    "total_bytes": 64351173
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_energy",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 93370,
+    "total_bytes": 6932411
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_energy_tod",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 499008,
+    "total_bytes": 23856766
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_events",
+    "engine": "MergeTree",
+    "total_rows": 63207667,
+    "total_bytes": 1839444803
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_loadsurvey",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 256719556,
+    "total_bytes": 12486621846
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_msn_chng",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_newcharge",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 40310,
+    "total_bytes": 6487132
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_dtr_newcharge_raw",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 60746,
+    "total_bytes": 6679888
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.fdr_meter_status",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 413644,
+    "total_bytes": 6750356
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeder_details_33kv",
+    "engine": "MergeTree",
+    "total_rows": 2305,
+    "total_bytes": 193228
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeder_fld_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8277,
+    "total_bytes": 549202
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeder_master",
+    "engine": "MergeTree",
+    "total_rows": 4714,
+    "total_bytes": 373796
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeder_technical_losses",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 18459,
+    "total_bytes": 1708342
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeder_technical_losses_daywise",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 250,
+    "total_bytes": 20129
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feeders_low_voltage",
+    "engine": "MergeTree",
+    "total_rows": 88606,
+    "total_bytes": 1552863
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.feederwise_ea",
+    "engine": "MergeTree",
+    "total_rows": 147707,
+    "total_bytes": 3990235
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_11kvfdr_map",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4601,
+    "total_bytes": 630951
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_ehtss_fld_mapping",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 675,
+    "total_bytes": 56444
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_epccb_users",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8098,
+    "total_bytes": 413442
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_feeder_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4720,
+    "total_bytes": 251109
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_ltckt_map",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 253337,
+    "total_bytes": 39786120
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_survey_11kv",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1871447,
+    "total_bytes": 237097119
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_survey_33kv",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 199717,
+    "total_bytes": 19714177
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.gis_survey_lt",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1833550,
+    "total_bytes": 212244676
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.holiday_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1086,
+    "total_bytes": 25357
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_energy",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1978,
+    "total_bytes": 214127
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_energy_tod",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16560,
+    "total_bytes": 1210670
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_events",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2255383,
+    "total_bytes": 85036382
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_meter_status",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1146068,
+    "total_bytes": 21541917
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_monthly_billing",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1003,
+    "total_bytes": 131355
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ht_scs_element_tech",
+    "engine": "MergeTree",
+    "total_rows": 150,
+    "total_bytes": 4516
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htbpbillprocess_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 831098,
+    "total_bytes": 126976712
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htcmtconsumer_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7415,
+    "total_bytes": 2323921
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htcmttypeofsupply_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 166,
+    "total_bytes": 10160
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htconsumer_m",
+    "engine": "MergeTree",
+    "total_rows": 7335,
+    "total_bytes": 1092799
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htconsumer_m_cellabs",
+    "engine": "MergeTree",
+    "total_rows": 5399,
+    "total_bytes": 822280
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.htscs_mapping",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5290,
+    "total_bytes": 344084
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ibot_event_codes",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 67,
+    "total_bytes": 1651
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.inspection_scs",
+    "engine": "MergeTree",
+    "total_rows": 339895,
+    "total_bytes": 39977401
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.instant_api_transco_33kv",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 44834729,
+    "total_bytes": 3567160483
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.interruptions_33kvdaywise",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 45485,
+    "total_bytes": 50988
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.invoice_test",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.invoice_test_update",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3474,
+    "total_bytes": 43311
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.loadsurvey_cellabs",
+    "engine": "MergeTree",
+    "total_rows": 182398826,
+    "total_bytes": 7364817187
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.loadsurvey_cellabs_new",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 125621189,
+    "total_bytes": 4790279260
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.loadsurvey_ht",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 10988617,
+    "total_bytes": 619362215
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.loadsurvey_rapdrp",
+    "engine": "MergeTree",
+    "total_rows": 45889285,
+    "total_bytes": 2068106079
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.loadsurvey_rapdrp_new",
+    "engine": "MergeTree",
+    "total_rows": 46034982,
+    "total_bytes": 2429000082
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.lowvoltage_dtr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8532991,
+    "total_bytes": 182109513
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.lowvoltage_dtr_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3339314,
+    "total_bytes": 95062814
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.lowvoltage_sc_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 45660712,
+    "total_bytes": 858046737
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.lowvoltage_sc_tp_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 23915625,
+    "total_bytes": 1406866645
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ltbcrc_entries",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 238477442,
+    "total_bytes": 23497818122
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ltbill_details_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 340033894,
+    "total_bytes": 79928893050
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ltconsledger_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 358433716,
+    "total_bytes": 101009074595
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ltmtr_rdg_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 343652390,
+    "total_bytes": 50419059038
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.ltmtrstatus_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 21,
+    "total_bytes": 2781
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.master_lat_lang_m",
+    "engine": "MergeTree",
+    "total_rows": 7014245,
+    "total_bytes": 614667779
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mats_insp_services_list",
+    "engine": "MergeTree",
+    "total_rows": 218696,
+    "total_bytes": 4312148
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.meter_inst_approval",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 787205,
+    "total_bytes": 87409324
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.meterid_changes_track",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 15926,
+    "total_bytes": 159680
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mis_fct_mats_rmdcmd",
+    "engine": "MergeTree",
+    "total_rows": 1125760,
+    "total_bytes": 66478205
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mob_ir_lat_lang",
+    "engine": "MergeTree",
+    "total_rows": 7292715,
+    "total_bytes": 516396830
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mob_lc_request_m",
+    "engine": "MergeTree",
+    "total_rows": 103989,
+    "total_bytes": 20619156
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mobno_validity",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5848,
+    "total_bytes": 334492
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mt_cons_mtr_rel",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6920000,
+    "total_bytes": 420155824
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mt_meter_monitor",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 10000152,
+    "total_bytes": 1842934439
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.mt_meterstock",
+    "engine": "MergeTree",
+    "total_rows": 18895246,
+    "total_bytes": 1918170783
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.nctcategory_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 41,
+    "total_bytes": 5123
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.newconnection_register",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5492699,
+    "total_bytes": 2412007920
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.office_master",
+    "engine": "MergeTree",
+    "total_rows": 340,
+    "total_bytes": 55462
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.overload_dtr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 328052,
+    "total_bytes": 12125297
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.overload_dtr_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 142234,
+    "total_bytes": 6032191
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.overvoltage_sc_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 604013225,
+    "total_bytes": 11094007875
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.overvoltage_sc_tp_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 304310203,
+    "total_bytes": 19600512123
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.phase_reversal_events",
+    "engine": "MergeTree",
+    "total_rows": 587091,
+    "total_bytes": 17978174
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.redings_amr",
+    "engine": "MergeTree",
+    "total_rows": 163256,
+    "total_bytes": 33818034
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.saidi_saifi_daywise11kv",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 112209,
+    "total_bytes": 2976447
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.saidi_saifi_smartscs_daywise",
+    "engine": "MergeTree",
+    "total_rows": 122522,
+    "total_bytes": 2847725
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sap_ptr_master",
+    "engine": "MergeTree",
+    "total_rows": 1465,
+    "total_bytes": 37663
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.section_profiling",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 82589,
+    "total_bytes": 2434181
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.section_profilingN",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 82589,
+    "total_bytes": 2431598
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_abnormal_low",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6265,
+    "total_bytes": 444650
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_api_request",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16523859,
+    "total_bytes": 812469978
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_api_request_cancel",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4968,
+    "total_bytes": 163437
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_billing_status_t",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 339,
+    "total_bytes": 19320
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_billstop_requests",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 112,
+    "total_bytes": 7138
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_capex_processed",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 426983,
+    "total_bytes": 4760833
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_complaint_request",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 57653,
+    "total_bytes": 4989231
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_cons_consent",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 548590,
+    "total_bytes": 49500639
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_dtr_materials_utilised",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_dtr_survey_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 96823,
+    "total_bytes": 21100649
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_ht_analytics_new",
+    "engine": "MergeTree",
+    "total_rows": 3485,
+    "total_bytes": 1035966
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_ht_loadsurvey",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 15530705,
+    "total_bytes": 1525989177
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_ht_nscreq",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 506,
+    "total_bytes": 78677
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_installers",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 172,
+    "total_bytes": 2824
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_invoice_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 39,
+    "total_bytes": 1099
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_invoice_processed",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 33,
+    "total_bytes": 6300
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_invoice_quantity",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2831483,
+    "total_bytes": 56974481
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_manual_complaint",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 332,
+    "total_bytes": 5871
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_master_datapush",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 18,
+    "total_bytes": 2240
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_meter_unit_rate",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 12,
+    "total_bytes": 795
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_opex_processed",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 348738,
+    "total_bytes": 3899112
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_rejection_remarks",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 25,
+    "total_bytes": 1141
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_request_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 25,
+    "total_bytes": 1520
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_sat_offered_data",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 761402,
+    "total_bytes": 13613681
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_sat_offered_mth",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 60,
+    "total_bytes": 848
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_sla_penalty",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 55,
+    "total_bytes": 5487
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_sla_penalty_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 13,
+    "total_bytes": 1527
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_stl_off_rcdc",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 30,
+    "total_bytes": 1370
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_stl_outlier_scs",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 37742,
+    "total_bytes": 1180202
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_utility_req_rej",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 9,
+    "total_bytes": 1323
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_vip_consumers",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 694628,
+    "total_bytes": 36471940
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.sm_xlpe_cabletypes",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7,
+    "total_bytes": 615
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_dc_rc_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 364067,
+    "total_bytes": 44711783
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_dtr_ea",
+    "engine": "MergeTree",
+    "total_rows": 5061,
+    "total_bytes": 95102
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_feeder_ea",
+    "engine": "MergeTree",
+    "total_rows": 309,
+    "total_bytes": 17457
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meter_status",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 491994,
+    "total_bytes": 36579543
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meter_validation",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 9501806,
+    "total_bytes": 229029893
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_bba",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 752312,
+    "total_bytes": 176550873
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_billdata",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7604424,
+    "total_bytes": 1224293090
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_billdata_daily",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8989623,
+    "total_bytes": 391135685
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_install_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 801314,
+    "total_bytes": 244109199
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_ip",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 303602,
+    "total_bytes": 39238497
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_meters_seals",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 28,
+    "total_bytes": 3176
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_oth_relay_operations",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 45104,
+    "total_bytes": 1928789
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smart_sse_survey",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 97223,
+    "total_bytes": 8278599
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.smtr_bill_status",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 256834,
+    "total_bytes": 18246598
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.substation_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1020,
+    "total_bytes": 39356
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.tcmcomplaint_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 178916,
+    "total_bytes": 28904771
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.total_feeder_m",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 351944,
+    "total_bytes": 41019972
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.transco_events_33kv",
+    "engine": "MergeTree",
+    "total_rows": 26485517,
+    "total_bytes": 1214752899
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.transco_events_33kvjwt",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 30459956,
+    "total_bytes": 1505802966
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.transformer_failure_details",
+    "engine": "MergeTree",
+    "total_rows": 150,
+    "total_bytes": 12351
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.volt_missing_dtr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16020160,
+    "total_bytes": 169811053
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.volt_missing_dtr_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6830177,
+    "total_bytes": 136676665
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.volt_missing_lt",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 260935,
+    "total_bytes": 5078426
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "oracle.volt_missing_lt_old",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 146383,
+    "total_bytes": 6163933
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.R_Organisation",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 341,
+    "total_bytes": 13824
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.dtr_loads",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.dtr_loads_t",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.dtr_loads_t_inpcmv",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 34132218,
+    "total_bytes": 1917569943
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.dtr_loads_t_inpcmview",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.dtrcapacity_load",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.m_rawdata",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6,
+    "total_bytes": 329
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.m_report_column_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3,
+    "total_bytes": 894
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.m_sat_meters",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1277782,
+    "total_bytes": 37928109
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.r_consumer_all",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 704101,
+    "total_bytes": 117940613
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.r_consumermeterlot_details",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.r_network",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 522076,
+    "total_bytes": 25338320
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.r_opex_sla_penalty",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 954,
+    "total_bytes": 13818
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.r_organisation",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 341,
+    "total_bytes": 13824
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_consumer_all",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 741225,
+    "total_bytes": 124095363
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_dtr_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3132792,
+    "total_bytes": 288501980
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_feeder_master",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 17260,
+    "total_bytes": 933852
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_hes_rtc_drift",
+    "engine": "MergeTree",
+    "total_rows": 35079204,
+    "total_bytes": 880385284
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_network",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 474952,
+    "total_bytes": 25086064
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.s_organisation",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 341,
+    "total_bytes": 13824
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.sm_invoice_master",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_alarm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 359014051,
+    "total_bytes": 10884198900
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_alarm_outage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1350165007,
+    "total_bytes": 49226490646
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_blp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 9223222624,
+    "total_bytes": 329893021196
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_blp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1553895077,
+    "total_bytes": 75079700645
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_bpp_cons",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4388042,
+    "total_bytes": 557502680
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_bpp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 8478375,
+    "total_bytes": 1955399594
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_bpp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3070559,
+    "total_bytes": 564024420
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_cbpp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 104028029,
+    "total_bytes": 14376495563
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_cbpp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 16229236,
+    "total_bytes": 2547628598
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_cnsr_datacoverage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 249656744,
+    "total_bytes": 1936356284
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_cnsr_nsc",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 19522,
+    "total_bytes": 6369504
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_consumerlastcommunication",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6623490,
+    "total_bytes": 160452124
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_daywise_cnsr_cnt_summary",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 680897,
+    "total_bytes": 5763099
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_dlp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 223160320,
+    "total_bytes": 8816252516
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_dlp_agg",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 148150886,
+    "total_bytes": 3959438168
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_dtr_mi",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 29069,
+    "total_bytes": 12525315
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_dtr_wise_cnsr_cons_dp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 44403677,
+    "total_bytes": 612917439
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_dtr_wise_cnsr_cons_monthly",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1287007,
+    "total_bytes": 18592782
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_fdr_wise_cnsr_cons_dp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1870132,
+    "total_bytes": 24580741
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_fdr_wise_cnsr_cons_monthly",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 61230,
+    "total_bytes": 944007
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_fdr_wise_dt_ht_cons_dp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 276986,
+    "total_bytes": 4184189
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ea_fdr_wise_dt_ht_cons_monthly",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 10167,
+    "total_bytes": 210906
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_error_data",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1223442432,
+    "total_bytes": 30216667966
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_sp_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 433700363,
+    "total_bytes": 12366094045
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_sp_unmapped",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 847052,
+    "total_bytes": 34269610
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 206143652,
+    "total_bytes": 9766375630
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_tp_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 65442533,
+    "total_bytes": 4164262638
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_event_tp_unmapped",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 13068,
+    "total_bytes": 828542
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_fdr_bpp_collection",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5249,
+    "total_bytes": 71098
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_first_communication",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1399255,
+    "total_bytes": 18604400
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ht_monthlyconsumption",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ip_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2614517605,
+    "total_bytes": 179022060701
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ip_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 381857200,
+    "total_bytes": 35882222863
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_job_error",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 109551,
+    "total_bytes": 5385051
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_lastcommunication_summary",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1071,
+    "total_bytes": 24121
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nameplate",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_alarm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 83848844,
+    "total_bytes": 2340126204
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_alarm_outage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 51708897,
+    "total_bytes": 2051809547
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_blp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 305323788,
+    "total_bytes": 18351925350
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_bpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1035703,
+    "total_bytes": 189731341
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_bpp_cons",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 110112,
+    "total_bytes": 16969838
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_cbpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5037498,
+    "total_bytes": 876726909
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_datacoverage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2570810,
+    "total_bytes": 7610836
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_dlp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6406513,
+    "total_bytes": 326979168
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_dlp_agg",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4848754,
+    "total_bytes": 198347578
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_event",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 45972419,
+    "total_bytes": 2523552198
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_event_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 11638772,
+    "total_bytes": 816083457
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_event_unmapped",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 2000,
+    "total_bytes": 151310
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_first_communication",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 102880,
+    "total_bytes": 2463847
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_ip",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 94456350,
+    "total_bytes": 10934989190
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_lastcommunication",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 231062,
+    "total_bytes": 4344944
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_lod_mangmt",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 84106,
+    "total_bytes": 929935
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_nameplate",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_ondemand_nameplate",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_nw_outage_report",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_oldmeter_to_sm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 616438,
+    "total_bytes": 332203078
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_ondemand_nameplate",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 81761,
+    "total_bytes": 2345688
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_reportfilter_consumer",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 580542,
+    "total_bytes": 6307230
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_reportgeneration",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 267056,
+    "total_bytes": 25398334
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_sat_bpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 6599868,
+    "total_bytes": 29612752
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_sat_dp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 3637,
+    "total_bytes": 66597
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_sla_bpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_sla_dp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 278306,
+    "total_bytes": 5339460
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_sla_outage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 26103989,
+    "total_bytes": 400407449
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "smdata.t_smtosm_cnsr",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5763,
+    "total_bytes": 2894834
+  },
+  {
+    "database": "epdatabank",
+    "table_name": "volt_missing_dtr_N",
+    "engine": "MergeTree",
+    "total_rows": 82920,
+    "total_bytes": 1045397
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "oracle.htconsumer_m_cellabs",
+    "engine": "MergeTree",
+    "total_rows": 5429,
+    "total_bytes": 826738
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_alarm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 327364039,
+    "total_bytes": 9586024114
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_alarm_outage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 934438185,
+    "total_bytes": 31886813531
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_blp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 7474040804,
+    "total_bytes": 228276907912
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_blp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 866427409,
+    "total_bytes": 37859022748
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_bpp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4573955,
+    "total_bytes": 1071557914
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_bpp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 594056,
+    "total_bytes": 149961350
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_cbpp_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 4931123,
+    "total_bytes": 654329792
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_cbpp_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1902329,
+    "total_bytes": 292175480
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_dlp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 159622749,
+    "total_bytes": 6201199609
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_error_data",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_event_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 793506343,
+    "total_bytes": 18067132360
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_event_sp_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 322147861,
+    "total_bytes": 9012253542
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_event_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 128764332,
+    "total_bytes": 5647327644
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_event_tp_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 44615086,
+    "total_bytes": 2750245419
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_ip_sp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 1675783757,
+    "total_bytes": 109227982757
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_ip_tp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 241002771,
+    "total_bytes": 22230091235
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_alarm",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 56218381,
+    "total_bytes": 1522615095
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_alarm_outage",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 27096812,
+    "total_bytes": 925464367
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_blp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 154442509,
+    "total_bytes": 7977172971
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_bpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 816494,
+    "total_bytes": 138701129
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_cbpp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 437932,
+    "total_bytes": 70200029
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_dlp",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5832651,
+    "total_bytes": 258993927
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_event",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 22727094,
+    "total_bytes": 1110830320
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_event_snapshot",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 5721566,
+    "total_bytes": 398862127
+  },
+  {
+    "database": "epdatabank2",
+    "table_name": "smdata.t_nw_ip",
+    "engine": "ReplacingMergeTree",
+    "total_rows": 46777824,
+    "total_bytes": 5178131245
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "activity_status_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "agl_free_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "bmsdlist_operated_data_t",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "cmtarea_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "cmtcategory_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "cmtconsumer_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "consumer_events",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "consumer_lat_lang",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "consumer_mapping",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "dtr_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "dtr_saidisaifi_allscs",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "eht_feeder_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "fdr_dtr_events",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "fdr_dtr_newcharge",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "fdr_dtr_newcharge_raw",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feeder_dtr_smart_summary_total",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feeder_fld_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feeder_load_survey",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feeder_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feeder_technical_losses",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "feederwise_ea",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_11kvfdr_map",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_ehtss_fld_mapping",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_epccb_users",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_feeder_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_ltckt_map",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_survey_11kv",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_survey_33kv",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "gis_survey_lt",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ht_amr_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ht_category_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ht_consumer_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ht_scs_element_tech",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ht_typeof_supply",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "htbpbillprocess_t",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "htscs_mapping",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "instant_api_transco_33kv",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "lt_billing_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "lt_category_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "lt_consumer_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "lt_meter_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "meter_data",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "newconnection_register",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "office_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "oracle.emrt_ptr_history",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ptr_history",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ptr_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "sm_api_request",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "smart_meters_install_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "smartmeters_installed",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "ss_master",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_blp_sp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_blp_tp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_bpp_sp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_bpp_tp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_dlp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_ip_sp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_ip_tp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_nw_blp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_nw_bpp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_nw_dlp",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_nw_event",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "t_nw_ip",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "tcmcomplaint_details",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "total_feeder_m",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epdatalake",
+    "table_name": "transco_events_33kvjwt",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "eplogs",
+    "table_name": "hyperdx_sessions",
+    "engine": "MergeTree",
+    "total_rows": 75380,
+    "total_bytes": 126996152
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_logs",
+    "engine": "MergeTree",
+    "total_rows": 9439458,
+    "total_bytes": 106968683
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_metrics_exponential_histogram",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_metrics_gauge",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_metrics_histogram",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_metrics_sum",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_metrics_summary",
+    "engine": "MergeTree",
+    "total_rows": 0,
+    "total_bytes": 0
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_traces",
+    "engine": "MergeTree",
+    "total_rows": 50739,
+    "total_bytes": 3371588
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_traces_trace_id_ts",
+    "engine": "MergeTree",
+    "total_rows": 33352,
+    "total_bytes": 803945
+  },
+  {
+    "database": "eplogs",
+    "table_name": "otel_traces_trace_id_ts_mv",
+    "engine": "MaterializedView",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "excess_lead_month",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "excess_lead_month1",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "min_max_ph_reversal_events_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.daily_consumption",
+    "engine": "MergeTree",
+    "total_rows": 11551398,
+    "total_bytes": 4233899824
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.daily_consumption_negcount",
+    "engine": "MergeTree",
+    "total_rows": 3334,
+    "total_bytes": 601923
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.dtr_master_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.fdr_master_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.feeder_dtr_smart_summary_total",
+    "engine": "MergeTree",
+    "total_rows": 4715,
+    "total_bytes": 211802
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.lt_ht_master_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.monthly_consumption_2025",
+    "engine": "MergeTree",
+    "total_rows": 725809,
+    "total_bytes": 101695493
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.monthly_consumption_2026",
+    "engine": "MergeTree",
+    "total_rows": 742092,
+    "total_bytes": 38663338
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.phase_reversal_events",
+    "engine": "MergeTree",
+    "total_rows": 953400,
+    "total_bytes": 29249687
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.sm_panchayatraj_data",
+    "engine": "MergeTree",
+    "total_rows": 823188,
+    "total_bytes": 6130016
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.sm_profile_data",
+    "engine": "MergeTree",
+    "total_rows": 4299704,
+    "total_bytes": 59302900
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.street_lights_scs_outliers",
+    "engine": "MergeTree",
+    "total_rows": 16926999,
+    "total_bytes": 350480097
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.street_lights_scs_outliers_mv",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_ip_sp_data",
+    "engine": "MergeTree",
+    "total_rows": 2516416486,
+    "total_bytes": 219581595473
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_ip_sp_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_ip_tp_data",
+    "engine": "MergeTree",
+    "total_rows": 376276551,
+    "total_bytes": 43157557915
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_ip_tp_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_nw_ip_dtr_data",
+    "engine": "MergeTree",
+    "total_rows": 95754192,
+    "total_bytes": 14396149750
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_nw_ip_dtr_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_nw_ip_fdr_data",
+    "engine": "MergeTree",
+    "total_rows": 4924263,
+    "total_bytes": 813121126
+  },
+  {
+    "database": "epreports",
+    "table_name": "oracle.t_nw_ip_fdr_data_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_communication_fdrdtr_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_communication_lt_ht_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_communication_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_dtr_communication",
+    "engine": "MergeTree",
+    "total_rows": 144227,
+    "total_bytes": 1347048
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_dtrcommunication_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_fdr_communication",
+    "engine": "MergeTree",
+    "total_rows": 9725,
+    "total_bytes": 80407
+  },
+  {
+    "database": "epreports",
+    "table_name": "smart_fdrcommunication_view",
+    "engine": "View",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "Stage CRTCL_EQP_HIST",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "abb_plact_rep",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "abb_plact_rep_apr_2016",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "activity_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "activity_m_bkp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "activity_m_history",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "activity_m_temp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "adaptive_traffic",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_dummy",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_pollution",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_pollution_280624",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_pollution_json",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_quality",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_quality_index",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_quality_index_json",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "air_quality_mq",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "airquality_observed",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alert_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alert_incident_role_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alert_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alert_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alert_t_bkp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "alt_to_inc",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "app_version_info",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "area_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "atcs_traffic_alerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "atcs_traffic_signal_static",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "atcs_transaction_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "atcs_transport_dynamic_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "atcs_transport_static_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "attend_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "authorization_tokens",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bill_consumption_data_h_bck",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bin_demographic",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bincollection_status",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bininfo",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "binmaster",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "birth_death_records_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc8fdfanavg",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc8idfanavg",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc8pafanavg",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc_1_final_ds_history_year",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc_2_final_history",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc_3_final_history_year",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "buc_3_final_history_year_140624",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "budget_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bulk_mtr_rdg",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "bus_tracking",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "card_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "card_transaction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "category_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ccc_property",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ccms_test",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "cercallowablecosts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "cg_req_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "challan_transaction_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "chat_box",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "citydashboard_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "click_to_call",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "cmtcategory_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "cmtofficetype_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "coal_consumption_predict",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "collection_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "com_abs_eff",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "com_abs_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "com_department_role",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "com_sla_delay",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_chtr_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_details_t_0103_b",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_details_t_bkp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_details_t_test",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_details_tt",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "compliant_sla",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "consumer_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "convex_hhtag_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "convex_hhtag_t_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "covid_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "covid_details_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "crime_abs_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "crime_information",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "criticalequipmenthistory",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "curr_play_msg_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "customer",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "customer_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "daily_weather",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dc_cal_forecast",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "demand_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "demand_taxdetails_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "device_access_track",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "device_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "device_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "device_details_t_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "device_specifications",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_airpollution",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_bindetails",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_datetime",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_datetime1",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_fanloadtags",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_fantagsinfo",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_nature",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_office_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_revenue",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_section",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_station_type",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_swm_vehicle",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_swm_vendor",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_time",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_time_blocks",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dim_time_hr",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "disease_outbreak",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "disease_outbreak_track",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "document_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dorscon_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "drool_airquality",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "drool_entity",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dtr_asset_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "dummy_cg_sla",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ecb_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "email_sms_config",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "email_template_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "emp_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "employee_device_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "emr_call_box",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "entity_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "env_downtime_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "env_hours_login",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "etoilet_feedback",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "event_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "excep_message",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "expenditure_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "facebook_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fact_posoco_demand_meet",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fb1",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_airpollution",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_bincollection",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_compliants",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_intra_state_dailyre",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_pi_trans_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_revenue",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_smartbin",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fct_swm_vehicle",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "feeder_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "feederwise_ea",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fg_dictionary_elements",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "flood_info",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "flood_service_request",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fuel_theft_filling_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "fuel_theft_filling_t_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "garbage_collection_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "garbage_collection_details_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "garbage_collection_details_l",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "garbagepointinfo",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "grievances_sla",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "grivencecelldata",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "grivencecelldata_bkp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "group_alert",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "guard_tour_log",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "guard_tour_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "guard_tour_role_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "health_nlp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "health_nlp1",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "health_nlp_170325",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "health_nlp_pr",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "holiday_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "holiday_type_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "household_propertytax",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_assign_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_bus_stops",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_buses",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_buses_h",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_route_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ibts_routes",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "inc_category_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_fuelalerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_location",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_route",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_route_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_vehicles",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itiget_vehicles_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itigettrip_alerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itigettrip_alerts_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itigettrip_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itigettrip_details_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "itms_request_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "kpi_config",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "kpi_sla_config",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "lake_water_quality",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "layer_city_mapping",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "layer_role_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "layers_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "location",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ltbill_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "mdm_event_details_inc_p",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "mdm_event_details_inc_p_10",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "mdm_event_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "meter_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "mobile_colldetails_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "mode_type_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "modelmetrics",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "notification_history",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "o_mcost",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "office_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "otp_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "outage_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "outages",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "over_head_tank",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "paecb_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "parent_info",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "parent_info_f",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pas_call_log",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pas_ecb_vmd",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pas_status_log",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "patrol_vehicles_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pbs_ridetransactiondata",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pbs_usermaster",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pbs_utilisation_alerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pbsuserpaymentdata",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pgrs_complaint_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "plant_solar_block_wise_prediction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pm10_prediction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "policecrimedata",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "population",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "power_outage_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "property_tax_efficiency",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "propertytax_pay_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "pump_station",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "push_notifications_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "quarantine_tracker",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "rain_info",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "rapid_survey_aquaculture",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "re_isgs_stations",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "register_reads",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "registeredlocations",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "regression_metrics",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "regression_metrics_solar_wind",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "reliefcampdetails",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "req_status_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "request_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "reservoir_water",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "resource_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "resource_tour_log",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "resource_tour_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "resource_tour_role_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "resource_type_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "revenue_det_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "revenue_recommendations",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "rfinfo",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "rlvd_echallan",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "roadsweeping_vehicles_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "roadsweeping_vehicles_t_0103_b",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "root_cause",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "route_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "rule_property_eff",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "samples_tested",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sap_bw_coal_report",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "scheduleprocess_det",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "secretariat_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "seg_role_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_cfg",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_cfg_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_cfg_0103_b",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_cfg_13_11_25",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_city_mapping",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_test",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segment_wise_downtime",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segmentewiseeventdetails",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segmentwiseanalysisalerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segmentwisecontrolledstatus",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "segmentwisemastercount",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "service_point",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "service_request",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "severity_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sg_prediction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "shift_based_delay",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "situational_dashboard_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sla_hours",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "slr_invgen_energy",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "slr_plantgen_enrgy",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_air_quality",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_bin_abstract",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_bin_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_parking",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_street_light",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_vehicle_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_vehicle_status",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smart_water_meter",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmeter_billdata",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmeter_loadprofile",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmeter_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmeterdevicegroup",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmetermetatags",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartmetertemplates",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartparking_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartparking_t_bkp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smartpole_wifi_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smoc_kpi",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smoc_kpi_test",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smoc_kpis",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "smoc_region_kpi",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sms_email_track",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sms_template_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "social_media",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sop_act_config",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sop_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sop_m_history",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sop_m_temp",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "staff_attendance",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "staff_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "state_solar_prediction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "state_wind_prediction",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "statedemandpredicted_year",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "statedemandpredicted_year_maxdemand",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "stationcapacities",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "stationcapacities_new",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_alerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_control_cabinet",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_group",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_h",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_model",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "streetlight_uptime",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sub_segment_cfg_test",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sub_segment_cfg_test_2024_01",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "sub_segment_cfg_test_default",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_alerts_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_alerts_t_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_alerts_t_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_bin_dummy",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_dashboard_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_user_collection_charges",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "swm_vehicle_distance",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "test08102024",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "tradelicence_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "tradelicence_t_0103_b",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "traffic_congestion",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "tripdetails_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "twitter",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "twitter_analysis",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ucc_consumer_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ucc_consumer_m_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ucc_consumer_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_dashboard_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_dashboard_data_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_fuel_details",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_fuel_details_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_fuel_track_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_location_details_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_model",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_routecoverage",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_routecoverage_0603",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_track_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_track_t_h",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehicle_track_t_h_0103",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehiclestop_det_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehiclevoilation_alerts",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vehiclevoilation_det",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vendor_info",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "viral_diseases",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vmd_device_status",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vmd_livemessage",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vmd_prerecorded_msgs",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vmd_prerecorded_video",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vw_buc_6_history_year",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vw_criticalequipmenthistory",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "vw_office_master_commercial_stage",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "ward_mapping",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "waste_container",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "waste_container_h",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "waste_container_isle",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "waste_container_model",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "water_quality_parameters",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "water_scada_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "water_source_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "water_tax_efficiency",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "weather_data",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "weather_details_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "wifi_clients",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_ccc_user",
+    "table_name": "wifi_interface",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "business_hours",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "category_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "cons_category_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "consumer_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "department_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "designation_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "dtr_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "employee_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "entity_type_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "feeder_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "fin_yr_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "global_param_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "group_area_mapping",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "map_type",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "office_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "office_type_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "project_group_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_dept_role",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_general_config",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_object_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_object_type_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_resource_authentication",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_resource_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_resource_permission",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_resource_role_t",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_role_m",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_role_type",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "rbac_user_role",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "substation_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  },
+  {
+    "database": "pg_common_user",
+    "table_name": "user_master",
+    "engine": "PostgreSQL",
+    "total_rows": null,
+    "total_bytes": null
+  }
+]

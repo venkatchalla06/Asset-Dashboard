@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # APEPDCL Backend API
+  apepdcl-backend:
+    build: .
+    container_name: apepdcl-backend-api
+    restart: always
+    ports:
+      - "4000:4000"
+    depends_on:
+      - redis
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - LOG_FORMAT=json
+      - ORACLE_LIB_DIR=/opt/oracle/instantclient_23_7
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: 1G
+    volumes:
+      - app_logs:/usr/src/app/logs
+    networks:
+      - observability-net
+
+  # Prometheus — Metrics Collection
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: apepdcl-prometheus
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - observability-net
+
+  # Grafana — Visualization Dashboards
+  grafana:
+    image: grafana/grafana:latest
+    container_name: apepdcl-grafana
+    ports:
+      - "4001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./config/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - observability-net
+
+  # Loki — Log Aggregation
+  loki:
+    image: grafana/loki:latest
+    container_name: apepdcl-loki
+    ports:
+      - "4002:3100"
+    volumes:
+      - ./config/loki-config.yaml:/etc/loki/local-config.yaml:ro
+    networks:
+      - observability-net
+
+  # Promtail — Log Shipper
+  promtail:
+    image: grafana/promtail:latest
+    container_name: apepdcl-promtail
+    volumes:
+      - app_logs:/var/log/app
+      - ./config/promtail-config.yaml:/etc/promtail/config.yml:ro
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - observability-net
+
+  # Redis — Session Storage
+  redis:
+    image: redis:alpine
+    container_name: apepdcl-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - observability-net
+
+  # APEPDCL Frontend (Vite/React)
+  apepdcl-frontend:
+    build:
+      context: ../apepdcl-frontend
+      dockerfile: Dockerfile
+    container_name: apepdcl-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - apepdcl-backend
+    networks:
+      - observability-net
+
+networks:
+  observability-net:
+    driver: bridge
+
+volumes:
+  app_logs:
+  prometheus_data:
+  grafana_data:

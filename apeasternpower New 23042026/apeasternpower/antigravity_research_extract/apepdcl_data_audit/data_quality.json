@@ -1,0 +1,17 @@
+[
+  {
+    "db": "epdatabank",
+    "table": "oracle.ltbill_details_t",
+    "nulls": []
+  },
+  {
+    "db": "coe_analytics",
+    "table": "analysis_user.meter_master",
+    "nulls": []
+  },
+  {
+    "db": "coe_analytics",
+    "table": "analysis_user.outages",
+    "nulls": []
+  }
+]

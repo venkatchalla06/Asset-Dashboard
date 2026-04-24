@@ -1,0 +1,47 @@
+{
+    "frameworks": [
+        {
+            "theory": "Newtonian Gravity",
+            "antigravity_requirement": "Negative mass",
+            "feasibility": "Superceded physics model"
+        },
+        {
+            "theory": "General Relativity",
+            "antigravity_requirement": "Violation of Weak Energy Condition (Negative density)",
+            "feasibility": "Mathematically viable, materially unverified"
+        },
+        {
+            "theory": "Quantum Field Theory",
+            "antigravity_requirement": "Vector or Scalar repulsive field coupling",
+            "feasibility": "Standard graviton spin-2 precludes repulsion"
+        }
+    ],
+    "experiments": [
+        {
+            "name": "ALPHA-g (CERN)",
+            "year": 2023,
+            "claim": "Antimatter falls up",
+            "result": "Debunked. Antihydrogen falls down equivalent to normal matter",
+            "credibility_score": 10
+        },
+        {
+            "name": "Podkletnov Shield",
+            "year": 1992,
+            "claim": "Rotating YBCO superconductor reduces gravity by 2%",
+            "result": "Unreproducible. Likely RF interference.",
+            "credibility_score": 1
+        },
+        {
+            "name": "EmDrive",
+            "year": 2001,
+            "claim": "Microwave resonance causes reactionless thrust",
+            "result": "Debunked (TU Dresden 2021). Thermal expansion artifacts.",
+            "credibility_score": 0
+        }
+    ],
+    "roadblocks": [
+        "Energy limits (10^30 Joules needed for macroscopic metric warping)",
+        "Absence of macroscopic exotic matter (negative mass)",
+        "Causality horizon problems in FTL metrics"
+    ]
+}

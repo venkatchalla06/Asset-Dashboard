@@ -1,0 +1,142 @@
+/* Brand RGB tokens (space-separated) for Tailwind: rgb(var(--color-brand-600) / <alpha-value>) */
+
+/* Default = legacy www.apeasternpower.com palette (nav / primary #19559f from HeaderFooter.css) */
+:root {
+  --color-brand-50: 239 244 250;
+  --color-brand-100: 223 232 242;
+  --color-brand-200: 191 210 234;
+  --color-brand-300: 143 176 219;
+  --color-brand-400: 95 142 204;
+  --color-brand-500: 63 120 184;
+  --color-brand-600: 25 85 159;
+  --color-brand-700: 21 74 136;
+  --color-brand-800: 18 62 114;
+  --color-brand-900: 15 51 94;
+  --color-brand-950: 10 37 71;
+}
+
+html[data-theme='fluent'] {
+  --color-brand-50: 239 248 255;
+  --color-brand-100: 219 238 255;
+  --color-brand-200: 184 221 249;
+  --color-brand-300: 120 184 240;
+  --color-brand-400: 46 154 225;
+  --color-brand-500: 0 120 212;
+  --color-brand-600: 0 108 189;
+  --color-brand-700: 0 90 158;
+  --color-brand-800: 26 58 82;
+  --color-brand-900: 15 42 61;
+  --color-brand-950: 10 28 44;
+}
+
+html[data-theme='material'] {
+  --color-brand-50: 232 234 246;
+  --color-brand-100: 197 202 233;
+  --color-brand-200: 159 168 218;
+  --color-brand-300: 121 134 203;
+  --color-brand-400: 92 107 192;
+  --color-brand-500: 63 81 181;
+  --color-brand-600: 57 73 171;
+  --color-brand-700: 48 63 159;
+  --color-brand-800: 40 53 147;
+  --color-brand-900: 26 35 126;
+  --color-brand-950: 13 20 71;
+}
+
+html[data-theme='atlassian'] {
+  --color-brand-50: 222 235 255;
+  --color-brand-100: 179 212 255;
+  --color-brand-200: 76 154 255;
+  --color-brand-300: 38 132 255;
+  --color-brand-400: 0 101 255;
+  --color-brand-500: 0 82 204;
+  --color-brand-600: 7 71 166;
+  --color-brand-700: 0 61 153;
+  --color-brand-800: 9 45 74;
+  --color-brand-900: 9 30 66;
+  --color-brand-950: 7 19 43;
+}
+
+html[data-theme='fiori'] {
+  --color-brand-50: 229 244 250;
+  --color-brand-100: 200 232 245;
+  --color-brand-200: 157 212 237;
+  --color-brand-300: 107 191 222;
+  --color-brand-400: 56 159 204;
+  --color-brand-500: 0 112 177;
+  --color-brand-600: 0 99 157;
+  --color-brand-700: 0 84 131;
+  --color-brand-800: 26 77 102;
+  --color-brand-900: 10 60 82;
+  --color-brand-950: 6 42 56;
+}
+
+html[data-theme='glass'] {
+  --color-brand-50: 240 247 255;
+  --color-brand-100: 220 238 255;
+  --color-brand-200: 184 219 255;
+  --color-brand-300: 126 184 252;
+  --color-brand-400: 74 144 226;
+  --color-brand-500: 43 108 176;
+  --color-brand-600: 30 90 150;
+  --color-brand-700: 23 74 124;
+  --color-brand-800: 30 58 95;
+  --color-brand-900: 15 39 68;
+  --color-brand-950: 7 26 48;
+}
+
+html[data-theme='neumorphism'] {
+  --color-brand-50: 240 244 248;
+  --color-brand-100: 226 232 240;
+  --color-brand-200: 203 213 225;
+  --color-brand-300: 148 163 184;
+  --color-brand-400: 100 116 139;
+  --color-brand-500: 71 85 105;
+  --color-brand-600: 59 91 138;
+  --color-brand-700: 51 65 85;
+  --color-brand-800: 30 41 59;
+  --color-brand-900: 15 23 42;
+  --color-brand-950: 2 6 23;
+}
+
+html[data-theme='fintech'] {
+  --color-brand-50: 248 250 252;
+  --color-brand-100: 241 245 249;
+  --color-brand-200: 226 232 240;
+  --color-brand-300: 203 213 225;
+  --color-brand-400: 56 189 248;
+  --color-brand-500: 14 165 233;
+  --color-brand-600: 2 132 199;
+  --color-brand-700: 3 105 161;
+  --color-brand-800: 30 41 59;
+  --color-brand-900: 15 23 42;
+  --color-brand-950: 2 6 23;
+}
+
+html[data-theme='minimalist'] {
+  --color-brand-50: 248 250 252;
+  --color-brand-100: 241 245 249;
+  --color-brand-200: 226 232 240;
+  --color-brand-300: 203 213 225;
+  --color-brand-400: 148 163 184;
+  --color-brand-500: 100 116 139;
+  --color-brand-600: 71 85 105;
+  --color-brand-700: 51 65 85;
+  --color-brand-800: 30 41 59;
+  --color-brand-900: 15 23 42;
+  --color-brand-950: 2 6 23;
+}
+
+html[data-theme='gradient'] {
+  --color-brand-50: 245 243 255;
+  --color-brand-100: 237 233 254;
+  --color-brand-200: 221 214 254;
+  --color-brand-300: 196 181 253;
+  --color-brand-400: 139 92 246;
+  --color-brand-500: 99 102 241;
+  --color-brand-600: 79 70 229;
+  --color-brand-700: 67 56 202;
+  --color-brand-800: 49 46 129;
+  --color-brand-900: 30 27 75;
+  --color-brand-950: 15 10 46;
+}

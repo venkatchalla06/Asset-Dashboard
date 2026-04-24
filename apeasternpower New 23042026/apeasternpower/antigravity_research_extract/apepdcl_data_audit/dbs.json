@@ -1,0 +1,54 @@
+[
+  {
+    "name": "INFORMATION_SCHEMA",
+    "engine": "Memory"
+  },
+  {
+    "name": "clickhouse",
+    "engine": "Atomic"
+  },
+  {
+    "name": "coe_analytics",
+    "engine": "Atomic"
+  },
+  {
+    "name": "default",
+    "engine": "Atomic"
+  },
+  {
+    "name": "epdatabank",
+    "engine": "Atomic"
+  },
+  {
+    "name": "epdatabank2",
+    "engine": "Atomic"
+  },
+  {
+    "name": "epdatalake",
+    "engine": "Atomic"
+  },
+  {
+    "name": "eplogs",
+    "engine": "Atomic"
+  },
+  {
+    "name": "epreports",
+    "engine": "Atomic"
+  },
+  {
+    "name": "information_schema",
+    "engine": "Memory"
+  },
+  {
+    "name": "pg_ccc_user",
+    "engine": "PostgreSQL"
+  },
+  {
+    "name": "pg_common_user",
+    "engine": "PostgreSQL"
+  },
+  {
+    "name": "system",
+    "engine": "Atomic"
+  }
+]

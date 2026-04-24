@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "source": "mock",
+    "description": "Offline fallback fixtures aligned with apepdcl-backend/config/mock_db.js",
+    "generatedAt": "2026-04-23T00:00:00.000Z"
+  },
+  "ltConsumers": [
+    {
+      "scno": "VJA1234567",
+      "name": "John Doe",
+      "category": "LT-DOMESTIC",
+      "status": "L",
+      "dueAmount": 450.00,
+      "dueDate": "2024-03-15",
+      "mobile": "9876543210"
+    },
+    {
+      "scno": "VJA7654321",
+      "name": "Kumar Residence",
+      "category": "LT-DOMESTIC",
+      "status": "L",
+      "dueAmount": 420.00,
+      "dueDate": "2024-02-15",
+      "mobile": "9999900002"
+    }
+  ],
+  "htConsumers": [
+    {
+      "scno": "HT001234",
+      "name": "Demo Industrial Consumer",
+      "category": "Industrial (III)",
+      "status": "L",
+      "dueAmount": 284500.00,
+      "dueDate": "2026-05-15",
+      "load": "500",
+      "circle": "Vizag Circle"
+    }
+  ],
+  "testUsers": [
+    {
+      "username": "WEBSITE",
+      "password": "WEBSITE",
+      "userType": "LT",
+      "scno": "VJA1234567"
+    },
+    {
+      "username": "ht_test_user",
+      "password": "TestPass@123",
+      "userType": "HT",
+      "scno": "HT001234"
+    }
+  ],
+  "invalidScnos": ["INVALID99", "000000"],
+  "expectedNewsCount": 2,
+  "expectedCategories": ["Domestic", "Commercial", "Industrial", "Agricultural"]
+}
