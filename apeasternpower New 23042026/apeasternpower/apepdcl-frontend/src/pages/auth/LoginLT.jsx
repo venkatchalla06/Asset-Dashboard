@@ -1,17 +1,29 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Shield, RefreshCw, Zap, FileText, CreditCard, BarChart3, Phone } from 'lucide-react';
+import {
+  Eye, EyeOff, Shield, RefreshCw,
+  FileText, CreditCard, BarChart3, Phone,
+  Zap, ArrowRight,
+} from 'lucide-react';
 import Logo from '../../components/ui/Logo';
 import axiosInstance from '../../api/axiosInstance';
+import { fetchAuthSession } from '../../api/authSession';
+import useAuthStore from '../../store/authStore';
 import { Encrypt } from '../../utils/encryption';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 
+const STATS = [
+  { value: '47L+', label: 'Consumers' },
+  { value: '13',   label: 'Districts' },
+  { value: '24/7', label: 'Support' },
+];
+
 const FEATURES = [
   { icon: FileText,  text: 'View & download electricity bills' },
-  { icon: CreditCard, text: 'Pay via multiple payment gateways' },
+  { icon: CreditCard, text: 'Pay online via multiple gateways' },
   { icon: BarChart3, text: 'Track consumption & load profiles' },
-  { icon: Phone,     text: 'Register and track complaints' },
+  { icon: Phone,     text: 'Register and track service requests' },
 ];
 
 export default function LoginLT() {
@@ -27,18 +39,28 @@ export default function LoginLT() {
   const [showCaptcha, setShowCaptcha] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem('apepdcl_token');
-    const user  = localStorage.getItem('apepdcl_user');
-    if (token && user) navigate('/home-lt', { replace: true });
+    let active = true;
+    (async () => {
+      const u = await fetchAuthSession();
+      if (!active || !u) return;
+      if (!u.isPasswordChanged && ['DDO', 'DEPTCSC', 'APNACSC'].includes(u.userType)) {
+        navigate('/change-password', { replace: true });
+      } else if (u.userType === 'DDO') {
+        navigate('/ddo', { replace: true });
+      } else if (['DEPTCSC', 'APNACSC'].includes(u.userType)) {
+        navigate('/csc', { replace: true });
+      } else {
+        navigate('/home-lt', { replace: true });
+      }
+    })();
+    return () => { active = false; };
   }, [navigate]);
 
   const loadCaptcha = useCallback(async () => {
     try {
       const res = await axiosInstance.get('/captcha/generate', { responseType: 'text' });
       setCaptchaSvg(res.data);
-    } catch (err) {
-      console.error('Captcha load failed:', err.message);
-    }
+    } catch { /* silent */ }
   }, []);
 
   useEffect(() => { loadCaptcha(); }, [loadCaptcha]);
@@ -56,8 +78,7 @@ export default function LoginLT() {
   }
 
   function applyLoginSuccess(res) {
-    localStorage.setItem('apepdcl_token', res.data.token);
-    localStorage.setItem('apepdcl_user', JSON.stringify(res.data.user));
+    useAuthStore.getState().setUserFromSession(res.data.user);
     const { userType, isPasswordChanged } = res.data.user;
     if (!isPasswordChanged && ['DDO', 'DEPTCSC', 'APNACSC'].includes(userType)) {
       navigate('/change-password', { replace: true });
@@ -72,9 +93,9 @@ export default function LoginLT() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!form.username.trim())                    return setError('Username is required');
-    if (!form.password)                            return setError('Password is required');
-    if (showCaptcha && !form.captcha)              return setError('CAPTCHA verification required');
+    if (!form.username.trim()) return setError('Username is required');
+    if (!form.password)         return setError('Password is required');
+    if (showCaptcha && !form.captcha) return setError('CAPTCHA verification required');
 
     setLoading(true);
     setError('');
@@ -84,7 +105,6 @@ export default function LoginLT() {
         password: Encrypt(form.password),
       };
       if (showCaptcha) payload.captcha = form.captcha;
-
       const res = await axiosInstance.post('/auth/login-lt', payload);
       if (res.data.success) {
         applyLoginSuccess(res);
@@ -128,7 +148,7 @@ export default function LoginLT() {
   async function handleVerifyOtp(e) {
     e.preventDefault();
     if (!otpForm.username.trim()) return setError('Username is required');
-    if (!otpForm.otp.trim()) return setError('OTP is required');
+    if (!otpForm.otp.trim())      return setError('OTP is required');
 
     setLoading(true);
     setError('');
@@ -149,269 +169,297 @@ export default function LoginLT() {
     }
   }
 
+  function switchMode(mode) {
+    setLoginMode(mode);
+    setError('');
+    setOtpRequested(false);
+  }
+
   return (
-    <div className="min-h-screen bg-neutral-50 flex">
+    <div className="min-h-screen flex">
 
-      {/* ── Left branding panel ──────────────────────────── */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-2/5 relative bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 flex-col justify-between p-12 overflow-hidden">
-        {/* Grid texture */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }} />
+      {/* ── Brand panel ─────────────────────────────────────── */}
+      <div className="hidden lg:flex lg:w-5/12 xl:w-[44%] bg-brand-950 flex-col justify-between p-12 relative overflow-hidden">
 
-        {/* Content */}
+        {/* Geometric accent lines */}
+        <div className="absolute top-0 right-0 w-px h-full bg-brand-800" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-brand-800" />
+        <div className="absolute top-20 right-12 w-16 h-16 border border-brand-800 rounded-full opacity-40" />
+        <div className="absolute top-28 right-20 w-8 h-8 border border-brand-700 rounded-full opacity-30" />
+        <div className="absolute bottom-32 left-12 w-24 h-24 border border-brand-800 rounded-full opacity-20" />
+        {/* Brand accent block */}
+        <div className="absolute top-0 left-0 w-1 h-32 bg-brand-500" />
+
+        {/* Top: logo + tagline */}
         <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-lg">
+          <div className="flex items-center gap-3 mb-10">
+            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center flex-shrink-0">
               <Logo size="sm" className="h-9 w-9" />
             </div>
             <div>
-              <p className="text-white font-bold text-sm leading-tight">APEPDCL</p>
-              <p className="text-brand-300 text-xs">Consumer Portal</p>
+              <p className="text-white font-bold text-sm leading-tight tracking-wide">APEPDCL</p>
+              <p className="text-brand-400 text-xs tracking-widest uppercase">Consumer Portal</p>
             </div>
           </div>
 
-          <h1 className="text-3xl font-light text-white leading-tight mb-4">
+          <h1 className="text-3xl font-light text-white leading-snug mb-3">
             Manage your electricity<br />
             <span className="font-semibold text-brand-300">account online.</span>
           </h1>
-          <p className="text-brand-200 text-sm leading-relaxed mb-10 max-w-sm">
-            Secure access to your bills, payments, and service requests — available 24/7.
+          <p className="text-brand-400 text-sm leading-relaxed mb-10 max-w-xs">
+            Secure, 24/7 access to your bills, payments, complaints, and service requests.
           </p>
 
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {FEATURES.map(({ icon: Icon, text }, i) => (
               <div key={i} className="flex items-center gap-3">
-                <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
-                  <Icon size={14} className="text-brand-300" />
+                <div className="w-7 h-7 rounded-md bg-brand-800 border border-brand-700 flex items-center justify-center flex-shrink-0">
+                  <Icon size={13} className="text-brand-300" />
                 </div>
-                <span className="text-sm text-brand-100">{text}</span>
+                <span className="text-sm text-brand-200">{text}</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative z-10 border-t border-white/10 pt-8">
-          <div className="flex items-center gap-8">
-            {[{ v: '47L+', l: 'Consumers' }, { v: '13', l: 'Districts' }, { v: '24/7', l: 'Support' }].map(({ v, l }) => (
-              <div key={l}>
-                <p className="text-lg font-bold text-white">{v}</p>
-                <p className="text-xs text-brand-300 uppercase tracking-wide">{l}</p>
+        {/* Bottom stats */}
+        <div className="relative z-10">
+          <div className="w-8 h-px bg-brand-600 mb-6" />
+          <div className="flex items-end gap-8">
+            {STATS.map(({ value, label }) => (
+              <div key={label}>
+                <p className="text-2xl font-bold text-white leading-none mb-1">{value}</p>
+                <p className="text-xs text-brand-400 uppercase tracking-widest">{label}</p>
               </div>
             ))}
           </div>
+          <p className="text-xs text-brand-600 mt-6">
+            © {new Date().getFullYear()} Andhra Pradesh Eastern Power Distribution Company Ltd.
+          </p>
         </div>
       </div>
 
-      {/* ── Right form panel ─────────────────────────────── */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-sm">
-          <div className="mb-8">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-2">LT Consumer Access</p>
-            <h2 className="text-2xl font-semibold text-neutral-900">Sign In</h2>
-            <p className="text-neutral-500 text-sm mt-1">
-              Don't have an account?{' '}
-              <Link to="/register" className="text-brand-600 font-medium hover:underline">
-                Register →
-              </Link>
-            </p>
-            <p className="text-neutral-500 text-sm mt-1">
-              HT consumer?{' '}
-              <Link to="/login-ht" className="text-brand-600 font-medium hover:underline">
-                Use HT Login →
-              </Link>
-            </p>
-          </div>
+      {/* ── Form panel ──────────────────────────────────────── */}
+      <div className="flex-1 flex flex-col bg-white">
 
-          {error && (
-            <div className="flex items-start gap-3 p-4 rounded-xl bg-danger-50 border border-danger-200 text-danger-700 text-sm mb-6">
-              <Shield size={16} className="flex-shrink-0 mt-0.5" />
-              <span>{error}</span>
+        {/* Mobile header (hidden on lg+) */}
+        <div className="lg:hidden flex items-center justify-between px-6 py-4 border-b border-neutral-100">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-brand-950 rounded flex items-center justify-center">
+              <Zap size={14} className="text-white" />
             </div>
-          )}
-
-          <div className="mb-4 rounded-lg bg-neutral-100 p-1 grid grid-cols-2 gap-1">
-            <button
-              type="button"
-              onClick={() => { setLoginMode('password'); setError(''); }}
-              className={`h-9 rounded-md text-sm font-medium transition-colors ${loginMode === 'password' ? 'bg-white text-brand-700 shadow-sm' : 'text-neutral-600'}`}
-            >
-              Password
-            </button>
-            <button
-              type="button"
-              onClick={() => { setLoginMode('otp'); setError(''); }}
-              className={`h-9 rounded-md text-sm font-medium transition-colors ${loginMode === 'otp' ? 'bg-white text-brand-700 shadow-sm' : 'text-neutral-600'}`}
-            >
-              OTP Login
-            </button>
+            <span className="font-bold text-sm text-brand-950">APEPDCL</span>
           </div>
+          <Link to="/" className="text-sm text-brand-600 hover:underline flex items-center gap-1">
+            Public site <ArrowRight size={13} />
+          </Link>
+        </div>
 
-          {loginMode === 'password' ? (
-          <form onSubmit={handleSubmit} noValidate className="space-y-5">
-            <Input
-              label="Username or Service Account No."
-              name="username"
-              id="username"
-              type="text"
-              value={form.username}
-              onChange={handleInput}
-              placeholder="e.g. SVSP123456 or consumer@email.com"
-              autoComplete="username"
-              disabled={loading}
-              required
-            />
+        {/* Centered form */}
+        <div className="flex-1 flex items-center justify-center px-6 py-10 sm:px-12">
+          <div className="w-full max-w-sm">
 
-            <div className="flex flex-col gap-1">
-              <label htmlFor="password" className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
-                Password <span className="text-danger-500">*</span>
-              </label>
-              <div className="relative">
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={form.password}
-                  onChange={handleInput}
-                  placeholder="Enter your password"
-                  autoComplete="current-password"
-                  disabled={loading}
-                  className="w-full h-10 rounded-md border border-neutral-200 bg-white px-3 pr-10 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(v => !v)}
-                  tabIndex={-1}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
+            {/* Heading */}
+            <div className="mb-7">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-brand-600 bg-brand-50 border border-brand-100 rounded px-2 py-0.5 mb-3">
+                LT Consumer
+              </span>
+              <h2 className="text-2xl font-semibold text-neutral-900 leading-tight">Sign in</h2>
+              <p className="text-sm text-neutral-500 mt-1.5">
+                New here?{' '}
+                <Link to="/register" className="text-brand-600 font-medium hover:underline">Create account</Link>
+                {' · '}
+                <Link to="/login-ht" className="text-brand-600 font-medium hover:underline">HT login</Link>
+              </p>
             </div>
 
-            {showCaptcha && (
-              <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
-                  Security Verification
-                </label>
-                <div className="flex items-center gap-3">
-                  <div
-                    className="border border-neutral-200 rounded-md bg-neutral-50 p-1.5"
-                    dangerouslySetInnerHTML={{ __html: captchaSvg }}
-                  />
-                  <button
-                    type="button"
-                    onClick={loadCaptcha}
-                    className="inline-flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700"
-                  >
-                    <RefreshCw size={13} /> Refresh
-                  </button>
-                </div>
-                <Input
-                  name="captcha"
-                  id="captcha"
-                  value={form.captcha}
-                  onChange={handleInput}
-                  placeholder="Enter result (e.g. 8)"
-                  autoComplete="off"
-                  disabled={loading}
-                  maxLength={8}
-                />
+            {/* Error */}
+            {error && (
+              <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-danger-50 border border-danger-200 text-danger-700 text-sm mb-5">
+                <Shield size={15} className="flex-shrink-0 mt-0.5" />
+                <span>{error}</span>
               </div>
             )}
 
-            <Button type="submit" fullWidth size="lg" loading={loading} className="mt-2">
-              {!loading && 'Sign In'}
-            </Button>
-          </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} noValidate className="space-y-5">
-              <Input
-                label="Username or Mobile Number"
-                name="username"
-                id="otp-username"
-                type="text"
-                value={otpForm.username}
-                onChange={handleOtpInput}
-                placeholder="e.g. SVSP123456 or 98XXXXXXXX"
-                autoComplete="username"
-                disabled={loading}
-                required
-              />
+            {/* Mode tabs */}
+            <div className="mb-5 p-1 bg-neutral-100 rounded-lg grid grid-cols-2 gap-0.5">
+              {[
+                { key: 'password', label: 'Password' },
+                { key: 'otp',      label: 'OTP Login' },
+              ].map(({ key, label }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => switchMode(key)}
+                  className={`h-9 rounded-md text-sm font-medium transition-all ${
+                    loginMode === key
+                      ? 'bg-white text-brand-700 shadow-sm ring-1 ring-neutral-200'
+                      : 'text-neutral-500 hover:text-neutral-700'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
 
-              {showCaptcha && !otpRequested && (
-                <div className="flex flex-col gap-2">
-                  <label className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Security Verification</label>
-                  <div className="flex items-center gap-3">
-                    <div className="border border-neutral-200 rounded-md bg-neutral-50 p-1.5" dangerouslySetInnerHTML={{ __html: captchaSvg }} />
-                    <button type="button" onClick={loadCaptcha} className="inline-flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700">
-                      <RefreshCw size={13} /> Refresh
-                    </button>
-                  </div>
-                  <Input
-                    name="captcha"
-                    id="otp-captcha"
-                    value={otpForm.captcha}
-                    onChange={handleOtpInput}
-                    placeholder="Enter result (e.g. 8)"
-                    autoComplete="off"
-                    disabled={loading}
-                    maxLength={8}
-                  />
-                </div>
-              )}
-
-              {otpRequested && (
+            {/* Password form */}
+            {loginMode === 'password' ? (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <Input
-                  label="One-Time Password (OTP)"
-                  name="otp"
-                  id="otp"
+                  label="Username or Service Account No."
+                  name="username"
+                  id="lt-username"
                   type="text"
-                  value={otpForm.otp}
-                  onChange={handleOtpInput}
-                  placeholder="Enter 6-digit OTP"
-                  autoComplete="one-time-code"
+                  value={form.username}
+                  onChange={handleInput}
+                  placeholder="SVSP123456 or consumer@email.com"
+                  autoComplete="username"
                   disabled={loading}
-                  maxLength={6}
                   required
                 />
-              )}
 
-              {!otpRequested ? (
-                <Button type="button" onClick={handleRequestOtp} fullWidth size="lg" loading={loading} className="mt-2">
-                  {!loading && 'Request OTP'}
-                </Button>
-              ) : (
-                <div className="space-y-2">
-                  <Button type="submit" fullWidth size="lg" loading={loading} className="mt-2">
-                    {!loading && 'Verify OTP & Sign In'}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    fullWidth
-                    onClick={handleRequestOtp}
-                    disabled={loading}
-                  >
-                    Resend OTP
-                  </Button>
+                <div className="space-y-1">
+                  <label htmlFor="lt-password" className="block text-xs font-semibold uppercase tracking-wide text-neutral-600">
+                    Password <span className="text-danger-500 font-normal">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="lt-password"
+                      name="password"
+                      type={showPassword ? 'text' : 'password'}
+                      value={form.password}
+                      onChange={handleInput}
+                      placeholder="Enter your password"
+                      autoComplete="current-password"
+                      disabled={loading}
+                      className="w-full h-10 rounded-md border border-neutral-200 bg-white px-3 pr-10 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition-colors disabled:bg-neutral-50"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(v => !v)}
+                      tabIndex={-1}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 p-0.5"
+                    >
+                      {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                    </button>
+                  </div>
                 </div>
-              )}
-            </form>
-          )}
 
-          <div className="flex items-center justify-between mt-5 text-sm">
-            <Link to="/forgot-password" className="text-brand-600 hover:underline">Forgot password?</Link>
-            <Link to="/contacts" className="text-neutral-500 hover:text-neutral-700">Contact support</Link>
-          </div>
+                {showCaptcha && <CaptchaBlock captchaSvg={captchaSvg} onRefresh={loadCaptcha} name="captcha" value={form.captcha} onChange={handleInput} disabled={loading} />}
 
-          <div className="mt-8 pt-6 border-t border-neutral-100 flex items-start gap-2 text-xs text-neutral-400">
-            <Shield size={13} className="flex-shrink-0 mt-0.5 text-neutral-300" />
-            Your connection is SSL-encrypted. APEPDCL will never ask for your password via phone or email.
+                <Button type="submit" fullWidth size="lg" loading={loading} className="mt-1">
+                  {!loading && 'Sign In'}
+                </Button>
+              </form>
+            ) : (
+              /* OTP form */
+              <form onSubmit={handleVerifyOtp} noValidate className="space-y-4">
+                <Input
+                  label="Username or Mobile Number"
+                  name="username"
+                  id="otp-username"
+                  type="text"
+                  value={otpForm.username}
+                  onChange={handleOtpInput}
+                  placeholder="SVSP123456 or 98XXXXXXXX"
+                  autoComplete="username"
+                  disabled={loading || otpRequested}
+                  required
+                />
+
+                {showCaptcha && !otpRequested && (
+                  <CaptchaBlock captchaSvg={captchaSvg} onRefresh={loadCaptcha} name="captcha" value={otpForm.captcha} onChange={handleOtpInput} disabled={loading} />
+                )}
+
+                {otpRequested && (
+                  <Input
+                    label="One-Time Password (OTP)"
+                    name="otp"
+                    id="otp-code"
+                    type="text"
+                    value={otpForm.otp}
+                    onChange={handleOtpInput}
+                    placeholder="6-digit OTP sent to your mobile"
+                    autoComplete="one-time-code"
+                    disabled={loading}
+                    maxLength={6}
+                    required
+                  />
+                )}
+
+                {!otpRequested ? (
+                  <Button type="button" onClick={handleRequestOtp} fullWidth size="lg" loading={loading} className="mt-1">
+                    {!loading && 'Request OTP'}
+                  </Button>
+                ) : (
+                  <div className="space-y-2">
+                    <Button type="submit" fullWidth size="lg" loading={loading}>
+                      {!loading && 'Verify & Sign In'}
+                    </Button>
+                    <Button type="button" variant="outline" fullWidth onClick={handleRequestOtp} disabled={loading} size="sm">
+                      Resend OTP
+                    </Button>
+                  </div>
+                )}
+              </form>
+            )}
+
+            {/* Footer links */}
+            <div className="flex items-center justify-between mt-5 text-sm">
+              <Link to="/forgot-password" className="text-brand-600 hover:underline text-sm">Forgot password?</Link>
+              <Link to="/contacts" className="text-neutral-400 hover:text-neutral-600 text-sm">Help</Link>
+            </div>
+
+            {/* Security note */}
+            <div className="mt-8 pt-5 border-t border-neutral-100 flex items-start gap-2 text-xs text-neutral-400">
+              <Shield size={12} className="flex-shrink-0 mt-0.5 text-neutral-300" />
+              <span>SSL encrypted. APEPDCL will never ask for your password via phone or email.</span>
+            </div>
+
+            {/* Public site link (lg hidden on left panel) */}
+            <div className="hidden lg:flex mt-4">
+              <Link to="/" className="text-xs text-neutral-400 hover:text-brand-600 flex items-center gap-1">
+                <ArrowRight size={11} className="rotate-180" /> Back to public site
+              </Link>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ── Inline helper ───────────────────────────────────────────── */
+function CaptchaBlock({ captchaSvg, onRefresh, name, value, onChange, disabled }) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-xs font-semibold uppercase tracking-wide text-neutral-600">
+        Security Verification
+      </label>
+      <div className="flex items-center gap-3">
+        <div
+          className="rounded-md border border-neutral-200 bg-neutral-50 px-2 py-1.5"
+          dangerouslySetInnerHTML={{ __html: captchaSvg }}
+        />
+        <button
+          type="button"
+          onClick={onRefresh}
+          className="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 font-medium"
+        >
+          <RefreshCw size={13} /> Refresh
+        </button>
+      </div>
+      <input
+        name={name}
+        type="text"
+        value={value}
+        onChange={onChange}
+        placeholder="Enter the answer (e.g. 8)"
+        autoComplete="off"
+        disabled={disabled}
+        maxLength={8}
+        className="w-full h-10 rounded-md border border-neutral-200 bg-white px-3 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600 transition-colors disabled:bg-neutral-50"
+      />
     </div>
   );
 }

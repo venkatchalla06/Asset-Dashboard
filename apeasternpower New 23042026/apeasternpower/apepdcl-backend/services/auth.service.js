@@ -11,15 +11,17 @@ const logger = require('../utils/logger');
  */
 
 async function comparePassword(inputPassword, storedPassword) {
+  const plain = String(inputPassword ?? '').trim();
+  const stored = String(storedPassword ?? '').trim();
   // 1. Try legacy SHA-1
-  const sha1Attempt = sha1Hash(inputPassword);
-  if (sha1Attempt === storedPassword) {
+  const sha1Attempt = sha1Hash(plain);
+  if (sha1Attempt === stored) {
     return true; // Match found via legacy hash
   }
   
   // 2. Try modern bcrypt
-  if (storedPassword.startsWith('$2a$') || storedPassword.startsWith('$2b$')) {
-    return await bcrypt.compare(inputPassword, storedPassword);
+  if (stored.startsWith('$2a$') || stored.startsWith('$2b$')) {
+    return await bcrypt.compare(plain, stored);
   }
   
   return false;
@@ -118,6 +120,9 @@ function generateToken(user) {
     officeId: user.OFFICE_ID,
     circleId: user.CIRCLE_ID,
   };
+
+  if (user.MOBILE_NO) payload.mobileNo = user.MOBILE_NO;
+  if (user.EMAIL_ID) payload.emailId = user.EMAIL_ID;
 
   // P4-E: Force password change if not yet changed
   if (user.IS_PASSWORD_CHANGED === 'N') {

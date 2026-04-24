@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CheckCircle, ChevronRight, AlertTriangle, User, Phone, MapPin, FileText } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
 import { Card, CardBody } from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import Stepper from '../../components/ui/Stepper';
+import CaptchaInput from '../../components/ui/CaptchaInput';
 
 const STEPS = ['Connection', 'Issue Type', 'Details', 'Review', 'Done'];
 
@@ -49,6 +50,8 @@ export default function ComplaintRegistration() {
   const [refNo, setRefNo]             = useState('');
   const [error, setError]             = useState('');
   const [form, setForm]               = useState(EMPTY_FORM);
+  const [captcha, setCaptcha]         = useState('');
+  const captchaRef = useRef(null);
 
   function update(key, val) {
     setForm(f => ({ ...f, [key]: val }));
@@ -57,6 +60,7 @@ export default function ComplaintRegistration() {
 
   async function verifyScno() {
     if (!form.scno.trim()) { setError('Please enter a valid SCNO'); return; }
+    if (!captcha.trim()) { setError('Please complete captcha verification'); return; }
     setLoading(true);
     try {
       const res = await axiosInstance.get(`/complaint/scno-check?scno=${encodeURIComponent(form.scno.trim())}`);
@@ -66,9 +70,11 @@ export default function ComplaintRegistration() {
         setStep(1);
       } else {
         setError('No consumer found for this SCNO. Please check and try again.');
+        captchaRef.current?.refresh?.();
       }
     } catch {
       setError('Unable to verify SCNO. Please try again.');
+      captchaRef.current?.refresh?.();
     } finally {
       setLoading(false);
     }
@@ -147,6 +153,12 @@ export default function ComplaintRegistration() {
                 leftIcon={<User size={15} />}
                 hint="Find your SCNO printed on your electricity bill"
                 required
+              />
+              <CaptchaInput
+                ref={captchaRef}
+                value={captcha}
+                onChange={setCaptcha}
+                compact
               />
               <ErrorBox />
               <Button loading={loading} onClick={verifyScno} fullWidth>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Phone, Mail, Lock, Save, CheckCircle, Eye, EyeOff, Zap } from 'lucide-react';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
+import useAuthStore from '../../store/authStore';
 
 const PREFS_KEY = 'apepdcl_ht_prefs';
 
@@ -9,7 +10,7 @@ function loadPrefs() {
 }
 
 export default function HTSettings() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
+  const user = useAuthStore((s) => s.user);
 
   const savedPrefs = loadPrefs();
   const [notifs, setNotifs] = useState({

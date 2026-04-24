@@ -38,6 +38,10 @@ const SERVICES = [
     link: '/solar-registration', color: 'warning',
   },
   {
+    icon: Clock, label: 'Service Status', desc: 'Track status of submitted service requests',
+    link: '/service-status', color: 'brand',
+  },
+  {
     icon: AlertTriangle, label: 'Outage Status', desc: 'View planned and unplanned outages',
     link: '/outages', color: 'danger',
   },
@@ -101,12 +105,12 @@ function QuickBillFetch() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 w-full max-w-lg">
       <div className="flex-1 relative">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" size={18} />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-500" size={18} />
         <input
           value={scno}
           onChange={e => setScno(e.target.value)}
           placeholder="Enter Service Connection Number (SCNO)"
-          className="w-full h-12 pl-10 pr-4 rounded-xl border-0 bg-white/90 backdrop-blur text-neutral-900 placeholder-neutral-400 text-sm shadow-card-lg focus:outline-none focus:ring-2 focus:ring-brand-400"
+          className="w-full h-12 pl-10 pr-4 rounded-xl border border-brand-800 bg-brand-900 text-white placeholder-brand-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
           aria-label="Service Connection Number"
         />
       </div>
@@ -131,11 +135,12 @@ export default function Home() {
     <div className="min-h-screen bg-neutral-50">
 
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700">
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }} />
+      <section className="relative overflow-hidden bg-brand-950">
+        {/* Geometric accent lines */}
+        <div className="absolute top-0 right-0 w-px h-full bg-brand-900 opacity-60" />
+        <div className="absolute top-16 right-16 w-32 h-32 border border-brand-900 rounded-full opacity-30" />
+        <div className="absolute top-24 right-28 w-16 h-16 border border-brand-800 rounded-full opacity-40" />
+        <div className="absolute bottom-16 right-8 w-20 h-20 border border-brand-900 rounded-full opacity-20" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
           <div className="max-w-3xl">
@@ -148,11 +153,11 @@ export default function Home() {
               <span className="text-brand-300 text-xs">Serving Andhra Pradesh since 2000</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl font-light text-white leading-snug mb-4">
               Powering Andhra Pradesh,<br />
-              <span className="font-semibold text-brand-300">Digitally.</span>
+              <span className="font-semibold text-brand-300">Reliably.</span>
             </h1>
-            <p className="text-brand-200 text-lg sm:text-xl mb-10 max-w-xl leading-relaxed">
+            <p className="text-brand-300 text-base sm:text-lg mb-10 max-w-xl leading-relaxed">
               Manage your electricity account, pay bills, track outages and apply for services — all in one place.
             </p>
 
@@ -179,12 +184,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Wave separator */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg" className="block">
-            <path d="M0,40 C360,0 1080,0 1440,40 L1440,40 L0,40 Z" fill="#F9FAFB" />
-          </svg>
-        </div>
+        {/* Bottom divider line */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-brand-900" />
       </section>
 
       {/* ── Quick Services ───────────────────────────────────── */}
@@ -301,7 +302,7 @@ export default function Home() {
 
           {/* Latest news + featured announcement (aligned with www.apeasternpower.com) */}
           <div className="lg:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div className="flex flex-wrap items-center gap-2 mb-5">
               <div>
                 <h2 className="text-xl font-semibold text-neutral-900 flex items-center gap-2">
                   <Bell size={18} className="text-brand-600" />
@@ -309,24 +310,15 @@ export default function Home() {
                 </h2>
                 <p className="text-xs text-neutral-500 mt-0.5">Official notices and tenders from APEPDCL</p>
               </div>
-              <a
-                href="https://www.apeasternpower.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
-              >
-                View all on apeasternpower.com
-                <ExternalLink size={14} aria-hidden />
-              </a>
             </div>
 
-            <div className="mb-5 rounded-xl border border-amber-200/80 bg-gradient-to-br from-amber-50 to-orange-50/60 p-4 sm:p-5">
+            <div className="mb-5 rounded-xl border border-warning-200 bg-warning-50 p-4 sm:p-5">
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
-                  <Sun size={20} className="text-amber-700" aria-hidden />
+                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-warning-100 flex items-center justify-center">
+                  <Sun size={20} className="text-warning-700" aria-hidden />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-amber-800/90">Announcements</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-warning-800">Announcements</p>
                   <p className="text-sm text-neutral-800 mt-1 leading-snug">
                     <strong>PM Surya Ghar: Muft Bijli Yojana</strong> was launched on 13 Feb 2024. Consumers can apply for rooftop solar on the national portal (earlier solarrooftop.gov.in is now part of this programme).
                   </p>
@@ -391,16 +383,16 @@ export default function Home() {
           <div className="space-y-6">
             <div>
               <h2 className="text-xl font-semibold text-neutral-900 mb-5">Quick Links</h2>
-              <Card>
-                <div className="grid grid-cols-2 gap-px bg-neutral-100 rounded-xl overflow-hidden">
+              <Card className="border-neutral-200 shadow-card">
+                <div className="grid grid-cols-2 gap-2 p-2 bg-neutral-50 rounded-xl">
                   {QUICK_LINKS.map(({ icon: Icon, label, link }) => (
                     <Link
                       key={link}
                       to={link}
-                      className="flex flex-col items-center gap-2 p-4 bg-white hover:bg-brand-50 transition-colors"
+                      className="group flex flex-col items-center gap-2 p-4 bg-white border border-neutral-200 rounded-lg hover:border-brand-200 hover:bg-brand-50 transition-colors"
                     >
-                      <Icon size={20} className="text-neutral-500 group-hover:text-brand-600" />
-                      <span className="text-xs font-medium text-neutral-600 text-center">{label}</span>
+                      <Icon size={20} className="text-neutral-500 group-hover:text-brand-600 transition-colors" />
+                      <span className="text-xs font-medium text-neutral-700 text-center">{label}</span>
                     </Link>
                   ))}
                 </div>

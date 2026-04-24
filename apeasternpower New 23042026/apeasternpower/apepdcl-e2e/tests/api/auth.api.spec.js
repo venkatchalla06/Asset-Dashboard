@@ -20,6 +20,7 @@ const runtime = require('../../utils/runtime-fixtures').load();
 // Whether the current backend requires encrypted credentials
 // (production backend = true; mock backend = false)
 const NEEDS_ENCRYPTION = !process.env.MOCK_DB || process.env.MOCK_DB !== 'true';
+const IS_MOCK = process.env.MOCK_DB === 'true';
 
 test.describe('@critical API / auth', () => {
   test('POST /auth/login-lt rejects missing credentials', async ({ request }) => {
@@ -67,6 +68,56 @@ test.describe('@critical API / auth', () => {
       expect(typeof body.csrfToken).toBe('string');
       expect(body.csrfToken.length).toBeGreaterThan(10);
     }
+  });
+
+  test('GET /auth/session without credentials returns 401', async ({ request }) => {
+    const api = wrap(request);
+    const res = await api.get('/auth/session');
+    expect(res.status()).toBe(401);
+    const body = await res.json();
+    expect(body.success).toBe(false);
+  });
+
+  test('GET /auth/session with Bearer returns user after login', async ({ request }) => {
+    const api = wrap(request);
+    let loginBody;
+    if (IS_MOCK) {
+      const user = runtime.testUsers.find(u => u.userType === 'LT') || runtime.testUsers[0];
+      test.skip(!user, 'No test user in mock fixtures');
+      loginBody = { username: user.username, password: user.password };
+    } else {
+      const u = process.env.E2E_LIVE_AUTH_USER;
+      const p = process.env.E2E_LIVE_AUTH_PASS;
+      test.skip(!u || !p, 'Live mode needs E2E_LIVE_AUTH_USER + E2E_LIVE_AUTH_PASS');
+      loginBody = buildLoginBody(u, p);
+    }
+    const login = await api.post('/auth/login-lt', { data: loginBody });
+    test.skip(login.status() === 429, 'Rate limited');
+    test.skip(login.status() !== 200, `Login did not succeed — ${login.status()}`);
+    const { token } = await login.json();
+    const authed = wrap(request, { token });
+    const sess = await authed.get('/auth/session');
+    expect(sess.status()).toBe(200);
+    const body = await sess.json();
+    expect(body.success).toBe(true);
+    expect(body.user).toBeTruthy();
+  });
+
+  test('GET /auth/session after cookie Set-Cookie (no Bearer)', async ({ request }) => {
+    test.skip(!IS_MOCK, 'Uses mock plain-text login + Playwright cookie jar');
+    const api = wrap(request);
+    const user = runtime.testUsers.find(u => u.userType === 'LT') || runtime.testUsers[0];
+    test.skip(!user, 'No test user in mock fixtures');
+    const login = await api.post('/auth/login-lt', {
+      data: { username: user.username, password: user.password },
+    });
+    test.skip(login.status() !== 200, `Login returned ${login.status()}`);
+    const cookieOnly = wrap(request);
+    const sess = await cookieOnly.get('/auth/session');
+    expect(sess.status()).toBe(200);
+    const body = await sess.json();
+    expect(body.success).toBe(true);
+    expect(body.user).toBeTruthy();
   });
 
   test('JWT-protected route rejects missing token', async ({ request }) => {

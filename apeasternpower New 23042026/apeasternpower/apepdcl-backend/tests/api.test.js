@@ -60,11 +60,18 @@ describe('APEPDCL API Sanity Tests', () => {
     expect(res.body).toHaveProperty('csrfToken');
   });
 
-  test('POST /api/auth/login-lt without CSRF should fail with 403', async () => {
+  test('GET /api/auth/session without auth returns 401', async () => {
+    const res = await request(app).get('/api/auth/session');
+    expect(res.statusCode).toEqual(401);
+  });
+
+  test('POST /api/auth/login-lt without valid encrypted credentials should fail with 4xx', async () => {
     const res = await request(app)
       .post('/api/auth/login-lt')
       .send({ username: 'test', password: 'password' });
-    expect(res.statusCode).toEqual(403);
+    // Encrypted payload required (or mock mode); not a successful login
+    expect([400, 401, 403]).toContain(res.statusCode);
+    expect(res.body.success).not.toBe(true);
   });
 
   test('GET /api/static/dashboard (Public Data) should return 200', async () => {

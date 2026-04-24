@@ -47,6 +47,8 @@ jobs:
       ORACLE_WEBSITE_PASS: test
       ORACLE_WEBSITE_HOST: localhost
       ORACLE_WEBSITE_SERVICE: TEST
+      SESSION_SECRET: ci-session-secret-32-char-minimum-length!!
+      JWT_SECRET: ci-jwt-secret-32-char-minimum-length-here!!
 
     steps:
       - uses: actions/checkout@v4

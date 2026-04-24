@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { User, Phone, Mail, Lock, Bell, Save, CheckCircle, Eye, EyeOff } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 
 export default function LTSettings() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
+  const user = useAuthStore((s) => s.user);
   const scno = user?.scno || user?.username || '';
   const [notifs, setNotifs] = useState({
     billAlert: true,

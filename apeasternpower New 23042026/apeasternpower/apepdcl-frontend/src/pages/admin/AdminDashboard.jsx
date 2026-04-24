@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import axiosInstance from '../../api/axiosInstance';
+import { logoutRemote } from '../../api/authSession';
+import useAuthStore from '../../store/authStore';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Users, CreditCard, FileText, Settings,
   AlertTriangle, BarChart3, Shield, Bell, LogOut,
-  TrendingUp, TrendingDown, Zap, CheckCircle, Clock,
-  Activity, Database, Server, Eye
+  TrendingUp, Zap, Activity, Eye, Database
 } from 'lucide-react';
 import {
-  AreaChart, Area, BarChart, Bar, XAxis, YAxis,
+  AreaChart, Area, XAxis, YAxis,
   CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell
 } from 'recharts';
 import { Card, CardHeader, CardTitle, CardBody } from '../../components/ui/Card';
@@ -34,23 +35,7 @@ const FALLBACK_STATS = [
   { label: 'Pending New Connections', value: '342',       icon: Zap,        color: 'neutral',  trend: 'neutral', trendValue: 'Review pending' },
 ];
 
-const PAYMENT_TREND = [
-  { day: 'Mon', amount: 3800000 },
-  { day: 'Tue', amount: 4200000 },
-  { day: 'Wed', amount: 3600000 },
-  { day: 'Thu', amount: 5100000 },
-  { day: 'Fri', amount: 4700000 },
-  { day: 'Sat', amount: 6200000 },
-  { day: 'Sun', amount: 4720000 },
-];
-
-const GATEWAY_DIST = [
-  { name: 'PayU',     value: 38, color: '#1D6AB8' },
-  { name: 'Paytm',   value: 22, color: '#16A34A' },
-  { name: 'BillDesk',value: 18, color: '#D97706' },
-  { name: 'SBI',     value: 12, color: '#7C3AED' },
-  { name: 'Others',  value: 10, color: '#9CA3AF' },
-];
+const CHART_COLORS = ['#1D6AB8', '#16A34A', '#D97706', '#7C3AED', '#0EA5E9', '#9CA3AF'];
 
 const FALLBACK_TRANSACTIONS = [
   { id: 'TXN-2025-78432', scno: 'VJA0001234', consumer: 'Ravi Kumar',    amount: 2840, gateway: 'PayU',     status: 'SUCCESS', time: '2 min ago' },
@@ -84,14 +69,59 @@ export default function AdminDashboard() {
   const [STATS, setStats] = useState(FALLBACK_STATS);
   const [RECENT_TRANSACTIONS, setTransactions] = useState(FALLBACK_TRANSACTIONS);
   const [SYSTEM_HEALTH, setSystemHealth] = useState(FALLBACK_HEALTH);
+  const [allTransactions, setAllTransactions] = useState([]);
+
+  const paymentTrend = useMemo(() => {
+    if (!allTransactions.length) return [];
+    const today = new Date();
+    const byDay = [];
+    for (let i = 6; i >= 0; i -= 1) {
+      const d = new Date(today);
+      d.setDate(today.getDate() - i);
+      byDay.push({
+        key: d.toISOString().slice(0, 10),
+        day: d.toLocaleDateString('en-IN', { weekday: 'short' }),
+        amount: 0,
+      });
+    }
+    const idx = new Map(byDay.map((row, i) => [row.key, i]));
+    for (const tx of allTransactions) {
+      const when = tx.rawDate ? new Date(tx.rawDate) : null;
+      if (!when || Number.isNaN(when.getTime())) continue;
+      const key = when.toISOString().slice(0, 10);
+      const i = idx.get(key);
+      if (i === undefined) continue;
+      byDay[i].amount += Number(tx.amount || 0);
+    }
+    return byDay;
+  }, [allTransactions]);
+
+  const gatewayDist = useMemo(() => {
+    if (!allTransactions.length) return [];
+    const counts = {};
+    for (const tx of allTransactions) {
+      const name = String(tx.gateway || 'Others').trim() || 'Others';
+      counts[name] = (counts[name] || 0) + 1;
+    }
+    const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([name, count], i) => ({
+        name,
+        value: Math.round((count / total) * 100),
+        color: CHART_COLORS[i % CHART_COLORS.length],
+      }));
+  }, [allTransactions]);
 
   useEffect(() => {
     async function loadDashboard() {
       try {
-        const [dashRes, txnRes, healthRes] = await Promise.allSettled([
+        const [dashRes, txnRes, healthRes, txnChartRes] = await Promise.allSettled([
           axiosInstance.get('/admin/dashboard'),
           axiosInstance.get('/admin/transactions?limit=5'),
           axiosInstance.get('/admin/system-health'),
+          axiosInstance.get('/admin/transactions?limit=200'),
         ]);
         // Map dashboard KPIs
         if (dashRes.status === 'fulfilled' && dashRes.value?.data?.data) {
@@ -115,6 +145,13 @@ export default function AdminDashboard() {
             time: t.TXN_TIME || '',
           })));
         }
+        if (txnChartRes.status === 'fulfilled' && txnChartRes.value?.data?.data?.length) {
+          setAllTransactions(txnChartRes.value.data.data.map(t => ({
+            amount: parseFloat(t.AMOUNT || t.TXNAMOUNT || 0),
+            gateway: t.GATEWAY || t.BANKID || 'Others',
+            rawDate: t.TXNDATE || t.PAY_DATE || t.TXN_TIME || null,
+          })));
+        }
         // Map system health
         if (healthRes.status === 'fulfilled' && healthRes.value?.data?.data?.length) {
           setSystemHealth(healthRes.value.data.data);
@@ -124,9 +161,9 @@ export default function AdminDashboard() {
     loadDashboard();
   }, []);
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/login');
   }
 
@@ -207,7 +244,7 @@ export default function AdminDashboard() {
               </CardHeader>
               <CardBody>
                 <ResponsiveContainer width="100%" height={200}>
-                  <AreaChart data={PAYMENT_TREND} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+                  <AreaChart data={paymentTrend.length ? paymentTrend : [{ day: '—', amount: 0 }]} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="adminGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%"  stopColor="#1D6AB8" stopOpacity={0.2} />
@@ -233,9 +270,9 @@ export default function AdminDashboard() {
               <CardBody>
                 <ResponsiveContainer width="100%" height={160}>
                   <PieChart>
-                    <Pie data={GATEWAY_DIST} cx="50%" cy="50%" innerRadius={45} outerRadius={75}
+                    <Pie data={gatewayDist.length ? gatewayDist : [{ name: 'No data', value: 100, color: '#9CA3AF' }]} cx="50%" cy="50%" innerRadius={45} outerRadius={75}
                       dataKey="value" paddingAngle={3}>
-                      {GATEWAY_DIST.map((entry, i) => (
+                      {(gatewayDist.length ? gatewayDist : [{ name: 'No data', value: 100, color: '#9CA3AF' }]).map((entry, i) => (
                         <Cell key={i} fill={entry.color} />
                       ))}
                     </Pie>
@@ -243,7 +280,7 @@ export default function AdminDashboard() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="grid grid-cols-2 gap-1.5 mt-2">
-                  {GATEWAY_DIST.map(gw => (
+                  {(gatewayDist.length ? gatewayDist : [{ name: 'No data', value: 100, color: '#9CA3AF' }]).map(gw => (
                     <div key={gw.name} className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ background: gw.color }} />
                       <span className="text-xs text-neutral-600 truncate">{gw.name}</span>

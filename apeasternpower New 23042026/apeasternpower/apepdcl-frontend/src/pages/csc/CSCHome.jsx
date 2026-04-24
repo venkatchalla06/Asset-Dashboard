@@ -6,6 +6,8 @@ import {
   ChevronRight, Download, History, Plus
 } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
+import { logoutRemote } from '../../api/authSession';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import Logo from '../../components/ui/Logo';
@@ -22,7 +24,7 @@ const MOCK_RECENT = [
 
 export default function CSCHome() {
   const navigate = useNavigate();
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
+  const user = useAuthStore((s) => s.user);
 
   const [wallet, setWallet]       = useState(null);
   const [loading, setLoading]     = useState(true);
@@ -36,7 +38,7 @@ export default function CSCHome() {
       .then(r => setWallet(r.data.success ? r.data.data : null))
       .catch(() => setWallet({ balance: 45820.50, tempBalance: 2500, totalCollected: 284000, todayCollected: 18450, txnCount: 7 }))
       .finally(() => setLoading(false));
-  }, []);
+  }, [user?.username]);
 
   async function handleFetchBill(e) {
     e.preventDefault();
@@ -52,9 +54,9 @@ export default function CSCHome() {
     setBillLoading(false);
   }
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/login');
   }
 

@@ -1,44 +1,38 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+const LEGACY_TOKEN = 'apepdcl_token';
+const LEGACY_USER = 'apepdcl_user';
+
+function clearLegacyAuthKeys() {
+  try {
+    localStorage.removeItem(LEGACY_TOKEN);
+    localStorage.removeItem(LEGACY_USER);
+  } catch {
+    /* ignore */
+  }
+}
+
 const useAuthStore = create(
   persist(
-    (set, get) => ({
-      token: null,
+    (set) => ({
       user: null,
       isAuthenticated: false,
 
-      setAuth(token, user) {
-        set({ token, user, isAuthenticated: true });
-        // Keep localStorage in sync for legacy code
-        localStorage.setItem('apepdcl_token', token);
-        localStorage.setItem('apepdcl_user', JSON.stringify(user));
+      /** Call after successful login — JWT lives in httpOnly cookie only. */
+      setUserFromSession(user) {
+        clearLegacyAuthKeys();
+        set({ user, isAuthenticated: !!user });
       },
 
-      logout() {
-        set({ token: null, user: null, isAuthenticated: false });
-        localStorage.removeItem('apepdcl_token');
-        localStorage.removeItem('apepdcl_user');
+      clearClientSession() {
+        clearLegacyAuthKeys();
+        set({ user: null, isAuthenticated: false });
       },
-
-      // Hydrate from localStorage on app init (backward compat)
-      hydrateFromStorage() {
-        const token = localStorage.getItem('apepdcl_token');
-        const userStr = localStorage.getItem('apepdcl_user');
-        if (token && userStr) {
-          try {
-            const user = JSON.parse(userStr);
-            set({ token, user, isAuthenticated: true });
-          } catch {}
-        }
-      },
-
-      get userType() { return get().user?.userType || null; },
-      get username()  { return get().user?.username  || null; },
     }),
     {
       name: 'apepdcl-auth',
-      partialize: state => ({ token: state.token, user: state.user, isAuthenticated: state.isAuthenticated }),
+      partialize: (state) => ({ user: state.user, isAuthenticated: state.isAuthenticated }),
     }
   )
 );

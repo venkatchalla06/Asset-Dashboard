@@ -119,27 +119,6 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Stats strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 py-8 border-y border-brand-800 mb-8">
-          {[
-            { v: '47 Lakh+', l: 'Consumers Served' },
-            { v: '13',       l: 'Districts Covered' },
-            { v: '1,42,000+', l: 'Circuit km Network' },
-            { v: '2000',     l: 'Year Established' },
-            { v: '180+',     l: '33 KV Feeders' },
-            { v: '4,200+',   l: '11 KV Feeders' },
-            { v: '350+',     l: 'Substations' },
-            { v: '1,25,000+', l: 'Transformers' },
-            { v: '3,500 MW', l: 'Peak MD' },
-            { v: '9.5%',     l: 'AT&C Losses (Improved)' },
-          ].map(({ v, l }) => (
-            <div key={l} className="text-center">
-              <p className="text-xl font-bold text-white">{v}</p>
-              <p className="text-xs text-brand-400 mt-0.5">{l}</p>
-            </div>
-          ))}
-        </div>
-
         {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-brand-500 text-center sm:text-left">

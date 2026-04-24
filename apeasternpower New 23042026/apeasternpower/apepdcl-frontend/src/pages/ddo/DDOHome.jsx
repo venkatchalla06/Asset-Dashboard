@@ -9,6 +9,8 @@ import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge';
 import { formatCurrency, formatDate } from '../../lib/utils';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
+import { logoutRemote } from '../../api/authSession';
 
 const MOCK_PENDING = [
   { ddNo: 'DD2025120011', scno: 'VJA0001234567', name: 'Govt. High School Bheemunipatnam', amount: 18400, dueDate: '2026-01-05', circle: 'Vizag' },
@@ -48,7 +50,7 @@ const NAV = [
 
 export default function DDOHome() {
   const navigate = useNavigate();
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
+  const user = useAuthStore((s) => s.user);
 
   const [activeView, setActiveView] = useState('dashboard');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -91,7 +93,7 @@ export default function DDOHome() {
       } catch { /* fallback mock data already set */ }
     }
     loadDDO();
-  }, []);
+  }, [user?.officeId, user?.circleId]);
 
   async function handleFetch(e) {
     e.preventDefault();
@@ -105,9 +107,9 @@ export default function DDOHome() {
     setBillLoading(false);
   }
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/login');
   }
 

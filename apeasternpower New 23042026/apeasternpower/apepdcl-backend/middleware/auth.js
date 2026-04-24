@@ -33,9 +33,15 @@ function verifyToken(req, res, next) {
     
     // IP Binding Check
     const currentIp = req.headers['x-forwarded-for'] || req.ip;
-    if (req.session && req.session.ip && req.session.ip !== currentIp) {
-      logger.warn(`[Auth] Session Hijack Attempt thwarted. Expected IP: ${req.session.ip}, Got: ${currentIp}`);
-      return res.status(401).json({ success: false, message: 'Session invalid due to IP change. Please login again.' });
+    if (req.session) {
+      if (!req.session.ip) {
+        // Session exists but IP was never bound — bind it now and log for audit
+        req.session.ip = currentIp;
+        logger.warn(`[Auth] IP binding missing for session ${req.sessionID} — bound retroactively to ${currentIp}`);
+      } else if (req.session.ip !== currentIp) {
+        logger.warn(`[Auth] Session Hijack Attempt thwarted. Expected IP: ${req.session.ip}, Got: ${currentIp}`);
+        return res.status(401).json({ success: false, message: 'Session invalid due to IP change. Please login again.' });
+      }
     }
 
     next();

@@ -3,10 +3,12 @@ import { Card, CardHeader, CardTitle, CardBody } from '../../components/ui/Card'
 import { AlertCircle, Search, Calendar, Activity, Zap, Info, Loader2, Download } from 'lucide-react';
 import Badge from '../../components/ui/Badge';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { formatCurrency } from '../../lib/utils';
 
 export default function HTLoadProfile() {
+  const user = useAuthStore((s) => s.user);
   const [scno, setScno] = useState('');
   const [consumer, setConsumer] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -20,16 +22,14 @@ export default function HTLoadProfile() {
   const [chartData, setChartData] = useState([]);
   const [chartLoading, setChartLoading] = useState(false);
 
-  // Auto-fetch if user has SCNO in local storage
+  // Auto-fetch when session user exposes SCNO / username
   useEffect(() => {
-    try {
-      const u = JSON.parse(localStorage.getItem('apepdcl_user'));
-      if (u?.scno) {
-        setScno(u.scno);
-        handleSearch(u.scno);
-      }
-    } catch {}
-  }, []);
+    const id = user?.scno || user?.username;
+    if (id) {
+      setScno(id);
+      handleSearch(id);
+    }
+  }, [user?.scno, user?.username]);
 
   async function handleSearch(searchScno = scno) {
     if (!searchScno) return;

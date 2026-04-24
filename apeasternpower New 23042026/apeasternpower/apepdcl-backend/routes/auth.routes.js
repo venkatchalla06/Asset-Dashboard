@@ -21,6 +21,9 @@ const loginLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// Session (cookie or Bearer)
+router.get('/session', verifyToken, authController.getSession);
+
 // Public routes
 router.post('/login-lt', loginLimiter, authController.loginLT);
 router.post('/login-lt-otp/request', loginLimiter, authController.requestLtLoginOtp);

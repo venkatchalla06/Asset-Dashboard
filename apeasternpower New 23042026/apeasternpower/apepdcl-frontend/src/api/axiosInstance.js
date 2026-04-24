@@ -1,4 +1,5 @@
 import axios from 'axios';
+import useAuthStore from '../store/authStore';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -8,15 +9,9 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
-// Request interceptor — attach JWT token if present
+// Request interceptor — authentication is handled via httpOnly cookie (withCredentials: true)
 axiosInstance.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('apepdcl_token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
+  (config) => config,
   (error) => Promise.reject(error)
 );
 
@@ -25,10 +20,10 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('apepdcl_token');
-      localStorage.removeItem('apepdcl_user');
-      // Redirect to login if not already there
-      if (!window.location.pathname.includes('/login')) {
+      useAuthStore.getState().clearClientSession();
+      const reqUrl = String(error.config?.url || '');
+      // Let callers (e.g. ProtectedRoute) handle 401 on session probe without hard redirect
+      if (!reqUrl.includes('/auth/session') && !window.location.pathname.includes('/login')) {
         window.location.href = '/login';
       }
     }

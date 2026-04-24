@@ -13,6 +13,7 @@ import Badge from '../../components/ui/Badge';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { formatCurrency, formatDate } from '../../lib/utils';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 
 const MOCK_PAYMENTS = [
   { txnId: 'HTX98231', date: '2025-12-03', amount: 284500, gateway: 'BillDesk',     status: 'success', billRef: 'HT/2025/NOV/001' },
@@ -36,8 +37,8 @@ const STATUS_CFG = {
 };
 
 export default function HTPayments() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
-  const scno = user?.scno || '';
+  const user = useAuthStore((s) => s.user);
+  const scno = user?.scno || user?.username || '';
 
   const [payments, setPayments] = useState([]);
   const [loading, setLoading]   = useState(true);

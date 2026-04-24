@@ -10,6 +10,8 @@ import {
   Tooltip, ResponsiveContainer, LineChart, Line
 } from 'recharts';
 import axiosInstance from '../../api/axiosInstance';
+import { logoutRemote } from '../../api/authSession';
+import useAuthStore from '../../store/authStore';
 import { Card, CardHeader, CardTitle, CardBody } from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Logo from '../../components/ui/Logo';
@@ -46,13 +48,10 @@ export default function HomeHT() {
   const [billLoading, setBillLoading] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
 
+  const zUser = useAuthStore((s) => s.user);
+
   useEffect(() => {
-    const u = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
-    if (!u) {
-      const mock = { username: 'HT Consumer Demo', userType: 'HT', scno: 'HT001234' };
-      localStorage.setItem('apepdcl_user', JSON.stringify(mock));
-      setUser(mock);
-    } else { setUser(u); }
+    setUser(zUser || null);
 
     axiosInstance.get('/ht/home')
       .then(r => { if (r.data.success) setBillData(r.data.data); })
@@ -68,11 +67,11 @@ export default function HomeHT() {
         });
       })
       .finally(() => setPageLoading(false));
-  }, []);
+  }, [zUser]);
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/');
   }
 

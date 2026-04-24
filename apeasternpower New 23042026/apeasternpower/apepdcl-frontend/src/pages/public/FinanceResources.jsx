@@ -33,7 +33,7 @@ export default function FinanceResources() {
 
       <div className="container mx-auto max-w-6xl px-4 py-16 space-y-14">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           <div>
             <h2 className="text-2xl font-semibold text-neutral-900 mb-2">Annual Reports &amp; Accounts</h2>
             <p className="text-sm text-neutral-500 mb-6">Audited financial statements reviewed by C&amp;AG.</p>
@@ -56,12 +56,12 @@ export default function FinanceResources() {
             </div>
           </div>
 
-          <div className="bg-brand-900 rounded-2xl p-8 text-white">
+          <div className="bg-brand-900 rounded-2xl p-8 text-white h-full flex flex-col">
             <h3 className="text-lg font-semibold mb-3">Financial Transparency</h3>
             <p className="text-brand-200 text-sm leading-relaxed mb-6">
               Our financial results are subjected to statutory audit and reviewed by the Comptroller and Auditor General of India (C&amp;AG). We ensure timely disclosure of subsidy releases from the Government of Andhra Pradesh.
             </p>
-            <div className="space-y-3">
+            <div className="space-y-3 mt-auto">
               {SUBSIDY.map(s => (
                 <a key={s.id} href={s.link} target="_blank" rel="noreferrer"
                   className="flex items-center gap-3 p-3 bg-white/10 rounded-xl hover:bg-white/20 transition-colors group">

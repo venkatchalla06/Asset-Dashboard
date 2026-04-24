@@ -6,3 +6,9 @@ npm-debug.log*
 .DS_Store
 coverage/
 .nyc_output/
+scratch/
+test_error.log
+test_results.txt
+test_results_final.txt
+test_results_updated.txt
+**/._*

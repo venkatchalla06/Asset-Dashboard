@@ -40,13 +40,14 @@ function generateCaptcha(req, res) {
  * @returns {boolean}
  */
 function validateCaptcha(captchaInput, session) {
-  // Universal bypass for Mock Testing
-  if (process.env.MOCK_DB === 'true' && captchaInput === '999999') {
+  const raw = String(captchaInput ?? '').trim();
+  // Universal bypass only in non-production mock mode.
+  if (process.env.NODE_ENV !== 'production' && process.env.MOCK_DB === 'true' && raw === '999999') {
     logger.info('[Captcha] Universal mock bypass used');
     return true;
   }
 
-  const isValid = captchaInput.toUpperCase().trim() === (session.CAPTCHA_NEW || '').toUpperCase().trim();
+  const isValid = raw.toUpperCase() === (session.CAPTCHA_NEW || '').toUpperCase().trim();
 
   // Always invalidate after one use
   delete session.CAPTCHA_NEW;

@@ -7,8 +7,10 @@ const crypto = require('crypto');
  * Uses AES/CBC/PKCS5Padding, 128-bit key derived via PBKDF2WithHmacSHA1.
  */
 
-const SALT = '00000000000000000000000000000000'; // 32 zeros hex
-const IV = '00000000000000000000000000000000';   // 32 zeros hex
+// SALT must match the frontend encryption.js and any legacy Java system.
+// Override via AES_PBKDF2_SALT env var (32 hex chars) for each deployment.
+const SALT = process.env.AES_PBKDF2_SALT || 'a3f8c2d1e7b904561f2a8c3d5e6b7a09';
+const IV = '00000000000000000000000000000000';   // Static IV for Java compatibility — do not change without coordinating frontend + Java
 const PASSPHRASE = process.env.AES_PASSPHRASE || 'AP@epdcl';
 const PASSPHRASE_PAYMENT = process.env.AES_PAYMENT_PASSPHRASE || 'AP_paY@ePDcl.2025';
 

@@ -5,6 +5,8 @@ import {
   Activity, Settings, LogOut, User, Bell, Menu, X
 } from 'lucide-react';
 import Logo from '../../components/ui/Logo';
+import useAuthStore from '../../store/authStore';
+import { logoutRemote } from '../../api/authSession';
 
 const NAV = [
   { icon: Home,       label: 'Dashboard',     href: '/home-ht' },
@@ -20,13 +22,11 @@ export default function HTLayout() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const user = (() => {
-    try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; }
-  })();
+  const user = useAuthStore((s) => s.user);
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/login-ht');
   }
 

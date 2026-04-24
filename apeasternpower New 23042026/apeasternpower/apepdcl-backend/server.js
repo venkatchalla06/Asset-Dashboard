@@ -20,6 +20,31 @@ const logger = require('./utils/logger');
 const db = process.env.MOCK_DB === 'true' ? require('./config/mock_db') : require('./config/db');
 const { initializeDbPools } = db;
 
+const NODE_ENV = process.env.NODE_ENV || 'development';
+
+/**
+ * Session signing secret — never use a weak default in production.
+ */
+function resolveSessionSecret() {
+  const raw = process.env.SESSION_SECRET;
+  const s = raw && String(raw).trim();
+  if (s && s.length >= 16) return s;
+  if (NODE_ENV === 'test') {
+    return 'test-session-secret-32-char-minimum-length!!';
+  }
+  if (NODE_ENV === 'production') {
+    logger.error('CRITICAL: SESSION_SECRET must be set and at least 16 characters in production.');
+    process.exit(1);
+  }
+  logger.warn('[Security] SESSION_SECRET missing or short — using insecure development default. Set SESSION_SECRET in .env');
+  return 'development-only-session-secret-32ch!!';
+}
+
+const SESSION_SIGNING_SECRET = resolveSessionSecret();
+
+/** Secure cookies only when TLS terminates in front of the API (set COOKIE_SECURE=true). */
+const SESSION_COOKIE_SECURE = process.env.COOKIE_SECURE === 'true' || process.env.SESSION_COOKIE_SECURE === 'true';
+
 const app = express();
 const PORT = process.env.PORT || 4000;
 
@@ -79,11 +104,12 @@ if (process.env.REDIS_HOST) {
 
 app.use(session({
   store: process.env.REDIS_HOST ? new RedisStore({ client: redisClient, prefix: 'apepdcl:sess:' }) : undefined,
-  secret: process.env.SESSION_SECRET || 'apepdcl_session_secret',
-  resave: true,
-  saveUninitialized: true,
+  name: 'apepdcl.sid',
+  secret: SESSION_SIGNING_SECRET,
+  resave: false,
+  saveUninitialized: false,
   cookie: {
-    secure: false, // Set to true only if using HTTPS
+    secure: SESSION_COOKIE_SECURE,
     httpOnly: true,
     sameSite: 'lax',
     maxAge: 30 * 60 * 1000, // 30 minutes
@@ -205,12 +231,18 @@ async function startServer() {
     // ──────────────────────────────────────────────
     const requiredEnvVars = [
       'ORACLE_WEBSITE_USER', 'ORACLE_WEBSITE_PASS', 'ORACLE_WEBSITE_HOST', 'ORACLE_WEBSITE_SERVICE',
-      'PAYU_KEY', 'PAYU_SALT', 'SBI_KEY', 'SBI_MERCHANT_ID', 'FEDERAL_KEY', 
+      'PAYU_KEY', 'PAYU_SALT', 'SBI_KEY', 'SBI_MERCHANT_ID', 'FEDERAL_KEY',
       'FEDERAL_MERCHANT_CODE', 'PHI_SEC_KEY', 'PHI_MID', 'BOB_KEY_ID', 'BOB_SECRET_KEY',
-      'AES_PASSPHRASE', 'AES_PAYMENT_PASSPHRASE'
+      'AES_PASSPHRASE', 'AES_PAYMENT_PASSPHRASE',
+      'JWT_SECRET', 'SESSION_SECRET',
     ];
 
-    const missingVars = requiredEnvVars.filter(v => !process.env[v]);
+    const missingVars = requiredEnvVars.filter((v) => {
+      const val = process.env[v];
+      if (!val || !String(val).trim()) return true;
+      if ((v === 'JWT_SECRET' || v === 'SESSION_SECRET') && String(val).trim().length < 16) return true;
+      return false;
+    });
     if (missingVars.length > 0) {
       logger.error('CRITICAL: Missing required environment variables:', missingVars.join(', '));
       process.exit(1);

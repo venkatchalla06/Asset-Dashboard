@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Sun, Mail, Phone, CheckCircle, RefreshCw, ChevronRight, Edit2 } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 
 const STEPS = ['Register', 'Verify OTP', 'Done'];
 
 export default function LTEBill() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
-  const scno = user?.scno || '';
+  const user = useAuthStore((s) => s.user);
+  const scno = user?.scno || user?.username || '';
 
   const [step, setStep]         = useState(0);
   const [loading, setLoading]   = useState(false);
@@ -17,8 +18,8 @@ export default function LTEBill() {
   const [registered, setRegistered] = useState(false);
 
   const [form, setForm] = useState({
-    email: user?.email || '',
-    mobile: user?.mobile || '',
+    email: user?.emailId || user?.email || '',
+    mobile: user?.mobileNo || user?.mobile || '',
     sendMode: 'both',
   });
 

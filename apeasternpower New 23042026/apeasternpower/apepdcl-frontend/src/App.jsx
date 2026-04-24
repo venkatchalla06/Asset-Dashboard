@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
+import AuthBootstrap from './components/layout/AuthBootstrap';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import ChatWidget from './components/ui/ChatWidget';
 
@@ -210,6 +211,7 @@ function PublicLayout() {
 export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
+      <AuthBootstrap />
       <Routes>
         {/* Admin routes */}
         <Route element={<ProtectedRoute allowedTypes={['ADMIN', 'SUPER_ADMIN']} redirectTo="/login" />}>
@@ -237,8 +239,8 @@ export default function App() {
           <Route path="/ddo/reports" element={<DDOHome />} />
         </Route>
         <Route element={<ProtectedRoute allowedTypes={['LT', 'DDO', 'DEPTCSC', 'APNACSC']} />}>
-          <Route path="/home-lt" element={<HomeLT />} />
           <Route element={<LTLayout />}>
+            <Route path="/home-lt"       element={<HomeLT />} />
             <Route path="/lt/bills"      element={<LTBills />} />
             <Route path="/lt/payments"   element={<LTPayments />} />
             <Route path="/lt/complaints" element={<LTComplaints />} />

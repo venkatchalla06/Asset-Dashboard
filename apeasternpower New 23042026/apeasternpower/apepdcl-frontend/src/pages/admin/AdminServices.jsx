@@ -1,20 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Search, Filter, CheckCircle, Clock, XCircle, Eye } from 'lucide-react';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
-import { formatDate } from '../../lib/utils';
 import axiosInstance from '../../api/axiosInstance';
 
-const MOCK_REQUESTS = [
-  { refNo: 'SR2025120001', type: 'New Connection (LT)', applicant: 'Ravi Kumar', division: 'Vizag Urban', submitted: '2025-12-01', status: 'UNDER_REVIEW',  priority: 'Normal' },
-  { refNo: 'SR2025120002', type: 'Load Enhancement',    applicant: 'Sri Cement Ltd', division: 'Vizag Industrial', submitted: '2025-12-02', status: 'APPROVED',      priority: 'High' },
-  { refNo: 'SR2025110034', type: 'Solar Registration',  applicant: 'P. Ananda Rao',  division: 'Kakinada',   submitted: '2025-11-28', status: 'PENDING_DOCS', priority: 'Normal' },
-  { refNo: 'SR2025110021', type: 'New Connection (LT)', applicant: 'K. Lakshmi',     division: 'Rajam',      submitted: '2025-11-20', status: 'COMPLETED',    priority: 'Normal' },
-  { refNo: 'SR2025110018', type: 'Name Change',         applicant: 'V. Suresh',      division: 'Srikakulam', submitted: '2025-11-18', status: 'REJECTED',     priority: 'Normal' },
-  { refNo: 'SR2025110009', type: 'Load Reduction',      applicant: 'M. Padmavathi',  division: 'Eluru',      submitted: '2025-11-10', status: 'COMPLETED',    priority: 'Low' },
-];
-
 const STATUS_CFG = {
+  OPEN:          { label: 'Open',          variant: 'warning' },
+  IN_PROGRESS:   { label: 'In Progress',   variant: 'info' },
+  ESCALATED:     { label: 'Escalated',     variant: 'danger' },
+  RESOLVED:      { label: 'Resolved',      variant: 'success' },
+  CLOSED:        { label: 'Closed',        variant: 'neutral' },
+  REOPENED:      { label: 'Reopened',      variant: 'warning' },
   UNDER_REVIEW:  { label: 'Under Review',  variant: 'info' },
   APPROVED:      { label: 'Approved',      variant: 'success' },
   PENDING_DOCS:  { label: 'Pending Docs',  variant: 'warning' },
@@ -22,42 +18,60 @@ const STATUS_CFG = {
   REJECTED:      { label: 'Rejected',      variant: 'danger' },
 };
 
-const TYPES = ['All', 'New Connection (LT)', 'New Connection (HT)', 'Load Enhancement', 'Load Reduction', 'Solar Registration', 'Name Change'];
-
 export default function AdminServices() {
   const [search, setSearch]   = useState('');
-  const [typeFilter, setType] = useState('All');
   const [statusFilter, setStatus] = useState('All');
   const [workflow, setWorkflow] = useState(null);
+  const [incidentRows, setIncidentRows] = useState([]);
 
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const res = await axiosInstance.get('/admin/discom-workflow-dashboard?cgrfLimit=8');
-        const payload = res.data?.data || {};
-        if (active) setWorkflow(payload);
+        const [wfRes, incidentRes] = await Promise.all([
+          axiosInstance.get('/admin/discom-workflow-dashboard?cgrfLimit=8'),
+          axiosInstance.get('/admin/incident-queue?limit=120'),
+        ]);
+        const payload = wfRes.data?.data || {};
+        const incidents = Array.isArray(incidentRes.data?.data?.data) ? incidentRes.data.data.data : [];
+        if (active) {
+          setWorkflow(payload);
+          setIncidentRows(incidents.map((r) => ({
+            refNo: String(r.id || ''),
+            type: 'Consumer Incident',
+            applicant: r.complainant || '—',
+            division: r.section || r.circle || '—',
+            submitted: '',
+            status: String(r.status || 'OPEN').toUpperCase(),
+            priority: r.priority === 'high' ? 'High' : 'Normal',
+            ageMinutes: Number(r.ageMinutes || 0),
+            scno: r.scno || '',
+          })));
+        }
       } catch {
-        if (active) setWorkflow(null);
+        if (active) {
+          setWorkflow(null);
+          setIncidentRows([]);
+        }
       }
     })();
     return () => { active = false; };
   }, []);
 
-  const visible = MOCK_REQUESTS.filter(r => {
-    const matchType   = typeFilter === 'All'   || r.type === typeFilter;
+  const visible = useMemo(() => incidentRows.filter(r => {
     const matchStatus = statusFilter === 'All' || r.status === statusFilter;
     const matchSearch = !search || r.refNo.toLowerCase().includes(search.toLowerCase()) ||
-                        r.applicant.toLowerCase().includes(search.toLowerCase());
-    return matchType && matchStatus && matchSearch;
-  });
+                        r.applicant.toLowerCase().includes(search.toLowerCase()) ||
+                        r.scno.toLowerCase().includes(search.toLowerCase());
+    return matchStatus && matchSearch;
+  }), [incidentRows, search, statusFilter]);
 
-  const counts = {
-    total:       MOCK_REQUESTS.length,
-    pending:     MOCK_REQUESTS.filter(r => ['UNDER_REVIEW', 'PENDING_DOCS'].includes(r.status)).length,
-    completed:   MOCK_REQUESTS.filter(r => r.status === 'COMPLETED').length,
-    rejected:    MOCK_REQUESTS.filter(r => r.status === 'REJECTED').length,
-  };
+  const counts = useMemo(() => ({
+    total: incidentRows.length,
+    pending: incidentRows.filter(r => ['OPEN', 'IN_PROGRESS', 'ESCALATED', 'UNDER_REVIEW', 'PENDING_DOCS', 'REOPENED'].includes(r.status)).length,
+    completed: incidentRows.filter(r => ['RESOLVED', 'CLOSED', 'COMPLETED', 'APPROVED'].includes(r.status)).length,
+    rejected: incidentRows.filter(r => ['REJECTED'].includes(r.status)).length,
+  }), [incidentRows]);
 
   return (
     <div className="p-6 space-y-6">
@@ -131,13 +145,13 @@ export default function AdminServices() {
             <CardTitle>All Service Requests</CardTitle>
             <div className="relative">
               <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
-              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search ref / name…"
+              <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search ref / name / SCNO…"
                 className="pl-8 pr-3 h-9 rounded-lg border border-neutral-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 w-48" />
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <Filter size={13} className="text-neutral-400" />
-            {['All', 'UNDER_REVIEW', 'PENDING_DOCS', 'APPROVED', 'COMPLETED', 'REJECTED'].map(s => (
+            {['All', 'OPEN', 'IN_PROGRESS', 'ESCALATED', 'RESOLVED', 'CLOSED', 'REOPENED', 'REJECTED'].map(s => (
               <button key={s} onClick={() => setStatus(s)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize transition-colors ${
                   statusFilter === s ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
@@ -150,7 +164,7 @@ export default function AdminServices() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-neutral-100">
-                  {['Ref No', 'Type', 'Applicant', 'Division', 'Submitted', 'Priority', 'Status', ''].map(h => (
+                  {['Incident ID', 'Type', 'Applicant', 'Section / Circle', 'Age', 'Priority', 'Status', ''].map(h => (
                     <th key={h} className="text-left px-5 py-3 text-xs font-medium text-neutral-500 whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
@@ -164,7 +178,7 @@ export default function AdminServices() {
                       <td className="px-5 py-3.5 text-neutral-800 whitespace-nowrap">{r.type}</td>
                       <td className="px-5 py-3.5 text-neutral-700 whitespace-nowrap">{r.applicant}</td>
                       <td className="px-5 py-3.5 text-neutral-500 whitespace-nowrap">{r.division}</td>
-                      <td className="px-5 py-3.5 text-neutral-500 whitespace-nowrap">{formatDate(r.submitted)}</td>
+                      <td className="px-5 py-3.5 text-neutral-500 whitespace-nowrap">{r.ageMinutes ? `${r.ageMinutes} min` : '—'}</td>
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         <span className={`text-xs font-medium px-2 py-0.5 rounded ${
                           r.priority === 'High' ? 'bg-danger-50 text-danger-700' :
@@ -186,7 +200,7 @@ export default function AdminServices() {
               </tbody>
             </table>
             {visible.length === 0 && (
-              <div className="py-16 text-center text-sm text-neutral-400">No service requests match your filters.</div>
+              <div className="py-16 text-center text-sm text-neutral-400">No incident rows match your filters.</div>
             )}
           </div>
         </CardBody>

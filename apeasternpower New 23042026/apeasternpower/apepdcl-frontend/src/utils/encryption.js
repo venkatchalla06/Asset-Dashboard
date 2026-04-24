@@ -8,9 +8,10 @@ import CryptoJS from 'crypto-js';
  * 128-bit key derived via PBKDF2WithHmacSHA1.
  */
 
-const SALT = '00000000000000000000000000000000'; // 32 zeros hex
-const IV = '00000000000000000000000000000000';   // 32 zeros hex
-const PASSPHRASE = 'AP@epdcl';
+// Must match backend AES_PBKDF2_SALT env var
+const SALT = import.meta.env.VITE_AES_PBKDF2_SALT || 'a3f8c2d1e7b904561f2a8c3d5e6b7a09';
+const IV = '00000000000000000000000000000000';   // Static IV for Java compatibility — must stay in sync with backend
+const PASSPHRASE = import.meta.env.VITE_AES_PASSPHRASE || 'AP@epdcl';
 
 function generateKey(passphrase) {
   // PBKDF2: passphrase, salt, iterations=10000, keySize=4 (128bit / 32 bitsPerRow), hasher=SHA1

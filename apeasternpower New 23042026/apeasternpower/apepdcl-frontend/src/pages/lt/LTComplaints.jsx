@@ -4,6 +4,7 @@ import {
   CheckCircle, Clock, XCircle, AlertTriangle, Search, X
 } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import { Skeleton } from '../../components/ui/Skeleton';
@@ -20,8 +21,8 @@ const STATUS_CFG = {
 
 
 export default function LTComplaints() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
-  const scno = user?.scno || '';
+  const user = useAuthStore((s) => s.user);
+  const scno = user?.scno || user?.username || '';
 
   const [showForm, setShowForm]     = useState(false);
   const [types, setTypes]           = useState([]);

@@ -124,6 +124,22 @@ if (process.env.MOCK_DB === 'true') {
     },
   };
 
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function createPoolWithRetry(name, config, maxRetries = 4) {
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        const pool = await oracledb.createPool(config);
+        return pool;
+      } catch (err) {
+        if (attempt === maxRetries) throw err;
+        const delay = Math.min(1000 * 2 ** (attempt - 1), 15000); // 1s, 2s, 4s, 8s… capped at 15s
+        logger.warn(`[DB] Pool '${name}' attempt ${attempt}/${maxRetries} failed: ${err.message}. Retrying in ${delay}ms…`);
+        await sleep(delay);
+      }
+    }
+  }
+
   /**
    * Initialize all Oracle connection pools
    */
@@ -133,12 +149,12 @@ if (process.env.MOCK_DB === 'true') {
 
     for (const name of poolNames) {
       try {
-        const pool = await oracledb.createPool(POOL_CONFIGS[name]);
+        const pool = await createPoolWithRetry(name, POOL_CONFIGS[name]);
         pools[name] = pool;
         logger.info(`[DB] Pool '${name}' created — min:${POOL_CONFIGS[name].poolMin}, max:${POOL_CONFIGS[name].poolMax}`);
         results.success.push(name);
       } catch (err) {
-        logger.error(`[DB] Failed to create pool '${name}': ${err.message}`);
+        logger.error(`[DB] Failed to create pool '${name}' after retries: ${err.message}`);
         results.failed.push({ name, error: err.message });
       }
     }

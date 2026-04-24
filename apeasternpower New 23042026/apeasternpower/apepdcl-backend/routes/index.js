@@ -3,7 +3,11 @@
 const express = require('express');
 const router = express.Router();
 const boundaryLogger = require('../middleware/boundaryLogger');
+const { generalLimiter } = require('../middleware/rateLimiter');
 const logger = require('../utils/logger');
+
+// Broad API throttle (per-IP); stricter limiters still apply on auth/bill/payment routes
+router.use(generalLimiter);
 
 // Apply boundary logger to all API routes
 router.use(boundaryLogger);

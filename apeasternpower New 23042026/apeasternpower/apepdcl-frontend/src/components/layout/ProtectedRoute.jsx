@@ -1,31 +1,57 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
+import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 
+/**
+ * Validates session against GET /api/auth/session (httpOnly cookie).
+ * Legacy localStorage tokens are ignored.
+ */
 export default function ProtectedRoute({ allowedTypes = [], redirectTo = '/login' }) {
-  const token = localStorage.getItem('apepdcl_token');
-  const user = (() => {
-    try { return JSON.parse(localStorage.getItem('apepdcl_user')); }
-    catch { return null; }
-  })();
+  const [phase, setPhase] = useState('loading'); // loading | ok | fail | forbidden
 
-  if (!token || !user) {
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await axiosInstance.get('/auth/session');
+        if (cancelled) return;
+        if (!data?.success || !data?.user) {
+          useAuthStore.getState().clearClientSession();
+          setPhase('fail');
+          return;
+        }
+        useAuthStore.getState().setUserFromSession(data.user);
+        if (allowedTypes.length > 0 && !allowedTypes.includes(data.user.userType)) {
+          setPhase('forbidden');
+          return;
+        }
+        setPhase('ok');
+      } catch {
+        if (!cancelled) {
+          useAuthStore.getState().clearClientSession();
+          setPhase('fail');
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [allowedTypes.join(',')]);
+
+  if (phase === 'loading') {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center text-neutral-500 text-sm">
+        Checking session…
+      </div>
+    );
+  }
+
+  if (phase === 'fail') {
     return <Navigate to={redirectTo} replace />;
   }
 
-  // Check token expiry (JWT payload is base64 encoded)
-  try {
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    if (payload.exp && Date.now() / 1000 > payload.exp) {
-      localStorage.removeItem('apepdcl_token');
-      localStorage.removeItem('apepdcl_user');
-      return <Navigate to={redirectTo} replace />;
-    }
-  } catch {
-    return <Navigate to={redirectTo} replace />;
-  }
-
-  // Check user type if restricted
-  if (allowedTypes.length > 0 && !allowedTypes.includes(user.userType)) {
+  if (phase === 'forbidden') {
     return <Navigate to="/" replace />;
   }
 

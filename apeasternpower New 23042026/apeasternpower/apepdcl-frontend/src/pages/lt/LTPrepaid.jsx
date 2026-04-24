@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Zap, CreditCard, History, RefreshCw, CheckCircle, AlertTriangle, TrendingDown } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import useAuthStore from '../../store/authStore';
 import { Card, CardBody, CardHeader, CardTitle } from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
 import { formatCurrency, formatDate } from '../../lib/utils';
@@ -10,8 +11,8 @@ import { formatCurrency, formatDate } from '../../lib/utils';
 const QUICK_AMOUNTS = [500, 1000, 2000, 5000];
 
 export default function LTPrepaid() {
-  const user = (() => { try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; } })();
-  const scno = user?.scno || '';
+  const user = useAuthStore((s) => s.user);
+  const scno = user?.scno || user?.username || '';
 
   const [balance, setBalance]   = useState(null);
   const [history, setHistory]   = useState([]);

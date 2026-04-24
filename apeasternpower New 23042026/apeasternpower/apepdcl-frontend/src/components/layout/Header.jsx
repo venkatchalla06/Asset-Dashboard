@@ -4,6 +4,8 @@ import { ChevronDown, Menu, X, User, LogOut, FileText, CreditCard } from 'lucide
 import Logo from '../ui/Logo';
 import ThemeSwitcher from './ThemeSwitcher';
 import { cn } from '../../lib/utils';
+import useAuthStore from '../../store/authStore';
+import { logoutRemote } from '../../api/authSession';
 
 /** Same assets / palette as https://www.apeasternpower.com/ (HeaderFooter.css `.mian-menu-area`). */
 export const OFFICIAL_PORTAL = 'https://www.apeasternpower.com/';
@@ -93,13 +95,11 @@ export default function Header() {
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const closeTimer = useRef(null);
 
-  const user = (() => {
-    try { return JSON.parse(localStorage.getItem('apepdcl_user')); } catch { return null; }
-  })();
+  const user = useAuthStore((s) => s.user);
 
-  function handleLogout() {
-    localStorage.removeItem('apepdcl_token');
-    localStorage.removeItem('apepdcl_user');
+  async function handleLogout() {
+    await logoutRemote();
+    useAuthStore.getState().clearClientSession();
     navigate('/');
     setMobileOpen(false);
   }

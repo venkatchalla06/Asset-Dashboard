@@ -4,12 +4,24 @@ const authService = require('../services/auth.service');
 const { validateCaptcha } = require('../middleware/captcha');
 const logger = require('../utils/logger');
 
+const COOKIE_SECURE = process.env.COOKIE_SECURE === 'true' || process.env.SESSION_COOKIE_SECURE === 'true';
+
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
+  secure: COOKIE_SECURE,
   sameSite: 'strict',
   maxAge: 8 * 60 * 60 * 1000, // 8 hours
+  path: '/',
 };
+
+function clearAuthCookie(res) {
+  res.clearCookie('apepdcl_token', {
+    path: '/',
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: COOKIE_SECURE,
+  });
+}
 
 /**
  * POST /api/auth/login-lt
@@ -25,14 +37,15 @@ async function loginLT(req, res) {
 
     const { Decrypt } = require('../utils/custom.encryption');
     try {
-      username = Decrypt(username);
-      password = Decrypt(password);
+      username = Decrypt(username).trim();
+      password = Decrypt(password).trim();
     } catch (e) {
-      if (process.env.MOCK_DB !== 'true') {
+      if (process.env.NODE_ENV !== 'production' && process.env.MOCK_DB === 'true') {
+        logger.info('[Auth] Mock mode: Using plain-text credentials after decryption failure');
+        // Non-production mock mode only — allow plain-text credentials for local testing
+      } else {
         return res.status(400).json({ success: false, message: 'Invalid encrypted credentials' });
       }
-      logger.info('[Auth] Mock mode: Using plain-text credentials after decryption failure');
-      // In mock mode, we fallback to the raw input if it wasn't encrypted
     }
 
     // Captcha validation (optional for LT — required if captcha field is sent)
@@ -92,8 +105,8 @@ async function loginHT(req, res) {
 
     const { Decrypt } = require('../utils/custom.encryption');
     try {
-      username = Decrypt(username);
-      password = Decrypt(password);
+      username = Decrypt(username).trim();
+      password = Decrypt(password).trim();
     } catch (e) {
       return res.status(400).json({ success: false, message: 'Invalid encrypted credentials' });
     }
@@ -137,10 +150,31 @@ async function loginHT(req, res) {
 }
 
 /**
+ * GET /api/auth/session — current user from JWT (httpOnly cookie or Bearer)
+ */
+function getSession(req, res) {
+  if (!req.user) {
+    return res.status(401).json({ success: false, message: 'Not authenticated.' });
+  }
+  const u = req.user;
+  const user = {
+    id: u.userId,
+    username: u.username,
+    userType: u.userType,
+    officeId: u.officeId,
+    circleId: u.circleId,
+    isPasswordChanged: u.forcePasswordChange === true ? 'N' : 'Y',
+  };
+  if (u.mobileNo) user.mobileNo = u.mobileNo;
+  if (u.emailId) user.emailId = u.emailId;
+  return res.status(200).json({ success: true, user });
+}
+
+/**
  * POST /api/auth/logout
  */
 function logout(req, res) {
-  res.clearCookie('apepdcl_token');
+  clearAuthCookie(res);
   req.session?.destroy?.();
   return res.status(200).json({ success: true, message: 'Logged out successfully' });
 }
@@ -353,8 +387,8 @@ async function resetPassword(req, res) {
   }
 }
 
-module.exports = { 
-  loginLT, loginHT, logout, changePassword, 
+module.exports = {
+  loginLT, loginHT, logout, getSession, changePassword,
   validateUsername, generateOtp, verifyOtp, registerUser, registerHT,
   forgotPasswordOtp, resetPassword,
   requestLtLoginOtp, verifyLtLoginOtp,
