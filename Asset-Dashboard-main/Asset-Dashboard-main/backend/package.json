@@ -1,0 +1,44 @@
+{
+  "name": "apepdcl-asset-inventory",
+  "version": "1.0.0",
+  "description": "APEPDCL DC-DR Asset Inventory and Change Management System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "node -e \"require('./src/db/migrate').runThreatIntelMigration(require('./src/config/db').pool).then(()=>process.exit(0)).catch((e)=>{console.error(e);process.exit(1);})\"",
+    "collect:cisa-kev": "node src/collectors/cisa_kev_collector.js",
+    "collect:epss": "node src/collectors/epss_collector.js",
+    "collect:abusech": "node src/collectors/abusech_collector.js",
+    "collect:osint": "node src/collectors/osint_collectors.js",
+    "collect:threat-intel": "node -e \"require('./src/scheduler/feed_scheduler').runThreatIntelRefresh().then((r)=>{console.log(r);process.exit(0)}).catch((e)=>{console.error(e);process.exit(1);})\"",
+    "worker:scan": "node src/workers/scanWorker.js",
+    "seed": "node src/seed.js",
+    "import:excel": "node src/importExcelAssets.js",
+    "import:nessus": "node src/importNessusFindings.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bull": "^4.16.5",
+    "cors": "^2.8.5",
+    "csv-parse": "^6.2.1",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.10.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "morgan": "^1.10.0",
+    "node-cron": "^4.2.1",
+    "pg": "^8.20.0",
+    "winston": "^3.11.0",
+    "xlsx": "^0.18.5",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.4"
+  }
+}

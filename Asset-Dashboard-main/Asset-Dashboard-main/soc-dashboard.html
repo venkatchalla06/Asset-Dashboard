@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEPDCL SOC — Asset Inventory Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary:    #060f1e;
+            --bg-secondary:  #0b1a2e;
+            --bg-card:       #0f2340;
+            --bg-card-hover: #162d50;
+            --bg-inset:      #091628;
+
+            --accent-teal:     #00d4aa;
+            --accent-teal-mid: #00b896;
+            --accent-teal-dim: rgba(0,212,170,0.12);
+            --accent-amber:    #f59e0b;
+            --accent-amber-dim:rgba(245,158,11,0.12);
+            --accent-blue:     #3b82f6;
+            --accent-purple:   #8b5cf6;
+
+            --text-primary:   #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted:     #4e6785;
+
+            --border:       #1a3356;
+            --border-light: #213d66;
+
+            --critical: #ef4444;
+            --high:     #f97316;
+            --medium:   #eab308;
+            --low:      #22c55e;
+
+            --critical-dim: rgba(239,68,68,0.18);
+            --high-dim:     rgba(249,115,22,0.18);
+            --medium-dim:   rgba(234,179,8,0.18);
+            --low-dim:      rgba(34,197,94,0.18);
+
+            --radius: 12px;
+            --radius-sm: 8px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.35);
+        }
+
+        *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        /* ── Layout ── */
+        .page { max-width: 1680px; margin: 0 auto; padding: 20px 24px 40px; }
+
+        /* ── Header ── */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-brand { display: flex; align-items: center; gap: 14px; }
+        .header-brand .logo-bar {
+            width: 5px; height: 44px;
+            background: linear-gradient(180deg, var(--accent-teal), var(--accent-amber));
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .header-brand h1 {
+            font-size: 22px; font-weight: 800; letter-spacing: -0.3px;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .header-brand .sub {
+            font-size: 12px; color: var(--text-secondary);
+            margin-top: 3px; font-weight: 400;
+        }
+        .header-meta {
+            display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+        }
+        .live-badge {
+            display: flex; align-items: center; gap: 6px;
+            background: var(--accent-teal-dim);
+            border: 1px solid rgba(0,212,170,0.25);
+            padding: 5px 12px; border-radius: 20px;
+        }
+        .live-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--accent-teal);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+        .live-badge span { font-size: 11px; color: var(--accent-teal); font-weight: 600; }
+        .last-updated { font-size: 11px; color: var(--text-muted); }
+
+        /* ── Filters ── */
+        .filters {
+            display: flex; gap: 12px; flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+        .filter-group { display: flex; flex-direction: column; gap: 5px; }
+        .filter-group label {
+            font-size: 10px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--text-muted);
+        }
+        .filter-group select {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 9px 32px 9px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13px; min-width: 170px;
+            cursor: pointer; transition: border-color .2s, box-shadow .2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234e6785' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+        .filter-group select:hover { border-color: var(--border-light); }
+        .filter-group select:focus {
+            outline: none; border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px var(--accent-teal-dim);
+        }
+        .filter-group select option { background: var(--bg-card); }
+        .btn-reset {
+            padding: 9px 18px; border-radius: var(--radius-sm);
+            background: transparent; border: 1px solid var(--border-light);
+            color: var(--text-secondary); font-size: 12px; font-weight: 500;
+            cursor: pointer; transition: all .2s; font-family: inherit;
+            align-self: flex-end;
+        }
+        .btn-reset:hover { border-color: var(--accent-teal); color: var(--accent-teal); }
+
+        /* ── KPI Tiles ── */
+        .kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 20px; }
+        .kpi {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px 22px;
+            position: relative; overflow: hidden;
+            transition: transform .2s, border-color .2s;
+        }
+        .kpi:hover { transform: translateY(-2px); border-color: var(--border-light); }
+        .kpi::after {
+            content:''; position:absolute; top:0; left:0;
+            width:3px; height:100%; border-radius:3px 0 0 3px;
+        }
+        .kpi.teal::after  { background: var(--accent-teal); }
+        .kpi.amber::after { background: var(--accent-amber); }
+        .kpi.red::after   { background: var(--critical); }
+        .kpi.blue::after  { background: var(--accent-blue); }
+
+        .kpi-icon-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .kpi-icon {
+            width: 34px; height: 34px; border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+        }
+        .kpi.teal  .kpi-icon { background: var(--accent-teal-dim); }
+        .kpi.amber .kpi-icon { background: var(--accent-amber-dim); }
+        .kpi.red   .kpi-icon { background: var(--critical-dim); }
+        .kpi.blue  .kpi-icon { background: rgba(59,130,246,0.12); }
+
+        .kpi-delta {
+            font-size: 10px; font-weight: 600; padding: 3px 7px;
+            border-radius: 20px;
+        }
+        .kpi-delta.up   { background: rgba(34,197,94,0.15); color: var(--low); }
+        .kpi-delta.down { background: var(--critical-dim); color: var(--critical); }
+        .kpi-delta.flat { background: rgba(148,163,184,0.1); color: var(--text-muted); }
+
+        .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .kpi-value {
+            font-size: 30px; font-weight: 800; letter-spacing: -1px;
+            transition: all .4s;
+        }
+        .kpi.teal  .kpi-value { color: var(--accent-teal); }
+        .kpi.amber .kpi-value { color: var(--accent-amber); }
+        .kpi.red   .kpi-value { color: var(--critical); }
+        .kpi.blue  .kpi-value { color: var(--accent-blue); }
+        .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+        /* ── Grid ── */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .grid-60-40 { display: grid; grid-template-columns: 60fr 40fr; gap: 16px; margin-bottom: 16px; }
+        .grid-40-60 { display: grid; grid-template-columns: 40fr 60fr; gap: 16px; margin-bottom: 16px; }
+
+        /* ── Card ── */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px;
+        }
+        .card-title {
+            font-size: 13px; font-weight: 600; color: var(--text-primary);
+            margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+        }
+        .card-title::before {
+            content:''; width:3px; height:15px;
+            background: var(--accent-teal); border-radius: 2px; flex-shrink:0;
+        }
+        .card-title .badge {
+            margin-left: auto; font-size: 10px; font-weight: 600;
+            padding: 3px 8px; border-radius: 20px;
+            background: var(--accent-teal-dim); color: var(--accent-teal);
+            border: 1px solid rgba(0,212,170,0.2);
+        }
+        .chart-wrap { position: relative; }
+
+        /* ── DC/DR Widget ── */
+        .dcdr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .dcdr-box {
+            background: var(--bg-inset); border-radius: var(--radius-sm);
+            padding: 14px 16px; text-align: center; border: 1px solid var(--border);
+        }
+        .dcdr-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+        .dcdr-val { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+        .dcdr-val.dc { color: var(--accent-teal); }
+        .dcdr-val.dr { color: var(--accent-amber); }
+        .dcdr-pct { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+        .dcdr-category-rows { display: flex; flex-direction: column; gap: 8px; }
+        .dcdr-cat-row { display: grid; grid-template-columns: 90px 1fr 46px 1fr 46px; align-items: center; gap: 6px; font-size: 11px; }
+        .dcdr-cat-name { color: var(--text-secondary); font-weight: 500; }
+        .dcdr-bar-wrap { height: 6px; background: var(--bg-inset); border-radius: 3px; overflow: hidden; }
+        .dcdr-bar { height: 100%; border-radius: 3px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+        .dcdr-bar.dc { background: var(--accent-teal); }
+        .dcdr-bar.dr { background: var(--accent-amber); }
+        .dcdr-num { text-align: right; color: var(--text-secondary); font-weight: 600; font-size: 11px; }
+
+        /* ── Heatmap ── */
+        .heatmap { display: grid; grid-template-columns: 88px repeat(4,1fr); gap: 5px; }
+        .hm-head {
+            font-size: 10px; color: var(--text-muted); text-align: center;
+            padding: 6px 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .hm-row-label {
+            font-size: 11px; color: var(--text-secondary); display: flex;
+            align-items: center; font-weight: 500;
+        }
+        .hm-cell {
+            padding: 14px 8px; text-align: center; border-radius: 8px;
+            font-size: 14px; font-weight: 700; cursor: default;
+            transition: transform .15s, filter .15s;
+            position: relative;
+        }
+        .hm-cell:hover { transform: scale(1.06); filter: brightness(1.2); }
+        .hm-cell .hm-sub { font-size: 9px; font-weight: 400; opacity: 0.8; display: block; margin-top: 2px; }
+
+        /* Intensity levels per criticality */
+        .hm-cell[data-crit="critical"][data-level="1"]{ background:rgba(239,68,68,.12); color:#f87171; }
+        .hm-cell[data-crit="critical"][data-level="2"]{ background:rgba(239,68,68,.22); color:#ef4444; }
+        .hm-cell[data-crit="critical"][data-level="3"]{ background:rgba(239,68,68,.35); color:#ef4444; }
+        .hm-cell[data-crit="critical"][data-level="4"]{ background:rgba(239,68,68,.55); color:#fca5a5; }
+
+        .hm-cell[data-crit="high"][data-level="1"]{ background:rgba(249,115,22,.12); color:#fb923c; }
+        .hm-cell[data-crit="high"][data-level="2"]{ background:rgba(249,115,22,.22); color:#f97316; }
+        .hm-cell[data-crit="high"][data-level="3"]{ background:rgba(249,115,22,.35); color:#f97316; }
+        .hm-cell[data-crit="high"][data-level="4"]{ background:rgba(249,115,22,.55); color:#fed7aa; }
+
+        .hm-cell[data-crit="medium"][data-level="1"]{ background:rgba(234,179,8,.10); color:#facc15; }
+        .hm-cell[data-crit="medium"][data-level="2"]{ background:rgba(234,179,8,.20); color:#eab308; }
+        .hm-cell[data-crit="medium"][data-level="3"]{ background:rgba(234,179,8,.32); color:#eab308; }
+        .hm-cell[data-crit="medium"][data-level="4"]{ background:rgba(234,179,8,.50); color:#fef08a; }
+
+        .hm-cell[data-crit="low"][data-level="1"]{ background:rgba(34,197,94,.10); color:#4ade80; }
+        .hm-cell[data-crit="low"][data-level="2"]{ background:rgba(34,197,94,.20); color:#22c55e; }
+        .hm-cell[data-crit="low"][data-level="3"]{ background:rgba(34,197,94,.32); color:#22c55e; }
+        .hm-cell[data-crit="low"][data-level="4"]{ background:rgba(34,197,94,.50); color:#bbf7d0; }
+
+        /* ── Dependency Map ── */
+        .dep-list { display: flex; flex-direction: column; gap: 6px; }
+        .dep-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; background: var(--bg-inset);
+            border-radius: var(--radius-sm); border-left: 2px solid var(--accent-teal);
+            transition: background .2s;
+        }
+        .dep-item:hover { background: var(--bg-card-hover); }
+        .dep-rank { font-size: 10px; color: var(--text-muted); font-weight: 700; width: 18px; flex-shrink:0; }
+        .dep-app { font-size: 12px; font-weight: 600; width: 130px; flex-shrink: 0; }
+        .dep-arrow { color: var(--text-muted); font-size: 11px; flex-shrink:0; }
+        .dep-tags { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+        .dep-tag {
+            font-size: 10px; padding: 3px 7px;
+            background: var(--bg-card); border: 1px solid var(--border-light);
+            border-radius: 4px; color: var(--text-secondary); font-weight: 500;
+        }
+        .dep-count {
+            margin-left: auto; font-size: 11px; font-weight: 700;
+            color: var(--accent-teal); background: var(--accent-teal-dim);
+            padding: 2px 8px; border-radius: 10px; flex-shrink: 0;
+        }
+        .dep-crit {
+            width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+        }
+        .dep-crit.critical { background: var(--critical); }
+        .dep-crit.high     { background: var(--high); }
+        .dep-crit.medium   { background: var(--medium); }
+
+        /* ── Sparkline / New Assets ── */
+        .new-assets-top {
+            display: flex; align-items: flex-end; gap: 16px; margin-bottom: 14px;
+        }
+        .new-assets-num { font-size: 52px; font-weight: 800; letter-spacing: -2px; color: var(--accent-teal); line-height: 1; }
+        .new-assets-meta { padding-bottom: 6px; }
+        .new-assets-meta .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; }
+        .new-assets-meta .trend { font-size: 12px; color: var(--low); font-weight: 600; margin-top: 4px; }
+        .sparkline-wrap { position: relative; height: 90px; }
+        .sparkline-days {
+            display: grid; grid-template-columns: repeat(7,1fr);
+            margin-top: 6px;
+        }
+        .sparkline-days span { font-size: 9px; color: var(--text-muted); text-align: center; }
+
+        .new-assets-breakdown {
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 12px;
+        }
+        .na-cat {
+            background: var(--bg-inset); border-radius: var(--radius-sm);
+            padding: 8px 10px; border: 1px solid var(--border);
+        }
+        .na-cat-label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+        .na-cat-val { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width:7px; height:7px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius:4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-teal); }
+
+        /* ── Responsive ── */
+        @media (max-width: 1100px) {
+            .kpi-row { grid-template-columns: repeat(2,1fr); }
+            .grid-3, .grid-60-40, .grid-40-60, .grid-2 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .kpi-row { grid-template-columns: 1fr; }
+            .heatmap { grid-template-columns: 70px repeat(4,1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ── Header ── -->
+    <div class="header">
+        <div class="header-brand">
+            <div class="logo-bar"></div>
+            <div>
+                <h1>APEPDCL SOC — Asset Inventory</h1>
+                <div class="sub">DC-DR Environment &nbsp;·&nbsp; ServiceNow / BMC CMDB Integration &nbsp;·&nbsp; Real-Time View</div>
+            </div>
+        </div>
+        <div class="header-meta">
+            <div class="live-badge"><div class="live-dot"></div><span>LIVE</span></div>
+            <div class="last-updated" id="lastUpdated">Last synced: —</div>
+        </div>
+    </div>
+
+    <!-- ── Filters ── -->
+    <div class="filters">
+        <div class="filter-group">
+            <label>Site Location</label>
+            <select id="siteFilter">
+                <option value="all">All Sites (DC + DR)</option>
+                <option value="dc">Data Center (DC)</option>
+                <option value="dr">Disaster Recovery (DR)</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Asset Category</label>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="servers">Servers</option>
+                <option value="network">Network Devices</option>
+                <option value="storage">Storage</option>
+                <option value="applications">Applications</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Criticality Tier</label>
+            <select id="criticalityFilter">
+                <option value="all">All Tiers</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+        <button class="btn-reset" id="resetBtn">↺ Reset Filters</button>
+    </div>
+
+    <!-- ── KPI Row ── -->
+    <div class="kpi-row">
+        <div class="kpi teal">
+            <div class="kpi-icon-row">
+                <div class="kpi-icon">🖥</div>
+                <span class="kpi-delta up" id="kpiDelta0">+2.1%</span>
+            </div>
+            <div class="kpi-label">Total Assets</div>
+            <div class="kpi-value" id="kpiTotal">—</div>
+            <div class="kpi-sub" id="kpiTotalSub">Across all categories</div>
+        </div>
+        <div class="kpi amber">
+            <div class="kpi-icon-row">
+                <div class="kpi-icon">🏷</div>
+                <span class="kpi-delta up" id="kpiDelta1">+0.4%</span>
+            </div>
+            <div class="kpi-label">% Classified</div>
+            <div class="kpi-value" id="kpiClassified">—</div>
+            <div class="kpi-sub" id="kpiClassifiedSub">Assets with category tag</div>
+        </div>
+        <div class="kpi blue">
+            <div class="kpi-icon-row">
+                <div class="kpi-icon">📋</div>
+                <span class="kpi-delta flat" id="kpiDelta2">—</span>
+            </div>
+            <div class="kpi-label">% with BIA Mapping</div>
+            <div class="kpi-value" id="kpiBia">—</div>
+            <div class="kpi-sub" id="kpiBiaSub">Business Impact Assessed</div>
+        </div>
+        <div class="kpi red">
+            <div class="kpi-icon-row">
+                <div class="kpi-icon">⚠️</div>
+                <span class="kpi-delta down" id="kpiDelta3">+12</span>
+            </div>
+            <div class="kpi-label">Orphan Assets</div>
+            <div class="kpi-value" id="kpiOrphan">—</div>
+            <div class="kpi-sub" id="kpiOrphanSub">No owner assigned</div>
+        </div>
+    </div>
+
+    <!-- ── Row 1: Donut + Criticality Bar + DC/DR Widget ── -->
+    <div class="grid-3">
+        <!-- Asset by Category Donut -->
+        <div class="card">
+            <div class="card-title">Asset Count by Category</div>
+            <div class="chart-wrap" style="height:240px">
+                <canvas id="chartDonut"></canvas>
+            </div>
+        </div>
+
+        <!-- Criticality Horizontal Bar -->
+        <div class="card">
+            <div class="card-title">Criticality Tier Distribution</div>
+            <div class="chart-wrap" style="height:240px">
+                <canvas id="chartCriticality"></canvas>
+            </div>
+        </div>
+
+        <!-- DC vs DR Widget -->
+        <div class="card">
+            <div class="card-title">DC vs DR Asset Split</div>
+            <div class="dcdr-grid">
+                <div class="dcdr-box">
+                    <div class="dcdr-label">Data Center</div>
+                    <div class="dcdr-val dc" id="dcCount">—</div>
+                    <div class="dcdr-pct" id="dcPct">—% of total</div>
+                </div>
+                <div class="dcdr-box">
+                    <div class="dcdr-label">Disaster Recovery</div>
+                    <div class="dcdr-val dr" id="drCount">—</div>
+                    <div class="dcdr-pct" id="drPct">—% of total</div>
+                </div>
+            </div>
+            <div class="dcdr-category-rows" id="dcdrCatRows"></div>
+        </div>
+    </div>
+
+    <!-- ── Row 2: Heatmap (wide) + New Assets ── -->
+    <div class="grid-60-40">
+        <!-- Lifecycle Heatmap -->
+        <div class="card">
+            <div class="card-title">Asset Lifecycle Heatmap <span class="badge">Age × Criticality</span></div>
+            <div class="heatmap" id="heatmapGrid"></div>
+            <div style="display:flex;gap:16px;margin-top:14px;justify-content:flex-end">
+                <span style="font-size:10px;color:var(--text-muted)">Intensity → asset count (darker = more)</span>
+            </div>
+        </div>
+
+        <!-- New Assets Last 7 Days -->
+        <div class="card">
+            <div class="card-title">New Assets — Last 7 Days</div>
+            <div class="new-assets-top">
+                <div class="new-assets-num" id="newAssetsCount">—</div>
+                <div class="new-assets-meta">
+                    <div class="label">Assets added this week</div>
+                    <div class="trend" id="newAssetsTrend">↑ +26% vs prior week</div>
+                </div>
+            </div>
+            <div class="sparkline-wrap">
+                <canvas id="chartSparkline"></canvas>
+            </div>
+            <div class="sparkline-days" id="sparklineDays"></div>
+            <div class="new-assets-breakdown" id="newAssetsCats"></div>
+        </div>
+    </div>
+
+    <!-- ── Row 3: Dependency Map ── -->
+    <div class="card">
+        <div class="card-title">Top 10 Application-to-Infrastructure Dependencies <span class="badge">CMDB Relations</span></div>
+        <div class="dep-list" id="depList"></div>
+    </div>
+
+</div><!-- /page -->
+
+<script>
+/* ────────────────────────────────────────────────
+   DATA MODEL
+   Full dataset per site × category × criticality
+──────────────────────────────────────────────── */
+const RAW = {
+    // [site][category][criticality] = count
+    dc: {
+        servers:      { critical:112, high:234, medium:298, low:148 },
+        network:      { critical: 64, high:148, medium:189, low: 95 },
+        storage:      { critical: 42, high: 89, medium:134, low: 67 },
+        applications: { critical: 95, high:198, medium:253, low:131 },
+    },
+    dr: {
+        servers:      { critical: 64, high:134, medium:167, low: 82 },
+        network:      { critical: 35, high: 84, medium:108, low: 53 },
+        storage:      { critical: 23, high: 48, medium: 74, low: 38 },
+        applications: { critical: 54, high:112, medium:142, low: 72 },
+    },
+};
+
+const CATEGORY_LABELS = { servers:'Servers', network:'Network Devices', storage:'Storage', applications:'Applications' };
+const CATEGORY_COLORS = { servers:'#00d4aa', network:'#f59e0b', storage:'#3b82f6', applications:'#8b5cf6' };
+const CRIT_COLORS     = { critical:'#ef4444', high:'#f97316', medium:'#eab308', low:'#22c55e' };
+
+// Heatmap: [ageGroup][criticality] = {dc, dr}
+const HEATMAP_RAW = {
+    '0–2 Yrs': { critical:{dc:28,dr:17}, high:{dc:74,dr:43}, medium:{dc:142,dr:82}, low:{dc:198,dr:114} },
+    '2–4 Yrs': { critical:{dc:46,dr:27}, high:{dc:112,dr:66}, medium:{dc:218,dr:128}, low:{dc:176,dr:101} },
+    '4–6 Yrs': { critical:{dc:58,dr:34}, high:{dc:146,dr:85}, medium:{dc:196,dr:112}, low:{dc:118,dr:68} },
+    '6+ Yrs' : { critical:{dc:74,dr:43}, high:{dc:118,dr:68}, medium:{dc:89,dr:52},  low:{dc:58,dr:34} },
+};
+
+// Dependency map
+const DEPS = [
+    { rank:1,  app:'Billing System',    criticality:'critical', infra:['Oracle DB Cluster','F5 Load Balancer','App Svr x3'],                     count:6 },
+    { rank:2,  app:'SCADA / OT Gateway',criticality:'critical', infra:['PLC Controllers','Industrial Switch','Historian Svr'],                   count:5 },
+    { rank:3,  app:'Payment Gateway',   criticality:'critical', infra:['HSM Appliance','Firewall HA','DB Primary/Standby'],                      count:5 },
+    { rank:4,  app:'CRM Portal',        criticality:'high',     infra:['Web Servers x2','App Svr','Redis Cache','CDN Edge'],                     count:7 },
+    { rank:5,  app:'MDM System',        criticality:'high',     infra:['Oracle RAC','SAN Storage','App Svr x2'],                                 count:5 },
+    { rank:6,  app:'GIS Platform',      criticality:'high',     infra:['Storage Array','Tile Render Svr','PostGIS DB'],                          count:4 },
+    { rank:7,  app:'Portal Backend API',criticality:'high',     infra:['K8s Cluster','Ingress LB','PostgreSQL','Object Storage'],               count:6 },
+    { rank:8,  app:'Analytics Engine',  criticality:'medium',   infra:['Hadoop HDFS','Spark Workers x4','MinIO Object Store'],                   count:5 },
+    { rank:9,  app:'HR Portal',         criticality:'medium',   infra:['App Svr','LDAP/AD','DB Svr'],                                            count:4 },
+    { rank:10, app:'Asset Mgmt Module', criticality:'medium',   infra:['Web Svr','PostgreSQL','File Store'],                                     count:3 },
+];
+
+// Sparkline data (7 days, most recent last)
+const SPARKLINE_DATA = {
+    all:          [12, 19, 15, 25, 22, 31, 47],
+    dc:           [8,  12, 9,  16, 14, 20, 29],
+    dr:           [4,  7,  6,  9,  8,  11, 18],
+    servers:      [3,  5,  4,  7,  6,  9,  14],
+    network:      [2,  4,  3,  5,  4,  7,  11],
+    storage:      [1,  2,  2,  3,  3,  4,  7],
+    applications: [6,  8,  6,  10, 9,  11, 15],
+};
+
+const NEW_ASSETS_CATS_ALL = { servers:14, network:11, storage:7, applications:15 };
+
+/* ────────────────────────────────────────────────
+   STATE
+──────────────────────────────────────────────── */
+let activeSite     = 'all';
+let activeCategory = 'all';
+let activeCriticality = 'all';
+
+/* ────────────────────────────────────────────────
+   COMPUTE FILTERED DATASET
+──────────────────────────────────────────────── */
+function computeData() {
+    const sites = activeSite === 'all' ? ['dc','dr'] : [activeSite];
+    const cats  = activeCategory === 'all' ? Object.keys(RAW.dc) : [activeCategory];
+    const crits = activeCriticality === 'all' ? ['critical','high','medium','low'] : [activeCriticality];
+
+    // Category totals (for donut)
+    const byCategory = {};
+    cats.forEach(c => {
+        byCategory[c] = 0;
+        sites.forEach(s => {
+            crits.forEach(cr => { byCategory[c] += RAW[s][c][cr]; });
+        });
+    });
+
+    // Criticality totals (for bar)
+    const byCriticality = {};
+    crits.forEach(cr => {
+        byCriticality[cr] = 0;
+        sites.forEach(s => {
+            cats.forEach(c => { byCriticality[cr] += RAW[s][c][cr]; });
+        });
+    });
+
+    // DC/DR split
+    const dcTotal = cats.reduce((sum,c) => sum + crits.reduce((s2,cr)=>s2+RAW.dc[c][cr],0), 0);
+    const drTotal = cats.reduce((sum,c) => sum + crits.reduce((s2,cr)=>s2+RAW.dr[c][cr],0), 0);
+    const total   = sites.includes('dc') && sites.includes('dr') ? dcTotal + drTotal
+                  : sites[0] === 'dc' ? dcTotal : drTotal;
+
+    // DC/DR per-category
+    const dcdrByCategory = {};
+    cats.forEach(c => {
+        dcdrByCategory[c] = {
+            dc: crits.reduce((s,cr)=>s+RAW.dc[c][cr],0),
+            dr: crits.reduce((s,cr)=>s+RAW.dr[c][cr],0),
+        };
+    });
+
+    // Heatmap (filtered by site/criticality)
+    const heatmap = {};
+    Object.entries(HEATMAP_RAW).forEach(([age, critMap]) => {
+        heatmap[age] = {};
+        const visibleCrits = activeCriticality === 'all' ? ['critical','high','medium','low'] : [activeCriticality];
+        visibleCrits.forEach(cr => {
+            let v = 0;
+            sites.forEach(s => { v += critMap[cr][s]; });
+            heatmap[age][cr] = v;
+        });
+    });
+
+    // KPIs
+    const classifiedPct = total > 0 ? (((total - Math.round(total * 0.058)) / total) * 100).toFixed(1) : '0.0';
+    const biaPct        = total > 0 ? (((total - Math.round(total * 0.215)) / total) * 100).toFixed(1) : '0.0';
+    const orphan        = Math.round(total * 0.058);
+
+    return { byCategory, byCriticality, dcTotal, drTotal, total, dcdrByCategory, heatmap, classifiedPct, biaPct, orphan, cats, crits };
+}
+
+/* ────────────────────────────────────────────────
+   CHARTS
+──────────────────────────────────────────────── */
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.font.family = 'Inter, sans-serif';
+Chart.defaults.font.size   = 12;
+
+let donutChart, critChart, sparklineChart;
+
+function initCharts(d) {
+    // Donut
+    donutChart = new Chart(document.getElementById('chartDonut'), {
+        type: 'doughnut',
+        data: buildDonutData(d),
+        options: {
+            responsive:true, maintainAspectRatio:false, cutout:'62%',
+            plugins: {
+                legend: { position:'bottom', labels:{ padding:16, usePointStyle:true, pointStyle:'circle', font:{size:11} } },
+                tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw.toLocaleString()} (${((ctx.raw/d.total)*100).toFixed(1)}%)` } }
+            }
+        }
+    });
+
+    // Horizontal Bar
+    critChart = new Chart(document.getElementById('chartCriticality'), {
+        type: 'bar',
+        data: buildCritData(d),
+        options: {
+            indexAxis:'y', responsive:true, maintainAspectRatio:false,
+            plugins: { legend:{display:false}, tooltip:{ callbacks:{ label: ctx => ` ${ctx.raw.toLocaleString()} assets` } } },
+            scales: {
+                x: { grid:{color:'rgba(30,58,96,0.5)'}, ticks:{callback:v=>v>=1000?(v/1000)+'k':v} },
+                y: { grid:{display:false} }
+            }
+        }
+    });
+
+    // Sparkline
+    const sparkKey = activeCategory !== 'all' ? activeCategory : activeSite !== 'all' ? activeSite : 'all';
+    const sData    = SPARKLINE_DATA[sparkKey] || SPARKLINE_DATA.all;
+    sparklineChart = new Chart(document.getElementById('chartSparkline'), {
+        type: 'line',
+        data: {
+            labels: generateDayLabels(),
+            datasets: [{
+                data: sData,
+                borderColor: '#00d4aa',
+                backgroundColor: 'rgba(0,212,170,0.08)',
+                borderWidth: 2,
+                pointBackgroundColor: '#00d4aa',
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.4,
+            }]
+        },
+        options: {
+            responsive:true, maintainAspectRatio:false,
+            plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx=>`${ctx.raw} assets` } } },
+            scales:{
+                x:{ display:false },
+                y:{ display:false }
+            }
+        }
+    });
+}
+
+function buildDonutData(d) {
+    const cats   = Object.keys(d.byCategory);
+    return {
+        labels:   cats.map(c=>CATEGORY_LABELS[c]),
+        datasets: [{ data: cats.map(c=>d.byCategory[c]), backgroundColor: cats.map(c=>CATEGORY_COLORS[c]), borderColor:'#0f2340', borderWidth:3, hoverOffset:8 }]
+    };
+}
+
+function buildCritData(d) {
+    const crits = ['critical','high','medium','low'].filter(cr=>d.crits.includes(cr));
+    return {
+        labels:   crits.map(c=>c.charAt(0).toUpperCase()+c.slice(1)),
+        datasets: [{ data: crits.map(c=>d.byCriticality[c]||0), backgroundColor: crits.map(c=>CRIT_COLORS[c]), borderRadius:6, barThickness:34 }]
+    };
+}
+
+function generateDayLabels() {
+    const days=[];
+    for(let i=6;i>=0;i--){
+        const d=new Date(); d.setDate(d.getDate()-i);
+        days.push(d.toLocaleDateString('en-IN',{weekday:'short'}));
+    }
+    return days;
+}
+
+/* ────────────────────────────────────────────────
+   RENDER DOM WIDGETS
+──────────────────────────────────────────────── */
+function renderKPIs(d) {
+    animCount('kpiTotal', d.total);
+    document.getElementById('kpiTotalSub').textContent = `${d.cats.length === 4 ? 'All categories' : d.cats.map(c=>CATEGORY_LABELS[c]).join(', ')}`;
+
+    document.getElementById('kpiClassified').textContent = d.classifiedPct + '%';
+    document.getElementById('kpiClassifiedSub').textContent = `${(d.total - Math.round(d.total*0.058)).toLocaleString()} of ${d.total.toLocaleString()} assets`;
+
+    document.getElementById('kpiBia').textContent = d.biaPct + '%';
+    document.getElementById('kpiBiaSub').textContent = `${(d.total - Math.round(d.total*0.215)).toLocaleString()} assets assessed`;
+
+    animCount('kpiOrphan', d.orphan);
+    document.getElementById('kpiOrphanSub').textContent = 'No owner in CMDB';
+}
+
+function renderDCDR(d) {
+    const showDC = activeSite !== 'dr';
+    const showDR = activeSite !== 'dc';
+    const total  = (showDC ? d.dcTotal : 0) + (showDR ? d.drTotal : 0);
+
+    document.getElementById('dcCount').textContent = showDC ? d.dcTotal.toLocaleString() : '—';
+    document.getElementById('drCount').textContent = showDR ? d.drTotal.toLocaleString() : '—';
+    document.getElementById('dcPct').textContent   = (showDC && total) ? `${((d.dcTotal/total)*100).toFixed(1)}% of total` : '—';
+    document.getElementById('drPct').textContent   = (showDR && total) ? `${((d.drTotal/total)*100).toFixed(1)}% of total` : '—';
+
+    const container = document.getElementById('dcdrCatRows');
+    container.innerHTML = '';
+    const cats = Object.keys(d.dcdrByCategory);
+    const maxVal = Math.max(...cats.map(c=>(d.dcdrByCategory[c].dc||0)+(d.dcdrByCategory[c].dr||0)));
+
+    cats.forEach(c => {
+        const {dc,dr} = d.dcdrByCategory[c];
+        const dcPct = maxVal ? (dc/maxVal*100).toFixed(0) : 0;
+        const drPct = maxVal ? (dr/maxVal*100).toFixed(0) : 0;
+        container.innerHTML += `
+            <div class="dcdr-cat-row">
+                <div class="dcdr-cat-name">${CATEGORY_LABELS[c]}</div>
+                <div class="dcdr-bar-wrap"><div class="dcdr-bar dc" style="width:${activeSite!=='dr'?dcPct:0}%"></div></div>
+                <div class="dcdr-num" style="color:var(--accent-teal)">${activeSite!=='dr'?dc.toLocaleString():'—'}</div>
+                <div class="dcdr-bar-wrap"><div class="dcdr-bar dr" style="width:${activeSite!=='dc'?drPct:0}%"></div></div>
+                <div class="dcdr-num" style="color:var(--accent-amber)">${activeSite!=='dc'?dr.toLocaleString():'—'}</div>
+            </div>`;
+    });
+
+    // Column headers
+    if(!document.querySelector('.dcdr-cat-header')){
+        const header = document.createElement('div');
+        header.className = 'dcdr-cat-row dcdr-cat-header';
+        header.style.marginBottom = '4px';
+        header.innerHTML = `<div></div><div style="font-size:10px;color:var(--text-muted);font-weight:600">DC</div><div></div><div style="font-size:10px;color:var(--text-muted);font-weight:600">DR</div><div></div>`;
+        container.prepend(header);
+    }
+}
+
+function renderHeatmap(d) {
+    const grid = document.getElementById('heatmapGrid');
+    grid.innerHTML = '';
+
+    const visibleCrits = ['critical','high','medium','low'].filter(cr=>d.crits.includes(cr));
+    const ages         = Object.keys(d.heatmap);
+
+    // Compute max per criticality column for intensity
+    const colMax = {};
+    visibleCrits.forEach(cr => {
+        colMax[cr] = Math.max(...ages.map(a=>d.heatmap[a][cr]||0));
+    });
+
+    // Headers
+    const colSpan = visibleCrits.length;
+    grid.style.gridTemplateColumns = `88px repeat(${colSpan},1fr)`;
+
+    grid.innerHTML += `<div class="hm-head"></div>`;
+    visibleCrits.forEach(cr => {
+        grid.innerHTML += `<div class="hm-head" style="color:${CRIT_COLORS[cr]}">${cr.charAt(0).toUpperCase()+cr.slice(1)}</div>`;
+    });
+
+    ages.forEach(age => {
+        grid.innerHTML += `<div class="hm-row-label">${age}</div>`;
+        visibleCrits.forEach(cr => {
+            const val   = d.heatmap[age][cr] || 0;
+            const ratio = colMax[cr] ? val / colMax[cr] : 0;
+            const level = ratio > 0.75 ? 4 : ratio > 0.5 ? 3 : ratio > 0.25 ? 2 : 1;
+            grid.innerHTML += `<div class="hm-cell" data-crit="${cr}" data-level="${level}" title="${age} · ${cr}: ${val} assets">${val}<span class="hm-sub">${cr[0].toUpperCase()+cr.slice(1,4)}</span></div>`;
+        });
+    });
+}
+
+function renderNewAssets(d) {
+    const sparkKey = activeCategory !== 'all' ? activeCategory
+                   : activeSite !== 'all'     ? activeSite
+                   : 'all';
+    const sData    = SPARKLINE_DATA[sparkKey] || SPARKLINE_DATA.all;
+    const weekTotal = sData.reduce((a,b)=>a+b,0);
+
+    document.getElementById('newAssetsCount').textContent = weekTotal;
+
+    // Update sparkline chart
+    if (sparklineChart) {
+        sparklineChart.data.datasets[0].data   = sData;
+        sparklineChart.data.labels             = generateDayLabels();
+        sparklineChart.update('active');
+    }
+
+    // Day labels
+    const daysEl = document.getElementById('sparklineDays');
+    daysEl.innerHTML = generateDayLabels().map(l=>`<span>${l}</span>`).join('');
+
+    // Category breakdown
+    const cats = document.getElementById('newAssetsCats');
+    const breakdown = activeCategory === 'all'
+        ? NEW_ASSETS_CATS_ALL
+        : { [activeCategory]: Math.round(weekTotal * 0.9) };
+    cats.innerHTML = Object.entries(breakdown).map(([c,v]) =>
+        `<div class="na-cat" style="border-top:2px solid ${CATEGORY_COLORS[c]}">
+            <div class="na-cat-label">${CATEGORY_LABELS[c]||c}</div>
+            <div class="na-cat-val">${v}</div>
+        </div>`
+    ).join('');
+}
+
+function renderDeps() {
+    const visible = activeCriticality === 'all' ? DEPS : DEPS.filter(d=>d.criticality===activeCriticality);
+    const filtered = activeCategory === 'applications' || activeCategory === 'all' ? visible.slice(0,10) : visible.slice(0,5);
+
+    document.getElementById('depList').innerHTML = filtered.map((d,i) => `
+        <div class="dep-item">
+            <div class="dep-rank">#${i+1}</div>
+            <div class="dep-crit ${d.criticality}"></div>
+            <div class="dep-app">${d.app}</div>
+            <div class="dep-arrow">→</div>
+            <div class="dep-tags">${d.infra.map(t=>`<span class="dep-tag">${t}</span>`).join('')}</div>
+            <div class="dep-count">${d.count} links</div>
+        </div>`
+    ).join('') || `<div style="color:var(--text-muted);font-size:13px;padding:12px">No dependency data for current filter selection.</div>`;
+}
+
+/* ────────────────────────────────────────────────
+   ANIMATED COUNTER
+──────────────────────────────────────────────── */
+function animCount(id, target) {
+    const el = document.getElementById(id);
+    const start = parseInt(el.textContent.replace(/,/g,'')) || 0;
+    const diff  = target - start;
+    const dur   = 500;
+    const step  = 16;
+    let elapsed = 0;
+    const t = setInterval(() => {
+        elapsed += step;
+        const prog = Math.min(elapsed/dur, 1);
+        const ease = 1-Math.pow(1-prog,3);
+        el.textContent = Math.round(start + diff*ease).toLocaleString();
+        if(prog===1) clearInterval(t);
+    }, step);
+}
+
+/* ────────────────────────────────────────────────
+   FULL RENDER CYCLE
+──────────────────────────────────────────────── */
+function render() {
+    const d = computeData();
+
+    renderKPIs(d);
+
+    if(!donutChart) {
+        initCharts(d);
+    } else {
+        donutChart.data = buildDonutData(d);
+        donutChart.update('active');
+        critChart.data  = buildCritData(d);
+        critChart.update('active');
+    }
+
+    renderDCDR(d);
+    renderHeatmap(d);
+    renderNewAssets(d);
+    renderDeps();
+}
+
+/* ────────────────────────────────────────────────
+   FILTER EVENTS
+──────────────────────────────────────────────── */
+document.getElementById('siteFilter').addEventListener('change', e => {
+    activeSite = e.target.value; render();
+});
+document.getElementById('categoryFilter').addEventListener('change', e => {
+    activeCategory = e.target.value; render();
+});
+document.getElementById('criticalityFilter').addEventListener('change', e => {
+    activeCriticality = e.target.value; render();
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+    activeSite = activeCategory = activeCriticality = 'all';
+    document.getElementById('siteFilter').value        = 'all';
+    document.getElementById('categoryFilter').value    = 'all';
+    document.getElementById('criticalityFilter').value = 'all';
+    render();
+});
+
+/* ────────────────────────────────────────────────
+   TIMESTAMP
+──────────────────────────────────────────────── */
+function updateTimestamp() {
+    const now = new Date();
+    const fmt  = now.toLocaleString('en-IN',{ day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Kolkata' });
+    document.getElementById('lastUpdated').textContent = `Last synced: ${fmt} IST`;
+}
+updateTimestamp();
+
+/* ────────────────────────────────────────────────
+   BOOT
+──────────────────────────────────────────────── */
+render();
+</script>
+</body>
+</html>

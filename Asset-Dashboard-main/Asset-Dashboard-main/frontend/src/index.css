@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a1628;
+  --bg-secondary: #0f2137;
+  --bg-card: #132d4a;
+  --bg-card-hover: #1a3a5c;
+  --accent-teal: #00d4aa;
+  --accent-amber: #f59e0b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: #1e3a5f;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ── Light theme overrides ─────────────────────────────────────────────────── */
+html.light {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #e2e8f0;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #cbd5e1;
+}
+
+/* navy-* background classes */
+html.light .bg-navy-900  { background-color: #f1f5f9 !important; }
+html.light .bg-navy-800  { background-color: #ffffff !important; }
+html.light .bg-navy-800\/60 { background-color: rgba(255,255,255,0.8) !important; }
+html.light .bg-navy-700  { background-color: #f8fafc !important; }
+html.light .bg-navy-600  { background-color: #e2e8f0 !important; }
+
+/* navy-* border classes */
+html.light .border-navy-600 { border-color: #cbd5e1 !important; }
+html.light .border-navy-500 { border-color: #94a3b8 !important; }
+
+/* navy-* hover backgrounds */
+html.light .hover\:bg-navy-700:hover { background-color: #f1f5f9 !important; }
+html.light .hover\:bg-navy-600:hover { background-color: #e2e8f0 !important; }
+html.light .hover\:bg-navy-600\/30:hover { background-color: rgba(226,232,240,0.5) !important; }
+html.light .hover\:border-navy-500:hover { border-color: #94a3b8 !important; }
+
+/* Hover rows in tables */
+html.light .hover\:bg-navy-600\/30:hover { background-color: rgba(226,232,240,0.5) !important; }
+
+/* Text colors */
+html.light .text-white  { color: #0f172a !important; }
+html.light .text-gray-300 { color: #334155 !important; }
+html.light .text-gray-400 { color: #475569 !important; }
+html.light .text-gray-500 { color: #64748b !important; }
+html.light .text-gray-600 { color: #94a3b8 !important; }
+
+/* Sidebar active nav link */
+html.light .bg-teal-400\/10 { background-color: rgba(0,212,170,0.12) !important; }
+
+/* Dividers */
+html.light .divide-navy-600\/40 > * + * { border-color: rgba(203,213,225,0.6) !important; }
+
+/* Inputs & selects */
+html.light input, html.light select, html.light textarea {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html.light input::placeholder { color: #94a3b8 !important; }
+
+/* Modal overlays – keep dark */
+html.light .bg-black\/60 { background-color: rgba(0,0,0,0.5) !important; }
+
+/* Scrollbar */
+html.light ::-webkit-scrollbar-track { background: #e2e8f0; }
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+/* ── Custom scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-teal); }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+
+/* ── Card hover ────────────────────────────────────────────────────────────── */
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-teal);
+  box-shadow: 0 4px 20px rgba(0, 212, 170, 0.1);
+}

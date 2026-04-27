@@ -1,0 +1,140 @@
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: apepdcl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: apepdcl
+      POSTGRES_PASSWORD: apepdcl123
+      POSTGRES_DB: apepdcl_inventory
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - apepdcl-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apepdcl"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: apepdcl-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - apepdcl-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apepdcl-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=apepdcl_inventory
+      - DB_USER=apepdcl
+      - DB_PASSWORD=apepdcl123
+      - JWT_SECRET=${JWT_SECRET:-apepdcl-soc-secret-key-production-2024}
+      - FRONTEND_URL=http://localhost:3000
+      - REDIS_URL=redis://redis:6379
+      - NESSUS_BASE_URL=${NESSUS_BASE_URL:-}
+      - NESSUS_ACCESS_KEY=${NESSUS_ACCESS_KEY:-}
+      - NESSUS_SECRET_KEY=${NESSUS_SECRET_KEY:-}
+      - NESSUS_ALLOW_SELF_SIGNED=true
+      - NESSUS_TIMEOUT_MS=30000
+      - NESSUS_AUTO_FETCH_ENABLED=true
+      - NESSUS_AUTO_FETCH_CRON=*/5 * * * *
+      - THREAT_INTEL_REFRESH_CRON=*/45 * * * *
+      - THREAT_TTL_CRON=0 */2 * * *
+      - EPSS_BATCH_SIZE=100
+      - URLHAUS_CSV_URL=https://urlhaus.abuse.ch/downloads/csv_online/
+      - FEODO_CSV_URL=https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.csv
+      - THREATFOX_API_URL=https://threatfox-api.abuse.ch/api/v1/
+      - OTX_API_KEY=${OTX_API_KEY:-}
+      - OPENPHISH_FEED_URL=https://openphish.com/feed.txt
+      - PHISHTANK_FEED_URL=http://data.phishtank.com/data/online-valid.json
+      - SPAMHAUS_DROP_URL=https://www.spamhaus.org/drop/drop.txt
+      - CINS_ARMY_URL=https://cinsscore.com/list/ci-badguys.txt
+      - BLOCKLIST_DE_URL=https://lists.blocklist.de/lists/all.txt
+      - MITRE_ENTERPRISE_STIX_URL=https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json
+      - MALPEDIA_ACTORS_URL=https://malpedia.caad.fkie.fraunhofer.de/api/list/actor
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - apepdcl-network
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
+
+  backend-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apepdcl-backend-worker
+    restart: unless-stopped
+    command: npm run worker:scan
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=apepdcl_inventory
+      - DB_USER=apepdcl
+      - DB_PASSWORD=apepdcl123
+      - REDIS_URL=redis://redis:6379
+      - NESSUS_BASE_URL=${NESSUS_BASE_URL:-}
+      - NESSUS_ACCESS_KEY=${NESSUS_ACCESS_KEY:-}
+      - NESSUS_SECRET_KEY=${NESSUS_SECRET_KEY:-}
+      - NESSUS_ALLOW_SELF_SIGNED=true
+      - NESSUS_TIMEOUT_MS=30000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - apepdcl-network
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: apepdcl-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    depends_on:
+      - backend
+    networks:
+      - apepdcl-network
+
+networks:
+  apepdcl-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
