@@ -1,0 +1,16 @@
+connector:
+  name: MITRE ATT&CK Enterprise and ICS
+  type: external-import
+  scope: attack-pattern
+  interval_seconds: 86400
+
+mitre:
+  enterprise_matrix_url: https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json
+  ics_matrix_url: https://raw.githubusercontent.com/mitre/cti/master/ics-attack/ics-attack.json
+  mobile_matrix_url: https://raw.githubusercontent.com/mitre/cti/master/mobile-attack/mobile-attack.json
+  import_ics: true
+  import_enterprise: true
+  import_mobile: false
+  labels:
+    - framework:mitre-attack
+    - framework:mitre-attack-ics

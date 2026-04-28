@@ -124,39 +124,44 @@ scanQueue.process(async (job) => {
         newValues: summary,
       });
 
-      // Fire scan completion email
-      const assetIds = Array.isArray(scanJobData.asset_ids) ? scanJobData.asset_ids : [];
-      const ownerEmails = await getOwnerEmails(assetIds);
-      const uniqueOwners = [...new Set([...ownerEmails].filter(Boolean))];
+      // Notifications must not fail the job (status is already "completed" above).
+      // Compare timestamps in SQL as timestamptz-to-timestamptz only (avoids PG inferring $N as interval).
+      try {
+        const assetIds = Array.isArray(scanJobData.asset_ids) ? scanJobData.asset_ids : [];
+        const ownerEmails = await getOwnerEmails(assetIds);
+        const uniqueOwners = [...new Set([...ownerEmails].filter(Boolean))];
 
-      for (const email of uniqueOwners) {
-        sendScanCompletionSummary(email, {
-          scanName: scanJobData.scan_name,
-          jobId,
-          totalFindings: summary.totalFindings,
-          criticalFindings: summary.criticalFindings,
-          highFindings: summary.highFindings,
-          kevCount: 0,
-          scanType: scanJobData.scan_type,
-        }).catch((e) => console.error('[ScanWorker] Email error:', e.message));
-      }
+        for (const email of uniqueOwners) {
+          sendScanCompletionSummary(email, {
+            scanName: scanJobData.scan_name,
+            jobId,
+            totalFindings: summary.totalFindings,
+            criticalFindings: summary.criticalFindings,
+            highFindings: summary.highFindings,
+            kevCount: 0,
+            scanType: scanJobData.scan_type,
+          }).catch((e) => console.error('[ScanWorker] Email error:', e.message));
+        }
 
-      // Fire alerts for new critical/high findings
-      if (summary.criticalFindings > 0 || summary.highFindings > 0) {
-        const newFindings = await pool.query(
-          `SELECT v.*, a.owner_email, a.owner_manager_email
-           FROM vulnerabilities v
-           LEFT JOIN assets a ON a.id = v.asset_id
-           WHERE v.scan_job_id = $1
-             AND v.severity IN ('Critical','High')
-             AND v.first_seen >= $2 - INTERVAL '5 minutes'`,
-          [jobId, completedAt]
-        );
-        for (const f of newFindings.rows) {
-          if (f.owner_email) {
-            sendNewCriticalAlert(f.owner_email, f).catch(() => {});
+        if (summary.criticalFindings > 0 || summary.highFindings > 0) {
+          const since = new Date(completedAt.getTime() - 5 * 60 * 1000);
+          const newFindings = await pool.query(
+            `SELECT v.*, a.owner_email, a.owner_manager_email
+             FROM vulnerabilities v
+             LEFT JOIN assets a ON a.id = v.asset_id
+             WHERE v.scan_job_id = $1
+               AND v.severity IN ('Critical','High')
+               AND v.first_seen >= $2::timestamptz`,
+            [jobId, since]
+          );
+          for (const f of newFindings.rows) {
+            if (f.owner_email) {
+              sendNewCriticalAlert(f.owner_email, f).catch(() => {});
+            }
           }
         }
+      } catch (e) {
+        console.error('[ScanWorker] Post-completion notifications skipped:', e.message);
       }
 
       return summary;

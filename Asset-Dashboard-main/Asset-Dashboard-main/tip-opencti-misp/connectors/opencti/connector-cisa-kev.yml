@@ -1,0 +1,13 @@
+connector:
+  name: CISA KEV
+  type: external-import
+  scope: vulnerability
+  interval_seconds: 86400
+
+feed:
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  cisa_vendor_as_organization: true
+  labels:
+    - source:cisa-kev
+    - exploited-in-the-wild
+    - sector:utilities

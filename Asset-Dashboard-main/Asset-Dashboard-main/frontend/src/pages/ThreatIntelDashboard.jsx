@@ -82,6 +82,29 @@ export default function ThreatIntelDashboard() {
         <GlobalThreatMap trending={trending} />
       </div>
 
+      <div className="bg-navy-700 border border-navy-600 rounded-xl p-4">
+        <div className="text-sm font-semibold text-white mb-2">TIP Stack (OpenCTI + MISP)</div>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-2 text-xs">
+          {[
+            { label: 'OpenCTI', url: 'http://localhost:8080' },
+            { label: 'MISP', url: 'https://localhost:8443' },
+            { label: 'RabbitMQ UI', url: 'http://localhost:15672' },
+            { label: 'MinIO Console', url: 'http://localhost:9001' },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-navy-800 border border-navy-600 rounded-lg px-3 py-2 text-gray-300 hover:text-teal-400 hover:border-teal-400/40 transition-colors"
+            >
+              <div className="font-semibold">{item.label}</div>
+              <div className="text-gray-500 mt-0.5">{item.url}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
       <FeedHealthPanel feedHealth={feedHealth} />
 
       <MitreHeatmap rows={heatmap} />

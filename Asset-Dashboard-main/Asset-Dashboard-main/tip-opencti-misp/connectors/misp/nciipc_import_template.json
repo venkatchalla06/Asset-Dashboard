@@ -1,0 +1,41 @@
+{
+  "Event": {
+    "info": "NCIIPC Advisory - <advisory title>",
+    "date": "2026-04-28",
+    "threat_level_id": "2",
+    "analysis": "2",
+    "distribution": "1",
+    "Attribute": [
+      {
+        "type": "text",
+        "category": "External analysis",
+        "to_ids": false,
+        "value": "Advisory ID: <NCIIPC-ID>"
+      },
+      {
+        "type": "vulnerability",
+        "category": "External analysis",
+        "to_ids": false,
+        "value": "CVE-YYYY-NNNN"
+      },
+      {
+        "type": "ip-dst",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "x.x.x.x"
+      },
+      {
+        "type": "domain",
+        "category": "Network activity",
+        "to_ids": true,
+        "value": "malicious.example"
+      }
+    ],
+    "Tag": [
+      { "name": "source:nciipc" },
+      { "name": "sector:power" },
+      { "name": "tlp:amber" },
+      { "name": "region:india" }
+    ]
+  }
+}

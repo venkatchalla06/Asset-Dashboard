@@ -334,6 +334,71 @@ const getScanDelta = async (req, res) => {
   }
 };
 
+// ─── GET /api/scans/:jobId/findings ──────────────────────────────────────────
+const getScanFindings = async (req, res) => {
+  try {
+    const { jobId } = req.params;
+    const { page = 1, limit = 100, boundary = 'all', severity } = req.query;
+    const lim = Math.min(1000, Math.max(1, Number(limit) || 100));
+    const off = (Math.max(1, Number(page) || 1) - 1) * lim;
+
+    const clauses = ['v.scan_job_id = $1'];
+    const params = [jobId];
+
+    if (boundary === 'internal') {
+      clauses.push('COALESCE(v.is_public_facing, FALSE) = FALSE');
+    } else if (boundary === 'external') {
+      clauses.push('COALESCE(v.is_public_facing, FALSE) = TRUE');
+    }
+
+    if (severity) {
+      params.push(String(severity));
+      clauses.push(`v.severity = $${params.length}`);
+    }
+
+    const where = `WHERE ${clauses.join(' AND ')}`;
+    const order = `
+      ORDER BY
+        CASE v.severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 WHEN 'Medium' THEN 3 WHEN 'Low' THEN 4 ELSE 5 END,
+        v.epss_score DESC NULLS LAST,
+        v.last_seen DESC NULLS LAST
+    `;
+
+    const [count, rows] = await Promise.all([
+      pool.query(`SELECT COUNT(*)::int AS total FROM vulnerabilities v ${where}`, params),
+      pool.query(
+        `
+        SELECT
+          v.id, v.plugin_id, v.plugin_name, v.severity, v.cve, v.title,
+          v.host_ip, v.host_fqdn, v.port, v.protocol, v.status,
+          v.epss_score, v.in_cisa_kev, v.is_public_facing, v.first_seen, v.last_seen,
+          v.description, v.solution, v.see_also, v.plugin_output, v.risk_factor,
+          v.cvss_v2_base_score, v.cvss_v3_base_score, v.cvss_v3_vector, v.exploit_available,
+          a.asset_id AS asset_ref, a.hostname AS asset_hostname
+        FROM vulnerabilities v
+        LEFT JOIN assets a ON a.id = v.asset_id
+        ${where}
+        ${order}
+        LIMIT $${params.length + 1} OFFSET $${params.length + 2}
+        `,
+        [...params, lim, off]
+      ),
+    ]);
+
+    return res.json({
+      success: true,
+      data: rows.rows,
+      pagination: {
+        page: Math.max(1, Number(page) || 1),
+        limit: lim,
+        total: count.rows[0]?.total || 0,
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // ─── GET /api/scans/nessus-list ───────────────────────────────────────────────
 const listNessusScans = async (req, res) => {
   try {
@@ -467,5 +532,5 @@ const linkExistingScan = async (req, res) => {
 module.exports = {
   initiateScan, getScanStatus, listPolicies, listScanners,
   listScanJobs, getNessusHealth, getScanDelta,
-  listNessusScans, linkExistingScan,
+  listNessusScans, linkExistingScan, getScanFindings,
 };

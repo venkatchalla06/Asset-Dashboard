@@ -1,0 +1,254 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: tip-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks: [tip-net]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: tip-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+    ports:
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks: [tip-net]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: tip-elasticsearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks: [tip-net]
+
+  minio:
+    image: minio/minio:RELEASE.2024-03-07T00-43-48Z
+    container_name: tip-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    networks: [tip-net]
+
+  opencti:
+    image: opencti/platform:6.2.13
+    container_name: tip-opencti
+    restart: unless-stopped
+    depends_on:
+      - redis
+      - rabbitmq
+      - elasticsearch
+      - minio
+    environment:
+      NODE_OPTIONS: --max-old-space-size=4096
+      APP__PORT: 8080
+      APP__BASE_URL: ${OPENCTI_BASE_URL}
+      APP__ADMIN__EMAIL: ${OPENCTI_ADMIN_EMAIL}
+      APP__ADMIN__PASSWORD: ${OPENCTI_ADMIN_PASSWORD}
+      APP__ADMIN__TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      REDIS__HOSTNAME: redis
+      REDIS__PORT: 6379
+      RABBITMQ__HOSTNAME: rabbitmq
+      RABBITMQ__PORT: 5672
+      RABBITMQ__VHOST: ${RABBITMQ_DEFAULT_VHOST}
+      RABBITMQ__USERNAME: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ__PASSWORD: ${RABBITMQ_DEFAULT_PASS}
+      ELASTICSEARCH__URL: http://elasticsearch:9200
+      MINIO__ENDPOINT: minio
+      MINIO__PORT: 9000
+      MINIO__USE_SSL: "false"
+      MINIO__ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO__SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      SMTP__HOSTNAME: ${SMTP_HOST}
+      SMTP__PORT: ${SMTP_PORT}
+      SMTP__USERNAME: ${SMTP_USER}
+      SMTP__PASSWORD: ${SMTP_PASS}
+      SMTP__FROM: ${SMTP_FROM}
+      PROVIDERS__LOCAL__STRATEGY: LocalStrategy
+      LOGS__LEVEL: info
+    ports:
+      - "8080:8080"
+    volumes:
+      - opencti_data:/opt/opencti/data
+    networks: [tip-net]
+
+  opencti-worker:
+    image: opencti/worker:6.2.13
+    container_name: tip-opencti-worker
+    restart: unless-stopped
+    depends_on:
+      - opencti
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_ADMIN_TOKEN}
+      WORKER_LOG_LEVEL: info
+    networks: [tip-net]
+
+  connector-misp:
+    image: opencti/connector-misp:6.2.13
+    container_name: tip-connector-misp
+    restart: unless-stopped
+    depends_on:
+      - opencti
+      - misp
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_CONNECTOR_TOKEN_MISP}
+      CONNECTOR_ID: ${CONNECTOR_ID_MISP}
+      CONNECTOR_TYPE: EXTERNAL_IMPORT
+      CONNECTOR_NAME: MISP
+      CONNECTOR_SCOPE: misp
+      CONNECTOR_LOG_LEVEL: info
+      CONNECTOR_DURATION_PERIOD: PT15M
+      MISP_URL: ${MISP_BASE_URL}
+      MISP_KEY: ${MISP_API_KEY}
+      MISP_SSL_VERIFY: "false"
+      MISP_IMPORT_FROM_DATE: ${MISP_IMPORT_FROM_DATE}
+      MISP_IMPORT_TAGS: "tlp:white,tlp:green"
+      MISP_CREATE_OBSERVABLES: "true"
+      MISP_CREATE_INDICATORS: "true"
+      MISP_GUESS_THREATS_FROM_TAGS: "true"
+      MISP_INTERVAL: 15
+    networks: [tip-net]
+
+  connector-cisa-kev:
+    image: opencti/connector-cisa-known-exploited-vulnerabilities:6.2.13
+    container_name: tip-connector-cisa-kev
+    restart: unless-stopped
+    depends_on:
+      - opencti
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_CONNECTOR_TOKEN_CISA_KEV}
+      CONNECTOR_ID: ${CONNECTOR_ID_CISA_KEV}
+      CONNECTOR_TYPE: EXTERNAL_IMPORT
+      CONNECTOR_NAME: CISA KEV
+      CONNECTOR_SCOPE: identity,software,vulnerability,attack-pattern,course-of-action
+      CONNECTOR_LOG_LEVEL: info
+      CISA_KEV_FEED_URL: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+      CISA_KEV_INTERVAL: 86400
+    networks: [tip-net]
+
+  connector-mitre:
+    image: opencti/connector-mitre:6.2.13
+    container_name: tip-connector-mitre
+    restart: unless-stopped
+    depends_on:
+      - opencti
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_CONNECTOR_TOKEN_MITRE}
+      CONNECTOR_ID: ${CONNECTOR_ID_MITRE}
+      CONNECTOR_TYPE: EXTERNAL_IMPORT
+      CONNECTOR_NAME: MITRE ATT&CK (Enterprise+ICS)
+      CONNECTOR_SCOPE: attack-pattern,identity,relationship,x-mitre-matrix,x-mitre-tactic,tool,malware,intrusion-set,course-of-action
+      CONNECTOR_LOG_LEVEL: info
+      MITRE_ENTERPRISE_FILE_URL: https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json
+      MITRE_ICS_FILE_URL: https://raw.githubusercontent.com/mitre/cti/master/ics-attack/ics-attack.json
+      MITRE_INTERVAL: 86400
+    networks: [tip-net]
+
+  connector-cve:
+    image: opencti/connector-cve:6.2.13
+    container_name: tip-connector-cve
+    restart: unless-stopped
+    depends_on:
+      - opencti
+    environment:
+      OPENCTI_URL: http://opencti:8080
+      OPENCTI_TOKEN: ${OPENCTI_CONNECTOR_TOKEN_CVE}
+      CONNECTOR_ID: ${CONNECTOR_ID_CVE}
+      CONNECTOR_TYPE: EXTERNAL_IMPORT
+      CONNECTOR_NAME: CVE / NVD
+      CONNECTOR_SCOPE: cve,vulnerability
+      CONNECTOR_LOG_LEVEL: info
+      CVE_BASE_URL: https://services.nvd.nist.gov/rest/json/cves/2.0
+      CVE_API_KEY: ${NVD_API_KEY}
+      CVE_INTERVAL: 86400
+    networks: [tip-net]
+
+  misp-db:
+    image: mariadb:10.11
+    container_name: tip-misp-db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --max-allowed-packet=512M
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MISP_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MISP_DB_NAME}
+      MYSQL_USER: ${MISP_DB_USER}
+      MYSQL_PASSWORD: ${MISP_DB_PASSWORD}
+    volumes:
+      - misp_db_data:/var/lib/mysql
+    networks: [tip-net]
+
+  misp-redis:
+    image: redis:7-alpine
+    container_name: tip-misp-redis
+    restart: unless-stopped
+    networks: [tip-net]
+
+  misp:
+    image: coolacid/misp-docker:core-latest
+    container_name: tip-misp
+    restart: unless-stopped
+    depends_on:
+      - misp-db
+      - misp-redis
+    environment:
+      MYSQL_HOST: misp-db
+      MYSQL_DATABASE: ${MISP_DB_NAME}
+      MYSQL_USER: ${MISP_DB_USER}
+      MYSQL_PASSWORD: ${MISP_DB_PASSWORD}
+      REDIS_FQDN: misp-redis
+      MISP_BASEURL: ${MISP_BASE_URL}
+      MISP_ADMIN_EMAIL: ${MISP_ADMIN_EMAIL}
+      MISP_ADMIN_PASSPHRASE: ${MISP_ADMIN_PASSWORD}
+      MISP_UUID: ${MISP_UUID}
+      CRON_USER_ID: ${MISP_CRON_USER_ID}
+      TIMEZONE: Asia/Kolkata
+    ports:
+      - "8443:443"
+      - "8081:80"
+    volumes:
+      - misp_app_data:/var/www/MISP
+    networks: [tip-net]
+
+volumes:
+  redis_data:
+  rabbitmq_data:
+  es_data:
+  minio_data:
+  opencti_data:
+  misp_db_data:
+  misp_app_data:
+
+networks:
+  tip-net:
+    driver: bridge

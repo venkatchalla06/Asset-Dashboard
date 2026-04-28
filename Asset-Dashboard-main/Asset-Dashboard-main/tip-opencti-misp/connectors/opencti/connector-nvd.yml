@@ -1,0 +1,15 @@
+connector:
+  name: CVE NVD Enrichment
+  type: external-import
+  scope: vulnerability,cve
+  interval_seconds: 86400
+
+nvd:
+  api_base_url: https://services.nvd.nist.gov/rest/json/cves/2.0
+  api_key_env: NVD_API_KEY
+  enrich_existing_iocs: true
+  include_cvss_v3: true
+  include_cwe: true
+  labels:
+    - source:nvd
+    - enrichment:cve-context

@@ -351,6 +351,39 @@ function LinkForm({ nessusScans, loadingNessus, onRefreshNessus, onSuccess }) {
 function ScanHistoryTable({ jobs, loading, onRefresh, refreshing }) {
   const [search, setSearch] = useState('')
   const [expanded, setExpanded] = useState(null)
+  const [boundary, setBoundary] = useState('all')
+  const [findingsByJob, setFindingsByJob] = useState({})
+  const [findingsLoading, setFindingsLoading] = useState(false)
+  const [selectedFinding, setSelectedFinding] = useState(null)
+
+  const fetchFindings = useCallback(async (jobId, b = 'all') => {
+    if (!jobId) return
+    setFindingsLoading(true)
+    try {
+      const res = await axios.get(`/scans/${jobId}/findings`, { params: { limit: 1000, boundary: b } })
+      setFindingsByJob((prev) => ({
+        ...prev,
+        [`${jobId}:${b}`]: { data: res.data?.data || [], total: res.data?.pagination?.total || 0 },
+      }))
+    } catch {
+      setFindingsByJob((prev) => ({ ...prev, [`${jobId}:${b}`]: { data: [], total: 0 } }))
+    } finally {
+      setFindingsLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (expanded) fetchFindings(expanded, boundary)
+  }, [expanded, boundary, fetchFindings])
+
+  // Keep findings panel fresh without manual refresh
+  useEffect(() => {
+    if (!expanded) return undefined
+    const id = setInterval(() => {
+      fetchFindings(expanded, boundary)
+    }, 20000)
+    return () => clearInterval(id)
+  }, [expanded, boundary, fetchFindings])
 
   const filtered = jobs.filter(j =>
     !search ||
@@ -504,17 +537,75 @@ function ScanHistoryTable({ jobs, loading, onRefresh, refreshing }) {
                           </div>
                         )}
                         {job.status === 'completed' && (
-                          <div className="col-span-4 mt-1 grid grid-cols-4 gap-3">
-                            {['critical_count', 'high_count', 'medium_count', 'low_count'].map((k, i) => {
-                              const labels = ['Critical', 'High', 'Medium', 'Low']
-                              const colors = ['text-red-400', 'text-orange-400', 'text-amber-400', 'text-blue-400']
-                              return (
-                                <div key={k} className="bg-navy-700 rounded-lg p-3 text-center">
-                                  <div className={`text-2xl font-bold ${colors[i]}`}>{job[k] || 0}</div>
-                                  <div className="text-gray-500 text-xs mt-0.5">{labels[i]}</div>
+                          <div className="col-span-4 mt-1">
+                            <div className="grid grid-cols-4 gap-3 mb-3">
+                              {['critical_count', 'high_count', 'medium_count', 'low_count'].map((k, i) => {
+                                const labels = ['Critical', 'High', 'Medium', 'Low']
+                                const colors = ['text-red-400', 'text-orange-400', 'text-amber-400', 'text-blue-400']
+                                return (
+                                  <div key={k} className="bg-navy-700 rounded-lg p-3 text-center">
+                                    <div className={`text-2xl font-bold ${colors[i]}`}>{job[k] || 0}</div>
+                                    <div className="text-gray-500 text-xs mt-0.5">{labels[i]}</div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+
+                            <div className="bg-navy-700 border border-navy-600 rounded-lg overflow-hidden">
+                              <div className="flex items-center justify-between px-3 py-2 border-b border-navy-600">
+                                <div className="text-xs text-gray-300">
+                                  Full scan findings ({findingsByJob[`${job.id}:${boundary}`]?.total ?? 0})
                                 </div>
-                              )
-                            })}
+                                <div className="flex items-center gap-1">
+                                  {['all', 'internal', 'external'].map((b) => (
+                                    <button
+                                      key={b}
+                                      type="button"
+                                      onClick={() => setBoundary(b)}
+                                      className={`px-2 py-1 text-[11px] rounded capitalize ${
+                                        boundary === b ? 'bg-teal-400 text-navy-900 font-semibold' : 'text-gray-400 hover:text-white'
+                                      }`}
+                                    >
+                                      {b}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="max-h-56 overflow-y-auto">
+                                {findingsLoading ? (
+                                  <div className="px-3 py-4 text-gray-500 text-xs">Loading full findings…</div>
+                                ) : !(findingsByJob[`${job.id}:${boundary}`]?.data || []).length ? (
+                                  <div className="px-3 py-4 text-gray-500 text-xs">No findings for this view.</div>
+                                ) : (
+                                  <table className="w-full text-xs">
+                                    <thead className="bg-navy-800/60">
+                                      <tr className="text-gray-500">
+                                        <th className="text-left px-3 py-2">Severity</th>
+                                        <th className="text-left px-3 py-2">Plugin</th>
+                                        <th className="text-left px-3 py-2">Host</th>
+                                        <th className="text-left px-3 py-2">CVE</th>
+                                        <th className="text-left px-3 py-2">In/Out</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-navy-600/40">
+                                      {(findingsByJob[`${job.id}:${boundary}`]?.data || []).slice(0, 200).map((f) => (
+                                        <tr
+                                          key={f.id}
+                                          onClick={() => setSelectedFinding(f)}
+                                          className="cursor-pointer hover:bg-navy-600/40 transition-colors"
+                                        >
+                                          <td className={`px-3 py-2 ${SEV_COLOR[f.severity] || 'text-gray-400'}`}>{f.severity}</td>
+                                          <td className="px-3 py-2 text-gray-300">{f.plugin_name || f.title || '—'}</td>
+                                          <td className="px-3 py-2 text-gray-400 font-mono">{f.host_ip || f.host_fqdn || '—'}</td>
+                                          <td className="px-3 py-2 text-gray-400">{f.cve || '—'}</td>
+                                          <td className="px-3 py-2 text-gray-400">{f.is_public_facing ? 'OUT' : 'IN'}</td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                )}
+                              </div>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -526,6 +617,89 @@ function ScanHistoryTable({ jobs, loading, onRefresh, refreshing }) {
           </tbody>
         </table>
       </div>
+
+      {selectedFinding && (
+        <div className="fixed inset-0 z-50 flex">
+          <div className="flex-1 bg-black/50" onClick={() => setSelectedFinding(null)} />
+          <div className="w-full max-w-2xl bg-navy-800 border-l border-navy-600 overflow-y-auto">
+            <div className="sticky top-0 bg-navy-800 border-b border-navy-600 px-5 py-4 flex items-center justify-between">
+              <div>
+                <div className={`text-sm font-semibold ${SEV_COLOR[selectedFinding.severity] || 'text-white'}`}>
+                  {selectedFinding.severity} {selectedFinding.plugin_name || selectedFinding.title || 'Vulnerability'}
+                </div>
+                <div className="text-xs text-gray-500 mt-1">
+                  {selectedFinding.asset_hostname || selectedFinding.host_fqdn || selectedFinding.host_ip || 'Unknown host'}
+                </div>
+              </div>
+              <button
+                onClick={() => setSelectedFinding(null)}
+                className="text-gray-500 hover:text-white text-sm px-2 py-1 rounded hover:bg-navy-700"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="p-5 space-y-5">
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">Plugin ID</div>
+                  <div className="text-gray-300 font-mono">{selectedFinding.plugin_id || '—'}</div>
+                </div>
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">CVE</div>
+                  <div className="text-gray-300">{selectedFinding.cve || '—'}</div>
+                </div>
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">Host</div>
+                  <div className="text-gray-300 font-mono">{selectedFinding.host_ip || selectedFinding.host_fqdn || '—'}</div>
+                </div>
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">Port / Protocol</div>
+                  <div className="text-gray-300">{selectedFinding.port || '—'} / {selectedFinding.protocol || '—'}</div>
+                </div>
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">Boundary</div>
+                  <div className="text-gray-300">{selectedFinding.is_public_facing ? 'External (OUT)' : 'Internal (IN)'}</div>
+                </div>
+                <div className="bg-navy-700 rounded-lg p-3">
+                  <div className="text-gray-500 mb-1">Risk / EPSS / KEV</div>
+                  <div className="text-gray-300">
+                    {selectedFinding.risk_factor || '—'} | EPSS: {selectedFinding.epss_score ?? '—'} | KEV: {selectedFinding.in_cisa_kev ? 'Yes' : 'No'}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mb-2">Description</div>
+                <div className="bg-navy-700 rounded-lg p-3 text-sm text-gray-300 whitespace-pre-wrap">
+                  {selectedFinding.description || 'No description available.'}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mb-2">Solution</div>
+                <div className="bg-navy-700 rounded-lg p-3 text-sm text-gray-300 whitespace-pre-wrap">
+                  {selectedFinding.solution || 'No solution provided.'}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mb-2">See Also</div>
+                <div className="bg-navy-700 rounded-lg p-3 text-sm text-teal-400 whitespace-pre-wrap break-all">
+                  {selectedFinding.see_also || '—'}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-xs text-gray-500 uppercase tracking-wider mb-2">Output</div>
+                <div className="bg-navy-900 border border-navy-600 rounded-lg p-3 text-xs text-gray-300 whitespace-pre-wrap font-mono">
+                  {selectedFinding.plugin_output || 'No plugin output.'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -544,6 +718,7 @@ export default function Scans({ user }) {
   const [historyRefreshing, setHistoryRefreshing] = useState(false)
   const [toast, setToast]         = useState(null)
   const autoRefTimer = useRef(null)
+  const periodicTimer = useRef(null)
 
   // ── data fetchers ────────────────────────────────────────────────────────────
   const fetchHealth = useCallback(async () => {
@@ -588,7 +763,10 @@ export default function Scans({ user }) {
     fetchPolicies()
     fetchNessusScans()
     fetchHistory()
-    return () => clearTimeout(autoRefTimer.current)
+    return () => {
+      clearTimeout(autoRefTimer.current)
+      clearInterval(periodicTimer.current)
+    }
   }, [])
 
   // ── auto-refresh while active scans exist ────────────────────────────────────
@@ -599,6 +777,17 @@ export default function Scans({ user }) {
       autoRefTimer.current = setTimeout(() => fetchHistory(true), 20000)
     }
   }, [jobs])
+
+  // Always auto-fetch latest jobs and Nessus list
+  useEffect(() => {
+    clearInterval(periodicTimer.current)
+    periodicTimer.current = setInterval(() => {
+      fetchHistory(true)
+      fetchNessusScans()
+      fetchHealth()
+    }, 30000)
+    return () => clearInterval(periodicTimer.current)
+  }, [fetchHistory, fetchNessusScans, fetchHealth])
 
   // ── toast helper ─────────────────────────────────────────────────────────────
   const showToast = (msg, type = 'success') => {

@@ -1,0 +1,28 @@
+opencti:
+  url: "http://localhost:8080"
+  token: "replace-with-opencti-token"
+
+wazuh:
+  api_url: "https://wazuh.local:55000"
+  username: "wazuh-api-user"
+  password: "replace-with-password"
+  verify_ssl: false
+  target_list_name: "opencti_block_iocs"
+
+pfsense:
+  alias_update_url: "https://pfsense.local/api/v1/firewall/alias/update"
+  api_key: "replace-with-pfsense-api-key"
+  alias_name: "OPENCTI_BLOCKLIST"
+  verify_ssl: false
+
+email:
+  smtp_host: "smtp.example.com"
+  smtp_port: 587
+  smtp_user: "threatbot@example.com"
+  smtp_password: "replace-with-smtp-password"
+  from_addr: "threatbot@example.com"
+  to_addrs:
+    - "csoc@discom.local"
+
+glpi:
+  inventory_csv: "./glpi_assets.csv"

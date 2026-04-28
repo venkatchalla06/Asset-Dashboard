@@ -1,0 +1,62 @@
+{
+  "dashboard_name": "Discom TIP Operations Dashboard",
+  "description": "Operational threat intelligence view for Indian power utility SOC/CSOC teams.",
+  "widgets": [
+    {
+      "id": "ioc-count-by-type",
+      "title": "Active IOC Count by Type",
+      "type": "number-breakdown",
+      "entity": "Indicator",
+      "filters": {
+        "x_opencti_score": { "$gte": 50 },
+        "revoked": false
+      },
+      "group_by": "pattern_type",
+      "target_types": ["ipv4-addr", "domain-name", "url", "file:hashes.'SHA-256'"]
+    },
+    {
+      "id": "ics-attack-heatmap",
+      "title": "ATT&CK ICS Heatmap (Recent Activity)",
+      "type": "heatmap",
+      "entity": "Attack-Pattern",
+      "filters": {
+        "x_mitre_domains": ["ics-attack"],
+        "created_at": { "$gte": "now-90d" }
+      },
+      "x_axis": "x_mitre_tactic_type",
+      "y_axis": "name",
+      "metric": "related_reports_count"
+    },
+    {
+      "id": "actor-activity-90d",
+      "title": "Threat Actor Activity Timeline (90 Days)",
+      "type": "timeline",
+      "entity": "Intrusion-Set",
+      "filters": {
+        "name": ["APT41 / Winnti", "Sandworm", "RedEcho", "Volt Typhoon", "Lazarus Group"],
+        "updated_at": { "$gte": "now-90d" }
+      }
+    },
+    {
+      "id": "kev-matching-assets",
+      "title": "CISA KEV CVEs Matching Discom Assets",
+      "type": "table",
+      "entity": "Vulnerability",
+      "filters": {
+        "labels": ["source:cisa-kev"],
+        "x_opencti_workflow_id": ["open", "in-progress"]
+      },
+      "columns": ["name", "description", "x_opencti_cvss_base_score", "x_opencti_epss_score", "x_opencti_kev"]
+    },
+    {
+      "id": "feed-health",
+      "title": "Feed Health Status",
+      "type": "status-list",
+      "entity": "Connector",
+      "filters": {
+        "name": ["MISP", "CISA KEV", "MITRE ATT&CK (Enterprise+ICS)", "CVE / NVD"]
+      },
+      "columns": ["name", "connector_state", "updated_at", "connector_last_run"]
+    }
+  ]
+}

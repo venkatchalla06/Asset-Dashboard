@@ -1,0 +1,24 @@
+connector:
+  name: MISP Bi-Directional
+  type: external-import
+  scope: misp
+  interval_minutes: 15
+
+opencti:
+  url: http://opencti:8080
+  token_env: OPENCTI_CONNECTOR_TOKEN_MISP
+
+misp:
+  url: ${MISP_BASE_URL}
+  api_key: ${MISP_API_KEY}
+  ssl_verify: false
+  import_from_date: ${MISP_IMPORT_FROM_DATE}
+  import_tags:
+    - tlp:white
+    - tlp:green
+    - source:urlhaus
+    - source:malwarebazaar
+  create_indicators: true
+  create_observables: true
+  guess_threats_from_tags: true
+  publish_within_opencti: true

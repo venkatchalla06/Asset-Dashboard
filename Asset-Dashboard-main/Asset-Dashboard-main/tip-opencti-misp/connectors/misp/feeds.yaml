@@ -1,0 +1,64 @@
+feeds:
+  - name: abusech-urlhaus
+    description: URLhaus malicious URLs
+    provider: abuse.ch
+    type: csv
+    url: https://urlhaus.abuse.ch/downloads/csv_online/
+    target_attribute: url
+    confidence: 70
+    tags: [source:urlhaus, tlp:white, sector:energy]
+
+  - name: abusech-malwarebazaar
+    description: MalwareBazaar recent malware hashes
+    provider: abuse.ch
+    type: csv
+    url: https://bazaar.abuse.ch/export/csv/recent/
+    target_attribute: sha256
+    confidence: 75
+    tags: [source:malwarebazaar, tlp:white, malware]
+
+  - name: cisa-kev
+    description: CISA Known Exploited Vulnerabilities
+    provider: CISA
+    type: json
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    target_attribute: vulnerability
+    confidence: 85
+    tags: [source:cisa-kev, tlp:white, exploited]
+
+  - name: alienvault-otx
+    description: OTX pulses and indicators
+    provider: AlienVault OTX
+    type: api
+    url: https://otx.alienvault.com/api/v1/
+    auth: api-key
+    target_attribute: mixed
+    confidence: 60
+    tags: [source:otx, tlp:white]
+
+  - name: feodo-tracker
+    description: Feodo botnet C2 IP list
+    provider: abuse.ch
+    type: csv
+    url: https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.csv
+    target_attribute: ip-dst
+    confidence: 80
+    tags: [source:feodo, c2, tlp:white]
+
+  - name: circl-misp-sharing
+    description: CIRCL MISP sharing community feed
+    provider: CIRCL
+    type: misp
+    url: https://www.circl.lu/doc/misp/
+    auth: registration-required
+    target_attribute: mixed
+    confidence: 70
+    tags: [source:circl, tlp:green, sharing:community]
+
+manual_imports:
+  - name: nciipc-advisories
+    format: misp-event-json
+    template_file: ./nciipc_import_template.json
+    notes: |
+      Download advisory from NCIIPC website, map IOC/CVE details into template,
+      then import via MISP UI: Event Actions -> Import from JSON.

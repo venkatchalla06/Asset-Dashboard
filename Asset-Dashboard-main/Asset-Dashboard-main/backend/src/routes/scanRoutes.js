@@ -5,7 +5,7 @@ const { scanInitiationRateLimit } = require('../middleware/rateLimit');
 const {
   initiateScan, getScanStatus, listPolicies, listScanners,
   listScanJobs, getNessusHealth, getScanDelta,
-  listNessusScans, linkExistingScan,
+  listNessusScans, linkExistingScan, getScanFindings,
 } = require('../controllers/scanController');
 
 router.use(verifyToken);
@@ -19,5 +19,6 @@ router.get('/delta', authorize('System Admin', 'DEE/IT', 'AEE/IT', 'Security Ana
 router.post('/initiate', authorize('System Admin', 'DEE/IT', 'AEE/IT', 'Security Analyst'), scanInitiationRateLimit, initiateScan);
 router.post('/link', authorize('System Admin', 'DEE/IT', 'AEE/IT', 'Security Analyst'), linkExistingScan);
 router.get('/status/:jobId', authorize('System Admin', 'DEE/IT', 'AEE/IT', 'Security Analyst'), getScanStatus);
+router.get('/:jobId/findings', authorize('System Admin', 'DEE/IT', 'AEE/IT', 'Security Analyst', 'Auditor'), getScanFindings);
 
 module.exports = router;
