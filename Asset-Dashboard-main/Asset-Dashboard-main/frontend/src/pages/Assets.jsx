@@ -241,8 +241,8 @@ function AssetDetailPanel({ asset, onClose, onEdit, user }) {
 const BLANK_ASSET = {
   hostname:'', ipAddress:'', macAddress:'', natIp:'', fqdn:'',
   vlan:'', dataCenter:'', site:'DC', deviceType:'Virtual Machine',
-  osType:'', osVersion:'', vmStatus:'N/A',
-  serverMake:'', serverModel:'', cpu:'', ram:'', storageCapacity:'', diskType:'',
+  osType:'', osVersion:'', vmStatus:'N/A', vmCreationDate:'',
+  serverMake:'', serverModel:'', cpu:'', ram:'', storageCapacity:'', diskType:'', hardwareEolDate:'',
   applicationName:'', applicationType:'N/A', applicationCategory:'N/A',
   applicationUrl:'', natApplicationUrl:'',
   ownerName:'', ownerDesignation:'', ownerEmail:'', ownerMobile:'', department:'',
@@ -250,12 +250,14 @@ const BLANK_ASSET = {
   criticality:'Medium', environment:'Production', status:'Running',
   classification:'Unclassified', biaMapped: false,
   devLanguage:'', comments:'', serialNumber:'', assetTag:'',
+  osEolDate:'', assetCommissionedDate:'', lastAuditDate:'',
 }
 
 function AssetModal({ editAsset, onClose, onSaved }) {
   const [form, setForm] = useState(editAsset || BLANK_ASSET)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [changeRequestId, setChangeRequestId] = useState(null)
 
   const set = (key, val) => setForm(p => ({ ...p, [key]: val }))
 
@@ -268,14 +270,13 @@ function AssetModal({ editAsset, onClose, onSaved }) {
   const submit = async (e) => {
     e.preventDefault(); setError(''); setSaving(true)
     try {
-      let saved
       if (editAsset?._id) {
-        const res = await axios.put(`/assets/${editAsset._id}`, form)
-        saved = res.data.data
+        const res = await axios.post(`/assets/${editAsset._id}/change-request`, form)
+        setChangeRequestId(res.data.data?.changeId || 'CR submitted')
       } else {
-        await axios.post('/assets', form)
+        const res = await axios.post('/assets', form)
+        onSaved(res.data.data)
       }
-      onSaved(saved)
     } catch (err) {
       setError(err.response?.data?.message || 'Error saving asset')
     } finally { setSaving(false) }
@@ -291,7 +292,20 @@ function AssetModal({ editAsset, onClose, onSaved }) {
 
         {error && <div className="mx-6 mt-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">{error}</div>}
 
-        <form onSubmit={submit} className="p-6 space-y-5">
+        {changeRequestId && (
+          <div className="mx-6 mt-4 p-4 bg-teal-500/10 border border-teal-500/30 rounded-lg">
+            <div className="text-teal-400 text-sm font-semibold mb-1">Change Request Submitted</div>
+            <div className="text-gray-300 text-sm">
+              <span className="font-mono text-teal-400">{changeRequestId}</span> has been raised and is pending approval.
+            </div>
+            <button onClick={() => { onSaved(null) }}
+              className="mt-3 px-4 py-1.5 bg-teal-400 text-navy-900 text-sm font-semibold rounded-lg hover:bg-teal-500 transition-colors">
+              Close
+            </button>
+          </div>
+        )}
+
+        <form onSubmit={submit} className="p-6 space-y-5" style={changeRequestId ? { display: 'none' } : {}}>
           {/* Identity */}
           <div>
             <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Identity & Network</div>
@@ -304,6 +318,7 @@ function AssetModal({ editAsset, onClose, onSaved }) {
               <Field label="VLAN" value={form.vlan} onChange={v => set('vlan', v)} required options={VLANS.map(v => `${v}`)} />
               <Field label="Data Centre" value={form.dataCenter} onChange={v => set('dataCenter', v)} required options={DATA_CENTRES} />
               <Field label="Serial Number" value={form.serialNumber} onChange={v => set('serialNumber', v)} />
+              <Field label="Asset Tag" value={form.assetTag} onChange={v => set('assetTag', v)} placeholder="TAG-001" />
             </div>
           </div>
 
@@ -318,6 +333,7 @@ function AssetModal({ editAsset, onClose, onSaved }) {
               <Field label="RAM (GB)" value={form.ram} onChange={v => set('ram', v)} type="number" placeholder="64" />
               <Field label="Storage (TB)" value={form.storageCapacity} onChange={v => set('storageCapacity', v)} type="number" placeholder="10" />
               <Field label="Disk Type" value={form.diskType} onChange={v => set('diskType', v)} options={['SAS','SSD','HDD','NVMe','N/A']} />
+              <Field label="Hardware EOL Date" value={form.hardwareEolDate} onChange={v => set('hardwareEolDate', v)} type="date" />
             </div>
           </div>
 
@@ -328,6 +344,8 @@ function AssetModal({ editAsset, onClose, onSaved }) {
               <Field label="OS Type" value={form.osType} onChange={v => set('osType', v)} options={OS_TYPES} />
               <Field label="OS Version" value={form.osVersion} onChange={v => set('osVersion', v)} placeholder="SP3 / 23H2 / 8.2" />
               <Field label="VM Status" value={form.vmStatus} onChange={v => set('vmStatus', v)} options={['Running','Stopped','Decommissioned','N/A']} />
+              <Field label="VM Creation Date" value={form.vmCreationDate} onChange={v => set('vmCreationDate', v)} type="date" />
+              <Field label="OS EOL Date" value={form.osEolDate} onChange={v => set('osEolDate', v)} type="date" />
               <Field label="Dev Language" value={form.devLanguage} onChange={v => set('devLanguage', v)} placeholder="Java / ABAP / .NET" />
             </div>
           </div>
@@ -368,6 +386,21 @@ function AssetModal({ editAsset, onClose, onSaved }) {
               <Field label="Criticality" value={form.criticality} onChange={v => set('criticality', v)} options={['Critical','High','Medium','Low']} />
               <Field label="Environment" value={form.environment} onChange={v => set('environment', v)} options={['Production','UAT','Dev','Staging','DR']} />
               <Field label="Status" value={form.status} onChange={v => set('status', v)} options={['Running','Stopped','Decommissioned','Maintenance']} />
+              <div className="col-span-2 flex items-center gap-3 pt-1">
+                <input type="checkbox" id="biaMapped" checked={!!form.biaMapped}
+                  onChange={e => set('biaMapped', e.target.checked)}
+                  className="w-4 h-4 accent-teal-400 cursor-pointer" />
+                <label htmlFor="biaMapped" className="text-sm text-gray-300 cursor-pointer select-none">BIA Mapped</label>
+              </div>
+            </div>
+          </div>
+
+          {/* Lifecycle */}
+          <div>
+            <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Lifecycle</div>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Commissioned Date" value={form.assetCommissionedDate} onChange={v => set('assetCommissionedDate', v)} type="date" />
+              <Field label="Last Audit Date" value={form.lastAuditDate} onChange={v => set('lastAuditDate', v)} type="date" />
             </div>
           </div>
 
@@ -403,6 +436,8 @@ export default function Assets({ user }) {
   const [selectedAsset, setSelectedAsset] = useState(null)
   const [showModal, setShowModal] = useState(false)
   const [editAsset, setEditAsset] = useState(null)
+  const [importing, setImporting] = useState(false)
+  const [importLogs, setImportLogs] = useState([])
 
   const canEdit = ['System Admin','AEE/IT','Team Lead'].includes(user?.role)
 
@@ -424,7 +459,33 @@ export default function Assets({ user }) {
     finally { setLoading(false) }
   }, [pagination.page, filters])
 
-  useEffect(() => { fetchAssets() }, [fetchAssets])
+  const fetchImportLogs = useCallback(async () => {
+    try {
+      const res = await axios.get('/assets/import-logs')
+      setImportLogs(res.data?.data || [])
+    } catch {
+      setImportLogs([])
+    }
+  }, [])
+
+  useEffect(() => { fetchAssets(); fetchImportLogs() }, [fetchAssets, fetchImportLogs])
+
+  const uploadExcel = async (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const form = new FormData()
+    form.append('file', file)
+    setImporting(true)
+    try {
+      await axios.post('/assets/import', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      await Promise.all([fetchAssets(), fetchImportLogs()])
+    } catch (e) {
+      alert(e.response?.data?.message || e.message)
+    } finally {
+      setImporting(false)
+      event.target.value = ''
+    }
+  }
 
   const setFilter = (k, v) => {
     setFilters(p => ({ ...p, [k]: v }))
@@ -449,6 +510,11 @@ export default function Assets({ user }) {
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <label className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm cursor-pointer transition-colors ${importing ? 'border-gray-600 text-gray-500' : 'border-navy-600 text-gray-400 hover:text-white hover:border-navy-500'}`}>
+            <Upload className={`w-4 h-4 ${importing ? 'animate-pulse' : ''}`} />
+            {importing ? 'Importing...' : 'Import Excel'}
+            <input type="file" accept=".xlsx,.xls" className="hidden" onChange={uploadExcel} disabled={importing} />
+          </label>
           <button onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${showFilters || activeFilterCount ? 'bg-teal-400/10 border-teal-400/40 text-teal-400' : 'border-navy-600 text-gray-400 hover:text-white hover:border-navy-500'}`}>
             <Filter className="w-4 h-4" />
@@ -467,6 +533,20 @@ export default function Assets({ user }) {
           )}
         </div>
       </div>
+
+      {!!importLogs.length && (
+        <div className="bg-navy-700 border border-navy-600 rounded-xl p-4 mb-4">
+          <div className="text-sm font-semibold text-white mb-2">Asset Import Log</div>
+          <div className="space-y-2 max-h-40 overflow-y-auto">
+            {importLogs.slice(0, 10).map((log) => (
+              <div key={log.id} className="text-xs text-gray-400 flex items-center justify-between border-b border-navy-600/40 pb-1">
+                <span>{new Date(log.created_at).toLocaleString()} - {log.filename || log.source}</span>
+                <span className="text-teal-400">{log.rows_imported} imported / {log.rows_rejected} rejected</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Search Bar */}
       <div className="relative mb-4">

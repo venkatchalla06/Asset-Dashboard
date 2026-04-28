@@ -6,6 +6,7 @@ const generateToken = (user) => {
   return jwt.sign({
     id: user._id,
     username: user.username,
+    email: user.email,
     role: user.role,
     firstName: user.firstName,
     lastName: user.lastName,
@@ -38,6 +39,8 @@ const normalizeRole = (role) => {
     'ciso': 'ciso',
     'auditor': 'auditor',
     'initiator': 'initiator',
+    'asset owner': 'asset_owner',
+    'asset_owner': 'asset_owner',
   };
   return aliases[text] || text.replace(/\s+/g, '_');
 };

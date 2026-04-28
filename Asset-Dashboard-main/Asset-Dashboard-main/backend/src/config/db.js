@@ -50,7 +50,9 @@ const initSchema = async () => {
       data JSONB NOT NULL,
       is_public_facing BOOLEAN NOT NULL DEFAULT FALSE,
       owner_email TEXT,
+      secondary_owner_email TEXT,
       owner_manager_email TEXT,
+      business_unit TEXT,
       risk_score NUMERIC(5,2) DEFAULT 0,
       created_by UUID,
       updated_by UUID,
@@ -64,7 +66,9 @@ const initSchema = async () => {
     ALTER TABLE assets
       ADD COLUMN IF NOT EXISTS is_public_facing BOOLEAN NOT NULL DEFAULT FALSE,
       ADD COLUMN IF NOT EXISTS owner_email TEXT,
+      ADD COLUMN IF NOT EXISTS secondary_owner_email TEXT,
       ADD COLUMN IF NOT EXISTS owner_manager_email TEXT,
+      ADD COLUMN IF NOT EXISTS business_unit TEXT,
       ADD COLUMN IF NOT EXISTS risk_score NUMERIC(5,2) DEFAULT 0;
   `);
 
@@ -289,6 +293,30 @@ const initSchema = async () => {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vulnerability_tickets (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      ticket_id TEXT UNIQUE NOT NULL,
+      vulnerability_id UUID NOT NULL REFERENCES vulnerabilities(id) ON DELETE CASCADE,
+      asset_id UUID REFERENCES assets(id) ON DELETE SET NULL,
+      owner_name TEXT,
+      owner_email TEXT,
+      owner_mobile TEXT,
+      title TEXT NOT NULL,
+      description TEXT,
+      priority TEXT NOT NULL DEFAULT 'P2',
+      status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','assigned','in_progress','pending_validation','resolved','closed','rejected')),
+      assignee_name TEXT,
+      assignee_email TEXT,
+      resolution_notes TEXT,
+      due_date TIMESTAMPTZ,
+      created_by UUID,
+      updated_by UUID,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   // ──────────────────────── Suppression & approvals ────────────────────
   await pool.query(`
     CREATE TABLE IF NOT EXISTS vuln_suppressions (
@@ -393,6 +421,19 @@ const initSchema = async () => {
   `);
 
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS asset_import_logs (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      source TEXT NOT NULL DEFAULT 'api',
+      filename TEXT,
+      rows_imported INTEGER NOT NULL DEFAULT 0,
+      rows_rejected INTEGER NOT NULL DEFAULT 0,
+      notes TEXT,
+      imported_by UUID,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS scan_target_blocklist (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       target_type TEXT NOT NULL CHECK (target_type IN ('ip', 'cidr', 'hostname')),
@@ -442,6 +483,112 @@ const initSchema = async () => {
       record_count INTEGER,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+  `);
+
+  // ──────────────────────── VM Management tables ───────────────────────
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS virtual_machines (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      asset_id UUID REFERENCES assets(id) ON DELETE SET NULL,
+      vm_name TEXT NOT NULL,
+      display_name TEXT,
+      site TEXT NOT NULL DEFAULT 'DC' CHECK (site IN ('DC', 'DR', 'CLOUD', 'EDGE')),
+      hypervisor TEXT NOT NULL DEFAULT 'Other' CHECK (hypervisor IN ('VMware vSphere', 'Hyper-V', 'KVM', 'Proxmox', 'Nutanix', 'XenServer', 'Other')),
+      cluster TEXT,
+      datastore TEXT,
+      host_node TEXT,
+      vm_uuid TEXT UNIQUE,
+      operating_system TEXT,
+      os_version TEXT,
+      cpu_cores INTEGER NOT NULL DEFAULT 1,
+      cpu_sockets INTEGER NOT NULL DEFAULT 1,
+      ram_gb NUMERIC(8,2) NOT NULL DEFAULT 1,
+      disk_gb NUMERIC(10,2) NOT NULL DEFAULT 20,
+      ip_addresses JSONB NOT NULL DEFAULT '[]'::jsonb,
+      mac_addresses JSONB NOT NULL DEFAULT '[]'::jsonb,
+      power_state TEXT NOT NULL DEFAULT 'unknown' CHECK (power_state IN ('running','stopped','suspended','paused','unknown','error')),
+      vm_status TEXT NOT NULL DEFAULT 'active' CHECK (vm_status IN ('active','decommissioned','maintenance','provisioning','archived')),
+      environment TEXT NOT NULL DEFAULT 'production' CHECK (environment IN ('production','staging','development','test','dr')),
+      criticality TEXT NOT NULL DEFAULT 'medium' CHECK (criticality IN ('critical','high','medium','low')),
+      owner TEXT,
+      department TEXT,
+      application_name TEXT,
+      application_tier TEXT CHECK (application_tier IN ('presentation','application','database','cache','storage','network') OR application_tier IS NULL),
+      tags JSONB NOT NULL DEFAULT '[]'::jsonb,
+      notes TEXT,
+      backup_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+      backup_schedule TEXT,
+      last_backup_at TIMESTAMPTZ,
+      backup_retention_days INTEGER DEFAULT 30,
+      dr_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+      dr_rpo_minutes INTEGER,
+      dr_rto_minutes INTEGER,
+      last_patched_at TIMESTAMPTZ,
+      patch_compliance_pct NUMERIC(5,2),
+      patch_group TEXT,
+      provisioned_at TIMESTAMPTZ,
+      decommission_date DATE,
+      created_by TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vm_metrics (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      vm_id UUID NOT NULL REFERENCES virtual_machines(id) ON DELETE CASCADE,
+      collected_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      cpu_usage_pct NUMERIC(5,2),
+      ram_usage_pct NUMERIC(5,2),
+      disk_read_mbps NUMERIC(10,2),
+      disk_write_mbps NUMERIC(10,2),
+      disk_usage_pct NUMERIC(5,2),
+      net_in_mbps NUMERIC(10,2),
+      net_out_mbps NUMERIC(10,2),
+      uptime_seconds BIGINT,
+      iops NUMERIC(10,2),
+      latency_ms NUMERIC(8,2),
+      metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vm_snapshots (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      vm_id UUID NOT NULL REFERENCES virtual_machines(id) ON DELETE CASCADE,
+      snapshot_name TEXT NOT NULL,
+      description TEXT,
+      size_gb NUMERIC(10,2),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      created_by TEXT,
+      snapshot_type TEXT NOT NULL DEFAULT 'manual' CHECK (snapshot_type IN ('manual','scheduled','pre-patch','pre-change')),
+      status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','deleted','expired','corrupted')),
+      retention_days INTEGER DEFAULT 7,
+      expires_at TIMESTAMPTZ
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS vm_events (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      vm_id UUID NOT NULL REFERENCES virtual_machines(id) ON DELETE CASCADE,
+      event_type TEXT NOT NULL CHECK (event_type IN ('power_on','power_off','restart','suspend','resume','snapshot_create','snapshot_delete','backup_start','backup_complete','backup_failed','migration','config_change','alert','error')),
+      triggered_by TEXT,
+      message TEXT,
+      severity TEXT NOT NULL DEFAULT 'info' CHECK (severity IN ('info','warning','error','critical')),
+      metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+      occurred_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
+    CREATE INDEX IF NOT EXISTS idx_vm_metrics_vm_collected ON vm_metrics(vm_id, collected_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_vm_events_vm_occurred ON vm_events(vm_id, occurred_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_vm_site ON virtual_machines(site);
+    CREATE INDEX IF NOT EXISTS idx_vm_power_state ON virtual_machines(power_state);
+    CREATE INDEX IF NOT EXISTS idx_vm_status ON virtual_machines(vm_status);
+    CREATE INDEX IF NOT EXISTS idx_vm_criticality ON virtual_machines(criticality);
   `);
 
   // ──────────────────────── User preferences ───────────────────────────
@@ -511,6 +658,8 @@ const initSchema = async () => {
     CREATE INDEX IF NOT EXISTS idx_assets_patch_status ON assets((data->>'patchStatus'));
     CREATE INDEX IF NOT EXISTS idx_assets_data_center ON assets((data->>'dataCenter'));
     CREATE INDEX IF NOT EXISTS idx_assets_public_facing ON assets(is_public_facing);
+    CREATE INDEX IF NOT EXISTS idx_assets_secondary_owner_email ON assets(secondary_owner_email);
+    CREATE INDEX IF NOT EXISTS idx_assets_business_unit ON assets(business_unit);
 
     CREATE INDEX IF NOT EXISTS idx_changes_status ON changes(status);
     CREATE INDEX IF NOT EXISTS idx_changes_created_at ON changes(created_at DESC);
@@ -542,6 +691,10 @@ const initSchema = async () => {
 
     CREATE INDEX IF NOT EXISTS idx_vuln_assignments_vulnerability_id ON vuln_assignments(vulnerability_id);
     CREATE INDEX IF NOT EXISTS idx_vuln_comments_vulnerability_id ON vuln_comments(vulnerability_id);
+    CREATE INDEX IF NOT EXISTS idx_vuln_tickets_vulnerability_id ON vulnerability_tickets(vulnerability_id);
+    CREATE INDEX IF NOT EXISTS idx_vuln_tickets_asset_id ON vulnerability_tickets(asset_id);
+    CREATE INDEX IF NOT EXISTS idx_vuln_tickets_status ON vulnerability_tickets(status);
+    CREATE INDEX IF NOT EXISTS idx_vuln_tickets_owner_email ON vulnerability_tickets(owner_email);
 
     CREATE INDEX IF NOT EXISTS idx_vuln_suppressions_active ON vuln_suppressions(plugin_id, is_active);
     CREATE INDEX IF NOT EXISTS idx_vuln_suppressions_asset ON vuln_suppressions(asset_id) WHERE asset_id IS NOT NULL;
@@ -557,6 +710,7 @@ const initSchema = async () => {
     CREATE INDEX IF NOT EXISTS idx_cve_metadata_refreshed ON cve_metadata(refreshed_at);
     CREATE INDEX IF NOT EXISTS idx_email_audit_log_created ON email_audit_log(sent_at DESC);
     CREATE INDEX IF NOT EXISTS idx_email_audit_log_dedup ON email_audit_log(trigger_type, vuln_id, recipient_email, sent_at);
+    CREATE INDEX IF NOT EXISTS idx_asset_import_logs_created_at ON asset_import_logs(created_at DESC);
   `);
 };
 

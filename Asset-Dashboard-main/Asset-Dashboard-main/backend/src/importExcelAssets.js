@@ -10,6 +10,7 @@ if (!fileArg) {
   process.exit(1);
 }
 const dryRun = process.argv.includes('--dry-run');
+const replaceMode = process.argv.includes('--replace');
 
 const workbookPath = path.resolve(fileArg);
 const rejectedPath = path.resolve(process.cwd(), `rejected-assets-${Date.now()}.csv`);
@@ -216,6 +217,8 @@ const run = async () => {
         natApplicationUrl: normalizeText(row.PublicApplicationURL ?? row.NatedIP ?? row['Nated IP']) || null,
         ownerName: normalizeText(row['Application Ownership']) || null,
         ownerEmail: normalizeText(row['Email ID']) || null,
+        secondaryOwnerEmail: normalizeText(row['Secondary Owner Email']) || null,
+        businessUnit: normalizeText(row['Business Unit']) || null,
         ownerMobile: normalizeText(row['Mobile No']) || null,
         department: null,
         backupStatus,
@@ -242,16 +245,27 @@ const run = async () => {
   }
 
   if (!dryRun) {
-    await pool.query('TRUNCATE TABLE audit_logs, changes, assets, users RESTART IDENTITY CASCADE');
+    if (replaceMode) {
+      await pool.query('TRUNCATE TABLE assets RESTART IDENTITY CASCADE');
+    }
+    const existingCountRow = await pool.query('SELECT COUNT(*)::int AS count FROM assets');
+    const existingCount = existingCountRow.rows[0]?.count || 0;
 
     for (let i = 0; i < deduped.length; i += 1) {
       const record = deduped[i];
-      const assetId = `APEPDCL-${new Date().getFullYear()}-${String(i + 1).padStart(5, '0')}`;
+      const assetId = `APEPDCL-${new Date().getFullYear()}-${String(existingCount + i + 1).padStart(5, '0')}`;
       const payload = { ...record, assetId };
       await pool.query(
-        `INSERT INTO assets (asset_id, ip_address, hostname, data, created_by, updated_by)
-         VALUES ($1, $2, $3, $4::jsonb, NULL, NULL)`,
-        [assetId, record.ipAddress, record.hostname, JSON.stringify(payload)]
+        `INSERT INTO assets (asset_id, ip_address, hostname, data, owner_email, secondary_owner_email, business_unit, created_by, updated_by)
+         VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, NULL, NULL)
+         ON CONFLICT (ip_address) DO UPDATE
+           SET hostname = EXCLUDED.hostname,
+               data = EXCLUDED.data,
+               owner_email = EXCLUDED.owner_email,
+               secondary_owner_email = EXCLUDED.secondary_owner_email,
+               business_unit = EXCLUDED.business_unit,
+               updated_at = NOW()`,
+        [assetId, record.ipAddress, record.hostname, JSON.stringify(payload), record.ownerEmail || null, record.secondaryOwnerEmail || null, record.businessUnit || null]
       );
     }
   }
@@ -266,8 +280,8 @@ const run = async () => {
     console.log('DRY RUN ONLY - no DB changes applied');
     console.log(`Rows ready for import: ${deduped.length}`);
   } else {
-    console.log(`Imported assets: ${deduped.length}`);
-    console.log('All previous DB data removed: users, changes, assets, audit_logs');
+    console.log(`Imported/updated assets: ${deduped.length}`);
+    console.log(replaceMode ? 'Mode: replace assets (assets table truncated first)' : 'Mode: safe upsert by IP address');
   }
   console.log(`Skipped rows: ${skipped.length}`);
   console.log(`Rejected rows report: ${rejectedPath}`);

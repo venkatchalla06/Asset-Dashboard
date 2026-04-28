@@ -1,5 +1,7 @@
 const { pool } = require('../config/db');
 const { createAuditLog } = require('../middleware/auditLogger');
+const { normalizeRole } = require('../middleware/auth');
+const XLSX = require('xlsx');
 
 const toInt = (value, fallback = 0) => {
   const n = Number(value);
@@ -82,6 +84,48 @@ const buildAssetFilter = (query) => {
   };
 };
 
+const normalizeText = (v) => (v == null ? '' : String(v).trim());
+const parseVlanFromSheet = (sheet) => {
+  const m = String(sheet || '').match(/vlan\s*(\d+)/i);
+  return m ? Number(m[1]) : null;
+};
+const readExcelAssetsFromBuffer = (buffer) => {
+  const workbook = XLSX.read(buffer, { type: 'buffer', cellDates: true });
+  const accepted = [];
+  const rejected = [];
+  for (const sheetName of workbook.SheetNames) {
+    const vlanFromSheet = parseVlanFromSheet(sheetName);
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: null, raw: false });
+    for (const row of rows) {
+      const ipAddress = normalizeText(row['IP Address'] || row.ipAddress);
+      const hostname = normalizeText(row['Host Name'] || row.Hostname || row.hostname);
+      if (!ipAddress || !hostname) {
+        rejected.push({ sheet: sheetName, ipAddress, reason: 'Missing IP or Hostname' });
+        continue;
+      }
+      const ownerEmail = normalizeText(row['Email ID'] || row['Owner Email'] || row.ownerEmail) || null;
+      accepted.push({
+        ipAddress,
+        hostname,
+        vlan: row.VLAN || vlanFromSheet || null,
+        ownerName: normalizeText(row['Application Ownership'] || row['Owner Name'] || row.ownerName) || null,
+        ownerEmail,
+        ownerMobile: normalizeText(row['Mobile No'] || row['Owner Mobile'] || row.ownerMobile) || null,
+        secondaryOwnerEmail: normalizeText(row['Secondary Owner Email'] || row.secondary_owner_email) || null,
+        businessUnit: normalizeText(row['Business Unit'] || row.business_unit) || null,
+        applicationName: normalizeText(row['Application Name'] || row.applicationName) || null,
+        applicationType: normalizeText(row['Application Type (Prod/NonPRod)'] || row.applicationType) || null,
+        dataCenter: normalizeText(row['Data Center/Location'] || row.dataCenter) || null,
+        deviceType: normalizeText(row.DEVICE || row.deviceType) || null,
+        patchStatus: normalizeText(row['Patch Status'] || row.patchStatus) || null,
+        antivirusStatus: normalizeText(row['Antivirus Status'] || row.antivirusStatus) || null,
+        backupStatus: normalizeText(row['Backup Status'] || row.backupStatus) || null,
+      });
+    }
+  }
+  return { accepted, rejected };
+};
+
 const nextAssetId = async () => {
   const year = new Date().getFullYear();
   const count = await pool.query('SELECT COUNT(*)::int AS count FROM assets');
@@ -110,16 +154,25 @@ const getAssets = async (req, res) => {
       vlan, site, dataCenter, deviceType, criticality, environment,
       status, backupStatus, patchStatus, antivirusStatus, applicationType, vmStatus, search
     });
+    const role = normalizeRole(req.user?.role);
+    const ownerScoped = role === 'asset_owner' || role === 'initiator';
+    const clauses = [];
+    if (whereClause) clauses.push(whereClause.replace(/^WHERE\s+/i, ''));
+    if (ownerScoped && req.user?.email) {
+      values.push(req.user.email);
+      clauses.push(`(owner_email = $${values.length} OR secondary_owner_email = $${values.length})`);
+    }
+    const finalWhere = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
     const safeSort = SORT_MAP[sortBy] || 'created_at';
     const safeOrder = sortOrder === 'asc' ? 'ASC' : 'DESC';
     const pageNum = Math.max(1, Number(page) || 1);
     const limitNum = Math.max(1, Math.min(500, Number(limit) || 25));
     const offset = (pageNum - 1) * limitNum;
 
-    const countSql = `SELECT COUNT(*)::int AS total FROM assets ${whereClause}`;
+    const countSql = `SELECT COUNT(*)::int AS total FROM assets ${finalWhere}`;
     const dataSql = `
       SELECT * FROM assets
-      ${whereClause}
+      ${finalWhere}
       ORDER BY ${safeSort} ${safeOrder}
       LIMIT $${values.length + 1}
       OFFSET $${values.length + 2}
@@ -314,6 +367,60 @@ const deleteAsset = async (req, res) => {
 // ── POST /assets/import ────────────────────────────────────────────────────────
 const importAssets = async (req, res) => {
   try {
+    // Multipart Excel upload mode
+    if (req.file?.buffer) {
+      const { accepted, rejected } = readExcelAssetsFromBuffer(req.file.buffer);
+      let imported = 0;
+      for (const raw of accepted) {
+        const existing = await pool.query('SELECT asset_id FROM assets WHERE ip_address = $1 LIMIT 1', [raw.ipAddress]);
+        const assetId = existing.rows[0]?.asset_id || await nextAssetId();
+        const payload = {
+          ...raw,
+          assetId,
+          environment: raw.applicationType === 'Production' ? 'Production' : 'UAT',
+          status: 'Running',
+          criticality: 'Medium',
+        };
+        await pool.query(
+          `INSERT INTO assets (
+             asset_id, ip_address, hostname, data, owner_email, secondary_owner_email, business_unit, created_by, updated_by
+           ) VALUES ($1,$2,$3,$4::jsonb,$5,$6,$7,$8,$8)
+           ON CONFLICT (ip_address) DO UPDATE
+             SET hostname = EXCLUDED.hostname,
+                 data = EXCLUDED.data,
+                 owner_email = EXCLUDED.owner_email,
+                 secondary_owner_email = EXCLUDED.secondary_owner_email,
+                 business_unit = EXCLUDED.business_unit,
+                 updated_at = NOW()`,
+          [
+            assetId,
+            payload.ipAddress,
+            payload.hostname,
+            JSON.stringify(payload),
+            payload.ownerEmail || null,
+            payload.secondaryOwnerEmail || null,
+            payload.businessUnit || null,
+            req.user?.id || null,
+          ]
+        );
+        imported += 1;
+      }
+      await pool.query(
+        `INSERT INTO asset_import_logs (source, filename, rows_imported, rows_rejected, notes, imported_by)
+         VALUES ($1,$2,$3,$4,$5,$6)`,
+        ['excel-upload', req.file.originalname || 'upload.xlsx', imported, rejected.length, 'Multipart Excel import', req.user?.id || null]
+      );
+      return res.status(201).json({
+        success: true,
+        data: {
+          created: imported,
+          skipped: 0,
+          errors: rejected.slice(0, 200),
+          rejectedCount: rejected.length,
+        }
+      });
+    }
+
     const { assets: incoming } = req.body;
     if (!Array.isArray(incoming) || !incoming.length) {
       return res.status(400).json({ success: false, message: 'No assets provided' });
@@ -346,6 +453,11 @@ const importAssets = async (req, res) => {
       ipAddress: req.ip,
       description: `Bulk import: ${results.created} created, ${results.skipped} skipped`
     });
+    await pool.query(
+      `INSERT INTO asset_import_logs (source, filename, rows_imported, rows_rejected, notes, imported_by)
+       VALUES ($1,$2,$3,$4,$5,$6)`,
+      ['json-api', null, results.created, results.skipped + results.errors.length, 'JSON bulk import', req.user?.id || null]
+    );
 
     res.status(201).json({ success: true, data: results });
   } catch (err) {
@@ -353,10 +465,29 @@ const importAssets = async (req, res) => {
   }
 };
 
+const getAssetImportLogs = async (req, res) => {
+  try {
+    const rows = await pool.query(
+      `SELECT l.*, u.username, u.first_name, u.last_name
+       FROM asset_import_logs l
+       LEFT JOIN users u ON u.id = l.imported_by
+       ORDER BY l.created_at DESC
+       LIMIT 100`
+    );
+    return res.json({ success: true, data: rows.rows });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 // ── GET /assets/stats ──────────────────────────────────────────────────────────
 const getAssetStats = async (req, res) => {
   try {
-    const rows = await pool.query('SELECT * FROM assets');
+    const role = normalizeRole(req.user?.role);
+    const ownerScoped = role === 'asset_owner' || role === 'initiator';
+    const rows = ownerScoped && req.user?.email
+      ? await pool.query('SELECT * FROM assets WHERE owner_email = $1 OR secondary_owner_email = $1', [req.user.email])
+      : await pool.query('SELECT * FROM assets');
     const assets = rows.rows.map(mapAsset);
     const total = assets.length;
     const countBy = (fn) => assets.filter(fn).length;
@@ -463,7 +594,11 @@ const getAlerts = async (req, res) => {
     const staleWindow  = new Date(now.getTime() - 180 * 86400000);
     const patchWindow  = new Date(now.getTime() - 30 * 86400000);
 
-    const rows = await pool.query('SELECT * FROM assets');
+    const role = normalizeRole(req.user?.role);
+    const ownerScoped = role === 'asset_owner' || role === 'initiator';
+    const rows = ownerScoped && req.user?.email
+      ? await pool.query('SELECT * FROM assets WHERE owner_email = $1 OR secondary_owner_email = $1', [req.user.email])
+      : await pool.query('SELECT * FROM assets');
     const assets = rows.rows.map(mapAsset);
     const pick = (a, fields) => fields.reduce((acc, k) => ({ ...acc, [k]: a[k] ?? null }), { _id: a._id });
 
@@ -554,7 +689,11 @@ const assessAssetVulnerability = (asset) => {
 // ── GET /assets/vulnerability-dashboard ────────────────────────────────────────
 const getVulnerabilityDashboard = async (req, res) => {
   try {
-    const rows = await pool.query('SELECT * FROM assets');
+    const role = normalizeRole(req.user?.role);
+    const ownerScoped = role === 'asset_owner' || role === 'initiator';
+    const rows = ownerScoped && req.user?.email
+      ? await pool.query('SELECT * FROM assets WHERE owner_email = $1 OR secondary_owner_email = $1', [req.user.email])
+      : await pool.query('SELECT * FROM assets');
     const assets = rows.rows.map(mapAsset);
     const assetByIp = assets.reduce((acc, asset) => {
       if (asset.ipAddress) acc[asset.ipAddress] = asset;
@@ -750,5 +889,5 @@ const exportAssets = async (req, res) => {
 module.exports = {
   getAssets, getAssetById, createAsset, updateAsset, deleteAsset,
   importAssets, getAssetStats, getAlerts, checkIpConflict, exportAssets, createAssetUpdateChangeRequest,
-  getVulnerabilityDashboard,
+  getVulnerabilityDashboard, getAssetImportLogs,
 };

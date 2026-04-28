@@ -9,6 +9,7 @@ const connectDB = require('./config/db');
 const { pool } = require('./config/db');
 const { startScanAutoFetch } = require('./services/scanScheduler');
 const { startThreatIntelScheduler } = require('./scheduler/feed_scheduler');
+const { startNotificationScheduler } = require('./services/notificationScheduler');
 
 const assetRoutes = require('./routes/assetRoutes');
 const changeRoutes = require('./routes/changeRoutes');
@@ -38,6 +39,7 @@ const PORT = process.env.PORT || 5000;
 connectDB();
 startScanAutoFetch();
 startThreatIntelScheduler();
+startNotificationScheduler();
 
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors({ origin: process.env.FRONTEND_URL || true, credentials: true }));

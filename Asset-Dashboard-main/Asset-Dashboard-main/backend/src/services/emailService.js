@@ -323,6 +323,37 @@ const sendApprovalRequest = async (approverEmails, approval) => {
   }
 };
 
+// ─── Trigger 8: Ticket created/updated ───────────────────────────────────────
+const sendTicketLifecycleNotification = async (recipientEmail, ticket, vuln, event = 'created') => {
+  if (!recipientEmail || !ticket) return;
+  const titleMap = {
+    created: 'Remediation Ticket Created',
+    updated: 'Remediation Ticket Updated',
+    resolved: 'Remediation Ticket Resolved',
+  };
+  const subjectMap = {
+    created: `[APEPDCL Security] Ticket Created: ${ticket.ticket_id}`,
+    updated: `[APEPDCL Security] Ticket Updated: ${ticket.ticket_id}`,
+    resolved: `[APEPDCL Security] Ticket Resolved: ${ticket.ticket_id}`,
+  };
+  const html = baseHtml(titleMap[event] || titleMap.updated, `
+    <p>A remediation ticket has changed in the vulnerability lifecycle workflow.</p>
+    <table>
+      <tr><th>Ticket</th><td><strong>${ticket.ticket_id}</strong></td></tr>
+      <tr><th>Status</th><td>${ticket.status}</td></tr>
+      <tr><th>Priority</th><td>${ticket.priority || 'P2'}</td></tr>
+      <tr><th>Owner</th><td>${ticket.owner_name || 'N/A'} (${ticket.owner_email || 'N/A'})</td></tr>
+      <tr><th>Assignee</th><td>${ticket.assignee_name || 'N/A'} (${ticket.assignee_email || 'N/A'})</td></tr>
+      <tr><th>Due Date</th><td>${ticket.due_date ? new Date(ticket.due_date).toLocaleDateString('en-IN') : 'N/A'}</td></tr>
+      <tr><th>Vulnerability</th><td>${vuln?.title || ticket.title || 'N/A'}</td></tr>
+      <tr><th>CVE</th><td>${vuln?.cve || 'N/A'}</td></tr>
+      <tr><th>Asset</th><td>${vuln?.host_ip || 'N/A'} / ${vuln?.host_fqdn || ''}</td></tr>
+    </table>
+    <a href="${APP_URL}/vulnerabilities" class="cta">Open Vulnerability Dashboard →</a>
+  `);
+  await sendWithRetry(recipientEmail, subjectMap[event] || subjectMap.updated, html, 'ticket_lifecycle', vuln?.id || null, null);
+};
+
 module.exports = {
   sendScanCompletionSummary,
   sendNewCriticalAlert,
@@ -331,4 +362,5 @@ module.exports = {
   sendSlaBreachAlert,
   sendScanFailureNotification,
   sendApprovalRequest,
+  sendTicketLifecycleNotification,
 };

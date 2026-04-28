@@ -146,7 +146,7 @@ scanQueue.process(async (job) => {
         if (summary.criticalFindings > 0 || summary.highFindings > 0) {
           const since = new Date(completedAt.getTime() - 5 * 60 * 1000);
           const newFindings = await pool.query(
-            `SELECT v.*, a.owner_email, a.owner_manager_email
+            `SELECT v.*, a.owner_email, a.secondary_owner_email, a.owner_manager_email
              FROM vulnerabilities v
              LEFT JOIN assets a ON a.id = v.asset_id
              WHERE v.scan_job_id = $1
@@ -155,8 +155,9 @@ scanQueue.process(async (job) => {
             [jobId, since]
           );
           for (const f of newFindings.rows) {
-            if (f.owner_email) {
-              sendNewCriticalAlert(f.owner_email, f).catch(() => {});
+            const recipients = [f.owner_email, f.secondary_owner_email].filter(Boolean);
+            for (const recipient of recipients) {
+              sendNewCriticalAlert(recipient, f).catch(() => {});
             }
           }
         }

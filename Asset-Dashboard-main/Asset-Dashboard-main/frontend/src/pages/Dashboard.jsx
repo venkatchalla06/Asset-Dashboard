@@ -115,15 +115,18 @@ const TYPE_STYLES = {
 export default function Dashboard({ user }) {
   const [assetStats, setAssetStats] = useState(null)
   const [changeStats, setChangeStats] = useState(null)
+  const [ticketStats, setTicketStats] = useState(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     Promise.all([
       axios.get('/assets/stats'),
       axios.get('/changes/stats'),
-    ]).then(([a, c]) => {
+      axios.get('/vulnerabilities/tickets/stats'),
+    ]).then(([a, c, tRes]) => {
       setAssetStats(a.data.data)
       setChangeStats(c.data.data)
+      setTicketStats(tRes?.data?.data || {})
     }).catch(console.error).finally(() => setLoading(false))
   }, [])
 
@@ -138,6 +141,7 @@ export default function Dashboard({ user }) {
 
   const s = assetStats || {}
   const c = changeStats || {}
+  const t = ticketStats || {}
   const total = s.total || 0
 
   // ── Chart data ─────────────────────────────────────────────────────────────
@@ -218,6 +222,13 @@ export default function Dashboard({ user }) {
         <KpiTile label="% Classified" value={`${s.classifiedPct || 0}%`} sub={`${s.classified?.toLocaleString()} classified`} color="amber" icon={Shield} />
         <KpiTile label="% BIA Mapped" value={`${s.biaMappedPct || 0}%`} sub={`${s.biaMapped?.toLocaleString()} with BIA`} color="blue" icon={Database} />
         <KpiTile label="Orphan Assets" value={s.orphan || 0} sub="No owner in CMDB" color="red" icon={AlertTriangle} alert={(s.orphan || 0) > 50} />
+      </div>
+
+      {/* ── Row 2B: Ticket Lifecycle ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <KpiTile label="Open Tickets" value={t.open_tickets || 0} sub="Active remediation work" color="blue" icon={AlertCircle} />
+        <KpiTile label="Overdue Tickets" value={t.overdue_tickets || 0} sub="Past due date" color="red" icon={Clock} alert={(t.overdue_tickets || 0) > 0} />
+        <KpiTile label="Unowned Tickets" value={t.unowned_tickets || 0} sub="Missing owner mapping" color="amber" icon={Users} alert={(t.unowned_tickets || 0) > 0} />
       </div>
 
       {/* ── Row 2: Status + Compliance KPIs ── */}

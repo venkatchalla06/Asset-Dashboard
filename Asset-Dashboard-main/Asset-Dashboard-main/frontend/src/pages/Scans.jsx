@@ -717,6 +717,7 @@ export default function Scans({ user }) {
   const [historyLoading, setHistoryLoading] = useState(true)
   const [historyRefreshing, setHistoryRefreshing] = useState(false)
   const [toast, setToast]         = useState(null)
+  const [csvImporting, setCsvImporting] = useState(false)
   const autoRefTimer = useRef(null)
   const periodicTimer = useRef(null)
 
@@ -800,6 +801,25 @@ export default function Scans({ user }) {
     fetchHistory(true)
   }
 
+  const handleVulnCsvImport = async (event) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const form = new FormData()
+    form.append('file', file)
+    form.append('scanName', `Manual UI CSV Import - ${new Date().toISOString()}`)
+    setCsvImporting(true)
+    try {
+      const res = await axios.post('/vulnerabilities/import', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      showToast(`CSV imported successfully (job ${res.data?.data?.jobId?.slice(0, 8)}...)`)
+      fetchHistory(true)
+    } catch (e) {
+      showToast(e.response?.data?.message || e.message, 'error')
+    } finally {
+      setCsvImporting(false)
+      event.target.value = ''
+    }
+  }
+
   const handleEssentialsError = (msg) => {
     setTab('link')
     fetchNessusScans()
@@ -833,13 +853,20 @@ export default function Scans({ user }) {
           <h1 className="text-2xl font-bold text-white">Vulnerability Scans</h1>
           <p className="text-gray-400 text-sm mt-1">Initiate, monitor and ingest Nessus scan results</p>
         </div>
-        <button
-          onClick={() => { fetchHealth(); fetchHistory(true) }}
-          className="flex items-center gap-2 px-3 py-2 text-gray-400 hover:text-teal-400 hover:bg-teal-400/10 rounded-lg transition-all text-xs"
-        >
-          <RefreshCw className="w-3.5 h-3.5" />
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <label className={`flex items-center gap-2 px-3 py-2 text-xs rounded-lg border cursor-pointer transition-colors ${csvImporting ? 'border-gray-600 text-gray-500' : 'border-navy-600 text-gray-400 hover:text-teal-400 hover:border-teal-400/40'}`}>
+            <Plus className={`w-3.5 h-3.5 ${csvImporting ? 'animate-pulse' : ''}`} />
+            {csvImporting ? 'Importing CSV...' : 'Import Vulnerability CSV'}
+            <input type="file" accept=".csv" className="hidden" onChange={handleVulnCsvImport} disabled={csvImporting} />
+          </label>
+          <button
+            onClick={() => { fetchHealth(); fetchHistory(true) }}
+            className="flex items-center gap-2 px-3 py-2 text-gray-400 hover:text-teal-400 hover:bg-teal-400/10 rounded-lg transition-all text-xs"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Refresh
+          </button>
+        </div>
       </div>
 
       {/* Health banner */}
