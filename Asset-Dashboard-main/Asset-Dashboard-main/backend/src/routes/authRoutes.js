@@ -3,7 +3,7 @@ const router = express.Router();
 const {
   register, login, getMe, updateProfile, changePassword, getUsers, updateUser
 } = require('../controllers/authController');
-const { verifyToken } = require('../middleware/auth');
+const { verifyToken, authorize } = require('../middleware/auth');
 const { loginRateLimit } = require('../middleware/rateLimit');
 const { loginValidators, validate } = require('../middleware/validators');
 
@@ -14,8 +14,8 @@ router.use(verifyToken);
 router.get('/me',              getMe);
 router.put('/profile',         updateProfile);
 router.post('/change-password', changePassword);
-router.get('/users',           getUsers);
-router.post('/register',       register);
-router.put('/users/:id',       updateUser);
+router.get('/users',           authorize('System Admin', 'DEE/IT'), getUsers);
+router.post('/register',       authorize('System Admin', 'DEE/IT'), register);
+router.put('/users/:id',       authorize('System Admin', 'DEE/IT'), updateUser);
 
 module.exports = router;

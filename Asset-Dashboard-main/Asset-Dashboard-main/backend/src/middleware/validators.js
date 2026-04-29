@@ -29,7 +29,20 @@ const assetUpsertValidators = [
 ];
 
 const loginValidators = [
-  body('username').trim().notEmpty().withMessage('Username is required'),
+  body('username')
+    .optional({ checkFalsy: true })
+    .trim(),
+  body('email')
+    .optional({ checkFalsy: true })
+    .trim()
+    .isEmail()
+    .withMessage('Email must be valid'),
+  body().custom((value) => {
+    if (!value?.username && !value?.email) {
+      throw new Error('Username or email is required');
+    }
+    return true;
+  }),
   body('password').notEmpty().withMessage('Password is required'),
 ];
 

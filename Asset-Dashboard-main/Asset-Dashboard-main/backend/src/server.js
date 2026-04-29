@@ -10,6 +10,7 @@ const { pool } = require('./config/db');
 const { startScanAutoFetch } = require('./services/scanScheduler');
 const { startThreatIntelScheduler } = require('./scheduler/feed_scheduler');
 const { startNotificationScheduler } = require('./services/notificationScheduler');
+const { loadHolidaysFromDb, loadSlaConfigFromDb } = require('./services/slaPolicy');
 
 const assetRoutes = require('./routes/assetRoutes');
 const changeRoutes = require('./routes/changeRoutes');
@@ -19,6 +20,11 @@ const vulnerabilityRoutes = require('./routes/vulnerabilityRoutes');
 const approvalRoutes = require('./routes/approvalRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const threatIntelRoutes = require('./routes/threat_intel_routes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
+const slaRoutes = require('./routes/slaRoutes');
+const rescanRoutes = require('./routes/rescanRoutes');
+const ticketRoutes = require('./routes/ticketRoutes');
+const auditLogRoutes = require('./routes/auditLogRoutes');
 
 // ─── Structured JSON logger ───────────────────────────────────────────────────
 const logger = winston.createLogger({
@@ -33,10 +39,21 @@ const logger = winston.createLogger({
   ],
 });
 
+// ─── Startup guards ───────────────────────────────────────────────────────────
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error('[FATAL] JWT_SECRET must be set and at least 32 characters. Refusing to start.');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 connectDB();
+// Load holiday calendar from DB on startup, then refresh every 24 hours
+loadHolidaysFromDb(pool).catch(() => {});
+setInterval(() => loadHolidaysFromDb(pool).catch(() => {}), 24 * 60 * 60 * 1000);
+loadSlaConfigFromDb(pool).catch(() => {});
+setInterval(() => loadSlaConfigFromDb(pool).catch(() => {}), 10 * 60 * 1000);
 startScanAutoFetch();
 startThreatIntelScheduler();
 startNotificationScheduler();
@@ -56,6 +73,11 @@ app.use('/api/vulnerabilities', vulnerabilityRoutes);
 app.use('/api/approvals', approvalRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/threat-intel', threatIntelRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/sla', slaRoutes);
+app.use('/api/rescan-requests', rescanRoutes);
+app.use('/api/tickets', ticketRoutes);
+app.use('/api/audit-log', auditLogRoutes);
 
 // ─── Prometheus metrics endpoint ─────────────────────────────────────────────
 app.get('/metrics', async (req, res) => {

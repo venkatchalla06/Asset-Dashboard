@@ -2,13 +2,13 @@ import { useState } from 'react'
 import axios from 'axios'
 import { Eye, EyeOff, Zap, Sun, Moon } from 'lucide-react'
 
+// One demo account per role
 const DEMO_ACCOUNTS = [
-  { label: 'System Admin', username: 'admin',      password: 'Admin@123',     role: 'Full access' },
-  { label: 'DEE/IT',       username: 'dee_it',     password: 'Dee@123456',    role: 'Level-3 approver' },
-  { label: 'AEE/IT (DC)',  username: 'aee_it1',    password: 'Aee@123456',    role: 'Level-2 approver' },
-  { label: 'Team Lead',    username: 'tl_infra',   password: 'Lead@123456',   role: 'Level-1 approver' },
-  { label: 'Initiator',    username: 'initiator1', password: 'Init@123456',   role: 'Create CRs' },
-  { label: 'Auditor',      username: 'auditor',    password: 'Audit@123456',  role: 'Read-only' },
+  { role: 'R1 — Admin',             color: 'text-red-400',    border: 'border-red-900/40',    label: 'System Admin',    username: 'admin',       password: 'Admin@123'    },
+  { role: 'R2 — Security Manager',  color: 'text-amber-400',  border: 'border-amber-900/40',  label: 'AEE/IT (DC)',     username: 'aee_it1',     password: 'Aee@123456'   },
+  { role: 'R3 — Sysadmin',          color: 'text-blue-400',   border: 'border-blue-900/40',   label: 'Sysadmin',        username: 'sysadmin1',   password: 'Sysadmin@123' },
+  { role: 'R4 — Telecom',           color: 'text-cyan-400',   border: 'border-cyan-900/40',   label: 'Telecom',         username: 'telecom1',    password: 'Telecom@123'  },
+  { role: 'R5 — Asset Owner',       color: 'text-teal-400',   border: 'border-teal-900/40',   label: 'Asset Owner',     username: 'assetowner1', password: 'Owner@123456' },
 ]
 
 export default function Login({ onLogin, theme, onToggleTheme }) {
@@ -60,6 +60,12 @@ export default function Login({ onLogin, theme, onToggleTheme }) {
           )}
 
           <form onSubmit={submit} className="space-y-4">
+            <div className="rounded-lg border border-teal-500/30 bg-teal-500/10 px-3 py-2">
+              <p className="text-xs text-teal-300">
+                Admin login: <span className="font-mono">admin@apeasternpower.com / Admin@123</span>
+              </p>
+            </div>
+
             <div>
               <label className="block text-xs text-gray-400 mb-1.5 font-medium">Username</label>
               <input type="text" value={username} onChange={e => setUsername(e.target.value)} required
@@ -90,22 +96,30 @@ export default function Login({ onLogin, theme, onToggleTheme }) {
           </form>
         </div>
 
-        {/* Demo accounts */}
+        {/* Demo accounts — grouped by role */}
         <div className="mt-5 p-4 bg-navy-800/60 border border-navy-600 rounded-xl">
           <div className="flex items-center gap-2 mb-3">
             <Zap className="w-3.5 h-3.5 text-amber-400" />
             <span className="text-xs text-amber-400 font-semibold uppercase tracking-wider">Demo Accounts</span>
           </div>
-          <div className="grid grid-cols-2 gap-1.5">
+
+          <div className="space-y-1.5">
             {DEMO_ACCOUNTS.map(acc => (
-              <button key={acc.username} onClick={() => quickLogin(acc)}
-                className="text-left px-3 py-2 bg-navy-700 hover:bg-navy-600 rounded-lg transition-colors border border-navy-600 hover:border-navy-500 group">
-                <div className="text-xs font-semibold text-white group-hover:text-teal-400 transition-colors">{acc.label}</div>
-                <div className="text-xs text-gray-600 font-mono">{acc.username}</div>
+              <button
+                key={acc.username}
+                onClick={() => quickLogin(acc)}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border ${acc.border} bg-navy-800 hover:bg-navy-700 transition-colors text-left group`}
+              >
+                <div className={`text-xs font-bold w-28 flex-shrink-0 ${acc.color}`}>{acc.role}</div>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-white group-hover:text-teal-400 transition-colors">{acc.label}</div>
+                  <div className="text-xs text-gray-500 font-mono">{acc.username}</div>
+                </div>
               </button>
             ))}
           </div>
-          <p className="text-xs text-gray-600 mt-2 text-center">Click any account to auto-fill credentials</p>
+
+          <p className="text-xs text-gray-600 mt-2.5 text-center">Click any account to auto-fill credentials</p>
         </div>
       </div>
     </div>

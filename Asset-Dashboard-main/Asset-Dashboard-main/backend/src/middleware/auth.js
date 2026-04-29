@@ -4,15 +4,17 @@ const JWT_SECRET = process.env.JWT_SECRET || 'apepdcl-soc-secret-change-in-produ
 
 const generateToken = (user) => {
   return jwt.sign({
-    id: user._id,
+    id: user.id || user._id,
     username: user.username,
     email: user.email,
     role: user.role,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    vlanZones: user.vlanZones,
-    dataCentres: user.dataCentres,
-  }, JWT_SECRET, { expiresIn: '12h' });
+    firstName: user.firstName || user.first_name,
+    lastName: user.lastName || user.last_name,
+    department: user.department || null,
+    ownedAssetIds: user.ownedAssetIds || user.owned_asset_ids || [],
+    vlanZones: user.vlanZones || user.vlan_zones,
+    dataCentres: user.dataCentres || user.data_centres,
+  }, JWT_SECRET, { expiresIn: '24h' });
 };
 
 const verifyToken = (req, res, next) => {
@@ -30,17 +32,27 @@ const normalizeRole = (role) => {
   const text = String(role || '').trim().toLowerCase();
   if (!text) return '';
   const aliases = {
-    'security analyst': 'security_analyst',
-    'soc analyst': 'soc_analyst',
+    // R1 — Admin (full access)
     'system admin': 'admin',
-    'dee/it': 'admin',
-    'aee/it': 'security_analyst',
-    'team lead': 'soc_analyst',
-    'ciso': 'ciso',
-    'auditor': 'auditor',
-    'initiator': 'initiator',
-    'asset owner': 'asset_owner',
-    'asset_owner': 'asset_owner',
+    'dee/it':       'admin',
+    'admin':        'admin',
+    // R2 — Security Manager (full vuln/scan access, no settings)
+    'security analyst':  'security_manager',
+    'aee/it':            'security_manager',
+    'soc analyst':       'security_manager',
+    'team lead':         'security_manager',
+    'ciso':              'security_manager',
+    'auditor':           'security_manager',
+    'security manager':  'security_manager',
+    'security_manager':  'security_manager',
+    // R3 — Sysadmin (scoped to their assets)
+    'sysadmin':  'sysadmin',
+    // R4 — Telecom (scoped to telecom assets)
+    'telecom':   'telecom',
+    // R5 — Asset Owner (scoped to owned assets)
+    'asset owner':  'asset_owner',
+    'asset_owner':  'asset_owner',
+    'initiator':    'asset_owner',
   };
   return aliases[text] || text.replace(/\s+/g, '_');
 };

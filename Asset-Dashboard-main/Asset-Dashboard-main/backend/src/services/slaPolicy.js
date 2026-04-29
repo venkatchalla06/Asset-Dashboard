@@ -1,9 +1,65 @@
 // SLA policy engine — all SLA computation lives here.
 // sla_due_date is stored; sla_status is derived at query time from sla_due_date.
 
-const SLA_DAYS = {
-  public:   { critical: 7,  high: 10, medium: 20, low: 45 },
-  internal: { critical: 14, high: 30, medium: 60, low: 90 },
+const DEFAULT_SLA_DAYS = {
+  public:   { critical: 1,  high: 10, medium: 15, low: 20 },
+  internal: { critical: 1,  high: 15, medium: 30, low: 45 },
+};
+let slaDaysCache = JSON.parse(JSON.stringify(DEFAULT_SLA_DAYS));
+
+// Seed from env var; merged with DB holidays at startup
+const ENV_HOLIDAYS = String(process.env.SLA_HOLIDAYS || '')
+  .split(',')
+  .map((x) => x.trim())
+  .filter(Boolean);
+
+// In-memory holiday cache — populated from DB at startup, refreshed daily
+let holidayCache = new Set(ENV_HOLIDAYS);
+let cacheLoadedAt = 0;
+
+const loadHolidaysFromDb = async (pool) => {
+  try {
+    const rows = await pool.query(`SELECT holiday_date::text FROM holiday_calendar`);
+    const dbDates = rows.rows.map((r) => r.holiday_date.slice(0, 10));
+    holidayCache = new Set([...ENV_HOLIDAYS, ...dbDates]);
+    cacheLoadedAt = Date.now();
+    console.log(`[SLAPolicy] Loaded ${holidayCache.size} holidays (${dbDates.length} from DB)`);
+  } catch (e) {
+    console.warn('[SLAPolicy] Could not load holidays from DB, using env var only:', e.message);
+  }
+};
+
+const loadSlaConfigFromDb = async (pool) => {
+  try {
+    const result = await pool.query(`SELECT asset_type, severity, working_days FROM sla_config`);
+    const next = JSON.parse(JSON.stringify(DEFAULT_SLA_DAYS));
+    for (const row of result.rows) {
+      const profile = row.asset_type === 'external' ? 'public' : 'internal';
+      const sev = String(row.severity || '').toLowerCase();
+      const days = Number(row.working_days);
+      if (next[profile] && Number.isFinite(days) && days > 0) {
+        next[profile][sev] = days;
+      }
+    }
+    slaDaysCache = next;
+    console.log('[SLAPolicy] SLA config cache refreshed from DB');
+  } catch (e) {
+    console.warn('[SLAPolicy] Could not load SLA config from DB, using defaults:', e.message);
+  }
+};
+
+const dateOnly = (d) => new Date(d).toISOString().slice(0, 10);
+const isWeekend = (d) => { const day = d.getDay(); return day === 0 || day === 6; };
+const isHoliday = (d) => holidayCache.has(dateOnly(d));
+const isBusinessDay = (d) => !isWeekend(d) && !isHoliday(d);
+const addBusinessDays = (baseDate, daysToAdd) => {
+  const due = new Date(baseDate);
+  let remaining = Math.max(0, Number(daysToAdd) || 0);
+  while (remaining > 0) {
+    due.setDate(due.getDate() + 1);
+    if (isBusinessDay(due)) remaining -= 1;
+  }
+  return due;
 };
 
 /**
@@ -15,12 +71,10 @@ const SLA_DAYS = {
  */
 function computeSlaDeadline(severity, isPublicFacing, scanCompletedAt) {
   const profile = isPublicFacing ? 'public' : 'internal';
-  const days = SLA_DAYS[profile]?.[String(severity || '').toLowerCase()];
+  const days = slaDaysCache[profile]?.[String(severity || '').toLowerCase()];
   if (!days) return null;
   const base = scanCompletedAt ? new Date(scanCompletedAt) : new Date();
-  const due = new Date(base);
-  due.setDate(due.getDate() + days);
-  return due;
+  return addBusinessDays(base, days);
 }
 
 /**
@@ -61,4 +115,13 @@ function enrichWithSlaStatus(row) {
   };
 }
 
-module.exports = { SLA_DAYS, computeSlaDeadline, getSlaStatus, daysUntilSla, enrichWithSlaStatus };
+module.exports = {
+  SLA_DAYS: DEFAULT_SLA_DAYS,
+  DEFAULT_SLA_DAYS,
+  computeSlaDeadline,
+  getSlaStatus,
+  daysUntilSla,
+  enrichWithSlaStatus,
+  loadHolidaysFromDb,
+  loadSlaConfigFromDb,
+};

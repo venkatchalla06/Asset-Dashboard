@@ -68,16 +68,20 @@ const register = async (req, res) => {
 
 const login = async (req, res) => {
   try {
-    const { username, password } = req.body;
-    const result = await pool.query('SELECT * FROM users WHERE username = $1 LIMIT 1', [String(username).toLowerCase()]);
+    const { username, email, password } = req.body;
+    const identifierRaw = (username || email || '').toString().trim().toLowerCase();
+    const result = await pool.query(
+      'SELECT * FROM users WHERE username = $1 OR email = $1 LIMIT 1',
+      [identifierRaw]
+    );
     const userRow = result.rows[0];
     const valid = userRow ? await bcrypt.compare(password, userRow.password_hash) : false;
 
     if (!userRow || !valid) {
       await createAuditLog({
-        action: 'LOGIN_FAILED', entityType: 'User', entityId: username,
-        userId: null, username, userRole: 'Unknown', ipAddress: req.ip,
-        description: `Failed login for ${username}`
+        action: 'LOGIN_FAILED', entityType: 'User', entityId: identifierRaw || 'unknown',
+        userId: null, username: identifierRaw || 'unknown', userRole: 'Unknown', ipAddress: req.ip,
+        description: `Failed login for ${identifierRaw || 'unknown'}`
       });
       return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
@@ -88,6 +92,14 @@ const login = async (req, res) => {
       [userRow.id]
     );
     const user = mapUser(updated.rows[0]);
+    const owned = await pool.query(
+      `SELECT id FROM assets
+       WHERE owner_email = $1
+          OR secondary_owner_email = $1
+          OR ($2::text IS NOT NULL AND business_unit = $2)`,
+      [user.email, user.department || null]
+    );
+    user.ownedAssetIds = owned.rows.map((r) => r.id);
 
     const token = generateToken(user);
 
@@ -104,6 +116,7 @@ const login = async (req, res) => {
           id: user.id, username: user.username, email: user.email,
           role: user.role, firstName: user.firstName, lastName: user.lastName,
           designation: user.designation, department: user.department,
+          ownedAssetIds: user.ownedAssetIds,
           vlanZones: user.vlanZones, dataCentres: user.dataCentres,
         },
         token
